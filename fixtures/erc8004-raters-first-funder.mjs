@@ -1,11 +1,12 @@
 // First funder of each rater in the 1 Nov grounded-feedback fixture (erc-8004#99 follow-up, 3 Nov 2026).
 // Reads the earliest inbound transfer (ETH or ERC-20) to each rater on Base with alchemy_getAssetTransfers, through
 // the governor (150 CU a call). Input: raters.txt (one 0x address per line) and rows.json ([{rater, payee, agent_id}]).
-// Output JSON on stdout. Run from /opt/afg/pulse. Keys are read inside the process and never printed.
+// Output JSON on stdout. Run it beside a copy of lib/governor.mjs. Settings are read from the files named in ENV_FILES
+// (comma separated; default ./db.env,./providers.env). Keys are read inside the process and never printed.
 import fs from "node:fs";
 import pg from "pg";
 import { Governor } from "../lib/governor.mjs";
-const env = Object.fromEntries(["/opt/afg/db.env", "/opt/afg/providers.env"].flatMap((f) => { try { return fs.readFileSync(f, "utf8").split(/\r?\n/); } catch { return []; } })
+const env = Object.fromEntries((process.env.ENV_FILES || "./db.env,./providers.env").split(",").map((f) => f.trim()).filter(Boolean).flatMap((f) => { try { return fs.readFileSync(f, "utf8").split(/\r?\n/); } catch { return []; } })
   .filter((l) => l && !l.startsWith("#") && l.includes("=")).map((l) => { const i = l.indexOf("="); return [l.slice(0, i).trim(), l.slice(i + 1).trim().replace(/^["']|["']$/g, "")]; }));
 const pool = new pg.Pool({ host: env.PGHOST || "localhost", port: +(env.PGPORT || 5432), database: env.PGDATABASE || "afg", user: env.PGUSER || "afg", password: env.PGPASSWORD, max: 2 });
 const gov = new Governor(pool);
