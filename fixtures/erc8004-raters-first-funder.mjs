@@ -1,8 +1,9 @@
 // First funder of each rater in the 1 Nov grounded-feedback fixture (erc-8004#99 follow-up, 3 Nov 2026).
 // Reads the earliest inbound transfer (ETH or ERC-20) to each rater on Base with alchemy_getAssetTransfers, through
 // the governor (150 CU a call). Input: raters.txt (one 0x address per line) and rows.json ([{rater, payee, agent_id}]).
-// Output JSON on stdout. Run it beside a copy of lib/governor.mjs. Settings are read from the files named in ENV_FILES
-// (comma separated; default ./db.env,./providers.env). Keys are read inside the process and never printed.
+// Output JSON on stdout. It imports ../lib/governor.mjs, our rate governor, which is not in this repository: put a copy
+// at lib/governor.mjs next to the fixtures folder. Settings are read from the files named in ENV_FILES (comma
+// separated; default ./db.env,./providers.env). Keys are read inside the process and never printed.
 import fs from "node:fs";
 import pg from "pg";
 import { Governor } from "../lib/governor.mjs";
