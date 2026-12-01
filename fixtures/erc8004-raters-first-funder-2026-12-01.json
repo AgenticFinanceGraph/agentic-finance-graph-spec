@@ -1,0 +1,703 @@
+{
+ "measured_at": "2026-12-01T17:49:13.422Z",
+ "raters": 45,
+ "result": [
+  {
+   "rater": "0x04eaeddba3b03b9a5abbd2ecb024458c7b1dcefa",
+   "rows": 5,
+   "agents": 3,
+   "first_funder": "0xd152f549545093347a162dce210e7293f1452150",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.1,
+    "at": "2026-02-22T04:42:59.000Z",
+    "tx": "0x7c702199c47a0e54c11e7c24307ce708f47b59a2259c48085494c89324fb74e9"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 7
+  },
+  {
+   "rater": "0x07b86226443a2b8c0adda352d360ddd4e0a90093",
+   "rows": 3,
+   "agents": 2,
+   "first_funder": "0xe1a6db7ff4a99ff36defbc6403200c8af7f291d7",
+   "first_in": {
+    "asset": "USDC",
+    "value": 3,
+    "at": "2026-03-23T05:46:53.000Z",
+    "tx": "0x78fd7a41fc37e243b6a425915b378c1031a65fb092bb65f29bb012eb16aff952"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0x09c32b8fc0a94a1eed424499a42180e29667beee",
+   "rows": 4,
+   "agents": 1,
+   "first_funder": "0xd3868e1ed738ced6945a574a7c769433bed5d474",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.3,
+    "at": "2026-07-08T03:50:13.000Z",
+    "tx": "0xe85e1a17c21ae3fe3ac63ca1190774c7f9b966b9821f72e4f5e9143567bd9eb1"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": true,
+   "raters_sharing_funder": 3
+  },
+  {
+   "rater": "0x19084e88de2fc77fdc358805e6e39d78dcdaad40",
+   "rows": 3,
+   "agents": 1,
+   "first_funder": "0xf8dddbb10252bbde51f8c9dad8b74ebad456dda9",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.05,
+    "at": "2026-05-20T17:18:17.000Z",
+    "tx": "0x1297a868911adb3504dca9a76c8be981ca3e664ec16ecc4b7281674c71cfb342"
+   },
+   "funder_is_payee_it_paid": true,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0x2356074ced653cdc395f72ac2e2f2de8cdeb8a44",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0xd38e9ec9490271f76a6fc264c5ff8f403e05229a",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.0025,
+    "at": "2026-02-19T07:02:23.000Z",
+    "tx": "0x908b969b068ae4e7926286cae98f5816c3d98205581a698268353cb6e94f81ca"
+   },
+   "funder_is_payee_it_paid": true,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0x23bf1ccbfde571d857a7674572d3e98d84f35683",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0x21d4a21b247d3d62926058260d23cb28efd71b29",
+   "first_in": {
+    "asset": "USDC",
+    "value": 1,
+    "at": "2026-10-11T07:19:31.000Z",
+    "tx": "0x9b7fe720aa0ea794d7fcc9753b598cc4b549059474ea531bc1dbf59f1f598cfe"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0x2704b75cf050a5d556ebc541f1417db12a035212",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0x1796a56b5446a4d7d32914aa645ba1d3730ae81d",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.0005,
+    "at": "2023-08-06T19:21:57.000Z",
+    "tx": "0xf1dbd64df34c25d2530a93664532054d7839f178b4cd41e90068f936aac31644"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0x2e1e0cc29acb66a979a14e07ac749d02ee87145a",
+   "rows": 6,
+   "agents": 2,
+   "first_funder": "0x4c82797d262652fbe7c13390487bd7474de2b174",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.11,
+    "at": "2026-07-07T16:19:27.000Z",
+    "tx": "0x3ffb9f78e5c5e4f2b33ca0a0f7087ef25fdc499092cb232e5c2a3a062e8ca775"
+   },
+   "funder_is_payee_it_paid": true,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0x2f13435d8b1a27ba717972b0ee598a2a2967b5c5",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0x0e79065b5f11b5bd1e62b935a600976fff3754b9",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.000005,
+    "at": "2026-06-09T17:19:19.000Z",
+    "tx": "0x16944952dd4b55f67b781b2d1c094d962e59e80e0ee3c54f391e3dff3aa83648"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0x369d04f08f245454926ac96a0164a634fd94660b",
+   "rows": 458,
+   "agents": 11,
+   "first_funder": "0xc12ecf02448e0e56dad9c0d5473553b80d030d75",
+   "first_in": {
+    "asset": "USDC",
+    "value": 3,
+    "at": "2026-03-05T05:24:19.000Z",
+    "tx": "0x7e4a682354ee7ad6548b6ff74c829755c451f16491e24227ccf9468fbd82e3ec"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0x3aebb73a33377f0d6fc2195f83559635adee8408",
+   "rows": 4,
+   "agents": 1,
+   "first_funder": "0xd152f549545093347a162dce210e7293f1452150",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.1,
+    "at": "2026-02-22T04:42:59.000Z",
+    "tx": "0x7c702199c47a0e54c11e7c24307ce708f47b59a2259c48085494c89324fb74e9"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 7
+  },
+  {
+   "rater": "0x4435b5cd4fc788d58ae1d324d974a0b62001927c",
+   "rows": 2,
+   "agents": 1,
+   "first_funder": "0xdb217e96cee043cdc91b3ad8d375ad1d437ccc7c",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.1,
+    "at": "2026-10-05T18:07:19.000Z",
+    "tx": "0x130dcc21197f69255d8b2af7631669e27d3dddbe042c2f98acd191bed0906fdf"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": true,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0x46bdfd8256ceeb3325725cb3b81701c3e2e32ebd",
+   "rows": 2,
+   "agents": 1,
+   "first_funder": "0xd152f549545093347a162dce210e7293f1452150",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.1,
+    "at": "2026-02-22T04:42:59.000Z",
+    "tx": "0x7c702199c47a0e54c11e7c24307ce708f47b59a2259c48085494c89324fb74e9"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 7
+  },
+  {
+   "rater": "0x46e68a7b05b101e26a4b57731e76d61da7e228ce",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0xe4edb277e41dc89ab076a1f049f4a3efa700bce8",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.005000000000000022,
+    "at": "2023-08-10T22:55:33.000Z",
+    "tx": "0xa04cd0dea1c79db62aa6521ff2aec3e336f96d7fa27e828dd399c5772e8de1b7"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 4
+  },
+  {
+   "rater": "0x5975442e9608f71cea6e9b1f3841b5a045e0500d",
+   "rows": 6,
+   "agents": 2,
+   "first_funder": "0xd152f549545093347a162dce210e7293f1452150",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.1,
+    "at": "2026-02-22T04:42:59.000Z",
+    "tx": "0x7c702199c47a0e54c11e7c24307ce708f47b59a2259c48085494c89324fb74e9"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 7
+  },
+  {
+   "rater": "0x633859e219acdf890c9304c1f4b300e7ac8a554d",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0x80c67432656d59144ceff962e8faf8926599bcf8",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.007942000000000012,
+    "at": "2023-08-07T16:35:13.000Z",
+    "tx": "0x8d900f06f60bf3bb2cea9c60a9504abf0cee25f5692f8d5dfa81f7416e38d0f3"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 2
+  },
+  {
+   "rater": "0x6a3194aa59843b1bdd08003aad79259dbdb39a3a",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0xae51f2efe70e57b994be8f7f97c4dc824c51802a",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.05,
+    "at": "2026-06-08T13:50:51.000Z",
+    "tx": "0x17f55fc1aa566a3be4f8405d47db34dcbb441bcba0cef5aee7423603dc5c6f4f"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0x75b7bd8e5b77fad888da3e3061b8a1a0636ca5af",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0x80c67432656d59144ceff962e8faf8926599bcf8",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.005500000000000035,
+    "at": "2023-08-08T23:21:01.000Z",
+    "tx": "0x87e0ca3a7ce99182bda127e69000d8fb8572c530977e237ec110cf2a7cccbde9"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 2
+  },
+  {
+   "rater": "0x7722dfae6bbed2fd02dc07455c2f5bf14be25e4a",
+   "rows": 17,
+   "agents": 17,
+   "first_funder": "0x5e617bac19912e6d212cb303ae84655e9e203532",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.05,
+    "at": "2026-10-22T18:36:57.000Z",
+    "tx": "0x4270052dbad95a7b766252837efe123451d469fb9bec423e8439b00b254830b4"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0x7d4218c79e2a0d15b00ff8f85a075541df647f1c",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0x2fc617e933a52713247ce25730f6695920b3befe",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.310704,
+    "at": "2023-09-10T21:26:11.000Z",
+    "tx": "0x1f66f9f3b7d6593ead2998a333050ccbcd34ba25ec86688cb4567d0644fa235c"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0x7dd8e144fe4e720831d62864ec2bbcb3a52b54b2",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0x3304e22ddaa22bcdc5fca2269b418046ae7b566a",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.2898,
+    "at": "2023-11-17T22:04:25.000Z",
+    "tx": "0x13b3116ec9a5aacd59b207652d7f5a1c05c37c28bc3affddb7bdab28be3967f5"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0x857fe6150401bfb4641fe0d2b2621cc3b05543cd",
+   "rows": 129,
+   "agents": 22,
+   "first_funder": "0xe4dc963c56979e0260fc146b87ee24f18220e545",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.0003,
+    "at": "2025-11-07T19:05:41.000Z",
+    "tx": "0x7fb15eadf88479706ac5b92bfdc62edaae6b6b3c164dc27b22777d071b28af31"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0x8e503212c3c0806adecd2cc24f74379a3dedcbbc",
+   "rows": 58,
+   "agents": 7,
+   "first_funder": "0xd152f549545093347a162dce210e7293f1452150",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.1,
+    "at": "2026-02-22T04:42:59.000Z",
+    "tx": "0x7c702199c47a0e54c11e7c24307ce708f47b59a2259c48085494c89324fb74e9"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 7
+  },
+  {
+   "rater": "0x8fedc500e189d2617bf8c4f543c20cec74251e0e",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.013366,
+    "at": "2025-03-31T10:57:53.000Z",
+    "tx": "0x4b1b540e6959dc7a3f75462621f452ad6c68c4597f47521ade91acdf01be197a"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 2
+  },
+  {
+   "rater": "0x945659f0eb9c34487b0c0f61ed7e9d279ace8f09",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0xd3868e1ed738ced6945a574a7c769433bed5d474",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.3,
+    "at": "2026-07-08T03:50:11.000Z",
+    "tx": "0x16d2cc75a975aea52fb769ad5b04dedc4982ff48809434303a916ac842cd3f69"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": true,
+   "raters_sharing_funder": 3
+  },
+  {
+   "rater": "0x9b0b27c20df10bfc667f4316d7175166ff8c4c2c",
+   "rows": 2,
+   "agents": 2,
+   "first_funder": "0x6abc2b575ec66701c17dad96dda97f22b837849e",
+   "first_in": {
+    "asset": "USDC",
+    "value": 1,
+    "at": "2026-08-28T18:36:59.000Z",
+    "tx": "0x5b0d3a22a37a3cf593bc10a8299c66314e5a8be65e581b51b2f76a4bc0ff897a"
+   },
+   "funder_is_payee_it_paid": true,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0x9b59abf3dc92e7f60a6eeb7c1dedc6deb0bb4e51",
+   "rows": 6,
+   "agents": 6,
+   "first_funder": "0x6777e11fb0a7917b8110b7dab9188aa3f6d23986",
+   "first_in": {
+    "asset": "USDC",
+    "value": 5,
+    "at": "2026-09-28T07:46:43.000Z",
+    "tx": "0x3349b400cf66034117f7eba9185bdc2025a3a3682014cbb6e1144e8be75e2db1"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0xa23c85d2fb7c101169e75829f98209365c6938dc",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0xa23c85d2fb7c101169e75829f98209365c6938dc",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.001,
+    "at": "2023-07-23T04:38:35.000Z",
+    "tx": "0xc1ac9bb64822031e002ce8ee1dd8ad189f4a70d7286926d8832b477215be0ed2"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0xa3279f744438f83bc75ce9f8a8282c448f97cc8a",
+   "rows": 35,
+   "agents": 8,
+   "first_funder": "0xd152f549545093347a162dce210e7293f1452150",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.1,
+    "at": "2026-02-22T04:42:59.000Z",
+    "tx": "0x7c702199c47a0e54c11e7c24307ce708f47b59a2259c48085494c89324fb74e9"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 7
+  },
+  {
+   "rater": "0xa615f34b170329507b37c142f8f812b8e1393beb",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0xa615f34b170329507b37c142f8f812b8e1393beb",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.0044,
+    "at": "2023-07-16T12:35:59.000Z",
+    "tx": "0x976886d01ee4087e4e95903978cce2cbf0da82816b75be66488b8a4dccec45ba"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0xaa4e9c738944431b115e0203fada90a349584a74",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0xe4edb277e41dc89ab076a1f049f4a3efa700bce8",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.00505000000000001,
+    "at": "2023-08-09T14:02:29.000Z",
+    "tx": "0xc9b8b2edc86361dc2d9cbd605013df7b0d0b0ce561f0bb0667457a51a9473b8d"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 4
+  },
+  {
+   "rater": "0xaf95b213f44f0177e3a82e2d959524dd1e2a1174",
+   "rows": 11,
+   "agents": 3,
+   "first_funder": "0xd3868e1ed738ced6945a574a7c769433bed5d474",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.3,
+    "at": "2026-07-08T03:50:11.000Z",
+    "tx": "0x551f7b402d6990b6b16deca80696ad94d0b7a075357c1bb4a713649da4d31a02"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": true,
+   "raters_sharing_funder": 3
+  },
+  {
+   "rater": "0xb684898d3f4437d93848456141445c66aa322b13",
+   "rows": 15,
+   "agents": 3,
+   "first_funder": "0xee7ae85f2fe2239e27d9c1e23fffe168d63b4055",
+   "first_in": {
+    "asset": "USDC",
+    "value": 4.8,
+    "at": "2026-07-07T03:52:55.000Z",
+    "tx": "0x1af80c141ab9c69aa31fc705b20982beb199c037c26ff48319291234dfa720d8"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0xcafe434febdebdf1f8407175af7665433887866b",
+   "rows": 2,
+   "agents": 1,
+   "first_funder": "0x20fe51a9229eef2cf8ad9e89d91cab9312cf3b7a",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.00677802,
+    "at": "2026-06-16T13:13:11.000Z",
+    "tx": "0x870e43d6cc79f8da6d573bc4b1e038ce5ebf9567ababb24e68e6f5017f38409a"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0xcb85bbd8fcc586298b8d1961eae807af0846f71d",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0x3afb5ec38dc42d310e4552f19da56b13dc2ff8fc",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.0001,
+    "at": "2026-04-12T16:44:17.000Z",
+    "tx": "0x927c73db2c5b0a7021d9e2030de0c77080d8875c44ad1490b58e4c3427abb0e1"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0xce2ea993d15308d4a5f51cebf1ddb1e0e1fce906",
+   "rows": 3,
+   "agents": 1,
+   "first_funder": "0xef6a15b3675390e2896c99a4d12d51f9dfbd779e",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.15,
+    "at": "2025-08-18T12:15:21.000Z",
+    "tx": "0x37f2250a2f1e222638279a4c5eedc9d19e8eb74b5a89ac6dac59400078c159d7"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0xd3868e1ed738ced6945a574a7c769433bed5d474",
+   "rows": 15,
+   "agents": 9,
+   "first_funder": "0x555ce236c0220695b68341bc48c68d52210cc35b",
+   "first_in": {
+    "asset": "USDC",
+    "value": 9.242601,
+    "at": "2025-11-05T04:25:01.000Z",
+    "tx": "0xcc2e0b83d93c58257f1a029448c35d625226b2268f3d9c3da9768217c36b2860"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0xd45f0805d99b8a61bb0320ac2d501dacf4517249",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0xe4edb277e41dc89ab076a1f049f4a3efa700bce8",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.005000000000000005,
+    "at": "2023-08-09T19:29:49.000Z",
+    "tx": "0x64a363479b2e30f893b690fce7c3218d2511ecdb9cf75e765e30ea4301baf8c3"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 4
+  },
+  {
+   "rater": "0xd5de024987e83423ea8572fb7004422085eaa649",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.00081888,
+    "at": "2024-03-28T18:31:57.000Z",
+    "tx": "0xead6e8b2ee8f3cfb44937e33c04c1f348abf57eb8209f080887792850a03149a"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 2
+  },
+  {
+   "rater": "0xd7bee67cc28f983ac14645d6537489c289cc7e52",
+   "rows": 39,
+   "agents": 4,
+   "first_funder": "0xd951a399d7ad07debf2796278108f64742645ad1",
+   "first_in": {
+    "asset": "USDC",
+    "value": 1,
+    "at": "2026-02-11T19:01:21.000Z",
+    "tx": "0x177cae92efc3898ff10b5de6be0e341a7df64e4ba17d1180dd977ed668a047eb"
+   },
+   "funder_is_payee_it_paid": true,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0xdb217e96cee043cdc91b3ad8d375ad1d437ccc7c",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0x349941d57d6f904504df866f97637e9c520dc2a1",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.000013504932239765,
+    "at": "2026-09-26T02:34:29.000Z",
+    "tx": "0xd5fe4894327a9aa0c62976a48063c898609ab3d315de1ecc9fb5f56a1e370de7"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0xddc6cc3e4d11c1f3527b867c7dad4ed9869c33f7",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0x3c0820e2dabd5feae1fd03b78079dee15c7f83d8",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.02,
+    "at": "2026-06-04T09:28:21.000Z",
+    "tx": "0x8112aa65f3fd81d0fc05103af2742cf29dd40c243a5f1064ed105ffece15a85b"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0xdfd59b339c29acf1811cc85469e6cf13429d4d8c",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0x4de5b9d679b4ac41e394cb97154983c2c052cfd4",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.0005,
+    "at": "2026-02-04T19:29:15.000Z",
+    "tx": "0xf53da6bc1955cbe2a99296c6128af47aaeef8b1bf90b4dbe218f4c405162a741"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 1
+  },
+  {
+   "rater": "0xe3fb9e1592b1f445d984e9fa4db2abb3d04eacdc",
+   "rows": 14,
+   "agents": 7,
+   "first_funder": "0xd152f549545093347a162dce210e7293f1452150",
+   "first_in": {
+    "asset": "USDC",
+    "value": 0.1,
+    "at": "2026-02-22T04:42:59.000Z",
+    "tx": "0x7c702199c47a0e54c11e7c24307ce708f47b59a2259c48085494c89324fb74e9"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 7
+  },
+  {
+   "rater": "0xe7bbb12e10be183e25244a4da4708003280cccfc",
+   "rows": 1,
+   "agents": 1,
+   "first_funder": "0xe4edb277e41dc89ab076a1f049f4a3efa700bce8",
+   "first_in": {
+    "asset": "ETH",
+    "value": 0.005200000000000014,
+    "at": "2023-08-08T17:53:05.000Z",
+    "tx": "0xf9d33432202b5d97152b42bd18f798b9a77c30b42b978b0ef281ed7050bc5709"
+   },
+   "funder_is_payee_it_paid": false,
+   "funder_is_another_rater": false,
+   "raters_sharing_funder": 4
+  }
+ ],
+ "shared_funders": [
+  {
+   "funder": "0xd152f549545093347a162dce210e7293f1452150",
+   "raters": 7
+  },
+  {
+   "funder": "0xd3868e1ed738ced6945a574a7c769433bed5d474",
+   "raters": 3
+  },
+  {
+   "funder": "0xe4edb277e41dc89ab076a1f049f4a3efa700bce8",
+   "raters": 4
+  },
+  {
+   "funder": "0x80c67432656d59144ceff962e8faf8926599bcf8",
+   "raters": 2
+  },
+  {
+   "funder": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
+   "raters": 2
+  }
+ ]
+}
