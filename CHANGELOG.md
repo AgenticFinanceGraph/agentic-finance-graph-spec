@@ -1,5 +1,12 @@
 # Changelog
 
+## Fixture of 1 December 2026 (no release)
+
+- **`fixtures/erc8004-base-grounded-feedback-v2-2026-12-01.csv`: the monthly re-run under rule v2.** 861 of 644,835 feedback entries on Base follow a payment from the rater (0.134%), from 45 raters on 113 agents; 858 of them are the entries of the 16 November file and three are new. Notes: `fixtures/erc8004-base-grounded-feedback-v2-2026-12-01.md`.
+- **Four descriptive columns**, as said on erc-8004-contracts#99 on 3 November: `agent_raters`, `agent_largest_rater_share`, `rater_first_funder` and `raters_sharing_first_funder`. `fixtures/add-rater-columns.mjs` adds them from the readings in `fixtures/erc8004-raters-first-funder-2026-12-01.json`. The count rule does not use them.
+- **A fixed pick for the rail column.** A payment between two agents is in the ledger twice, as the payer's payment and as the recipient's income, and the database chose between the two. Now the `x402` reading is taken first, then the lower event id: 813 / 48 in this file, and 810 / 48 at the 16 November cutoff where that file says 834 / 24. The count of entries does not depend on it.
+- **`fixtures/check-fixture.mjs`** also prints the largest rater's share, the three largest raters' share and the agents with one rater for every fixture, and checks the new columns against its own recount when a file has them. `fixtures/erc8004-grounded-v2-owner-check-2026-12-01.json` holds the three new rows for `check-owner-at-payment.mjs`.
+
 ## 0.12.0 — 26 November 2026
 
 421 definitions (41 new), re-exported verbatim at 22:58 UTC; checks and test vectors unchanged. SPEC.md describes own positions and left control under version 2.

@@ -75,6 +75,38 @@ body.forEach((r, i) => {
   if (!(paid < rated)) fail(n, "payment_at is not before feedback_at");
 });
 
+// Who rates: recounted from the file for every fixture. The files from 1 December 2026 on carry four descriptive
+// columns (added by add-rater-columns.mjs); when they are present, each row's values are checked against the recount.
+const perAgent = new Map();
+const perRater = new Map();
+for (const r of body) {
+  const m = perAgent.get(get(r, "agent_id")) || new Map();
+  m.set(get(r, "rater"), (m.get(get(r, "rater")) || 0) + 1);
+  perAgent.set(get(r, "agent_id"), m);
+  perRater.set(get(r, "rater"), (perRater.get(get(r, "rater")) || 0) + 1);
+}
+const raterCols = ["agent_raters", "agent_largest_rater_share", "rater_first_funder", "raters_sharing_first_funder"];
+const hasRaterCols = raterCols.every((c) => c in col);
+const funderOf = new Map();
+const sharing = new Map();
+if (hasRaterCols) {
+  body.forEach((r, i) => {
+    const n = i + 2, a = get(r, "rater"), f = get(r, "rater_first_funder");
+    if (f !== "" && !addr.test(f)) fail(n, "rater_first_funder is not a lower-case address");
+    if (funderOf.has(a) && funderOf.get(a) !== f) fail(n, "one rater has two first funders in the file");
+    funderOf.set(a, f);
+  });
+  for (const f of funderOf.values()) if (f) sharing.set(f, (sharing.get(f) || 0) + 1);
+  body.forEach((r, i) => {
+    const n = i + 2, m = perAgent.get(get(r, "agent_id"));
+    const rowsOfAgent = [...m.values()].reduce((x, y) => x + y, 0), largest = Math.max(...m.values());
+    const share = (largest / rowsOfAgent).toFixed(4), f = get(r, "rater_first_funder");
+    if (Number(get(r, "agent_raters")) !== m.size) fail(n, `agent_raters is ${get(r, "agent_raters")}, the file holds ${m.size}`);
+    if (get(r, "agent_largest_rater_share") !== share) fail(n, `agent_largest_rater_share is ${get(r, "agent_largest_rater_share")}, the file gives ${share}`);
+    if (f && Number(get(r, "raters_sharing_first_funder")) !== sharing.get(f)) fail(n, `raters_sharing_first_funder is ${get(r, "raters_sharing_first_funder")}, the file holds ${sharing.get(f)}`);
+  });
+}
+
 const distinct = (c) => new Set(body.map((r) => get(r, c))).size;
 const amounts = body.map((r) => Number(get(r, "amount_usd"))).sort((a, b) => a - b);
 const median = amounts.length % 2
@@ -95,10 +127,20 @@ console.log(`rail            ${Object.entries(rails).map(([k, v]) => `${k} ${v}`
 console.log(`asset           ${Object.entries(assets).map(([k, v]) => `${k} ${v}`).join(", ")}`);
 console.log(`median payment  $${median.toFixed(2)}`);
 console.log(`with a feedback URI ${body.filter((r) => get(r, "feedback_uri") !== "").length}`);
+const byRows = [...perRater.values()].sort((a, b) => b - a);
+const pct = (n) => `${((n / body.length) * 100).toFixed(1)}%`;
+console.log(`largest rater   ${byRows[0]} rows (${pct(byRows[0])}); the three largest ${pct(byRows.slice(0, 3).reduce((a, b) => a + b, 0))}`);
+console.log(`agents with one rater ${[...perAgent.values()].filter((m) => m.size === 1).length} of ${perAgent.size}`);
+if (hasRaterCols) {
+  const sharedRaters = [...funderOf.entries()].filter(([, f]) => f && sharing.get(f) > 1).map(([a]) => a);
+  const sharedRows = sharedRaters.reduce((n, a) => n + perRater.get(a), 0);
+  console.log(`first funders   ${[...sharing.values()].filter((n) => n > 1).length} shared by two or more raters; ${sharedRaters.length} raters and ${sharedRows} rows (${pct(sharedRows)}) behind them`);
+  console.log(`raters without a first funder read ${[...funderOf.values()].filter((f) => f === "").length}`);
+}
 
 if (failureCount) {
   console.error(`\n${failureCount} invariant failure(s), first ${failures.length} shown:`);
   for (const f of failures) console.error(`  ${f}`);
   process.exit(1);
 }
-console.log("\nall rows pass: payment before rating, Base CAIP-10 payee, known rail, positive amount");
+console.log("\nall rows pass: payment before rating, Base CAIP-10 payee, known rail, positive amount" + (hasRaterCols ? ", rater columns equal to the recount" : ""));

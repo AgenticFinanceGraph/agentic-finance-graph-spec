@@ -1,0 +1,25 @@
+{
+ "note": "The three rows that are new in the fixture of 1 December 2026 (rule v2 of payment-grounded feedback), to be read from a public Base node at the block of each payment: ownerOf(token) at that block must be the address that was paid. Cutoff of the rows: 2026-12-01T00:00:00Z.",
+ "cutoff": "2026-12-01T00:00:00Z",
+ "dropped": [],
+ "kept": [
+  {
+   "agent_id": "58492",
+   "payee": "0x4cffda4ff0a6c4918609067d2f77aad6dfc9ae9b",
+   "payment_tx": "0x4d1c30ccb89db13a8204f5577dd1358a5d44aaac580e557038b4562957330cd6",
+   "payment_at": "2026-11-20T18:04:18.000Z"
+  },
+  {
+   "agent_id": "58492",
+   "payee": "0x4cffda4ff0a6c4918609067d2f77aad6dfc9ae9b",
+   "payment_tx": "0x72c49d6bb7f72bb7bbabda68eee4a9289818184f92c53541665d9d623314affa",
+   "payment_at": "2026-11-20T22:30:37.000Z"
+  },
+  {
+   "agent_id": "58492",
+   "payee": "0x4cffda4ff0a6c4918609067d2f77aad6dfc9ae9b",
+   "payment_tx": "0xbc4c5da93ca267acd80df9be0a989553f7b110b37973719d76ca237c2f24f900",
+   "payment_at": "2026-11-20T22:37:25.000Z"
+  }
+ ]
+}
