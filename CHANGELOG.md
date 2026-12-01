@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.13.0 — 1 December 2026
+
+431 definitions (10 new), re-exported verbatim at 18:09 UTC; checks and test vectors unchanged. No body hash differs from 0.12.0.
+
+- **x402 on Base, read by route** (1 Dec): `x402.base.routes.v1`. Every USDC payment on Base made by an EIP-3009 authorisation in a day, sorted by the sender of its transaction. Published for 26 to 30 November at <https://agenticfinancegraph.com/x402-on-base-by-route>.
+- **Token burns are not settlements** (1 Dec, register `cp-2026-12-01-x402-burn-addresses-are-not-sellers`): `x402.settle.submitter.v5` leaves out transfers into the zero address and the dead address, which a public index of x402 services lists as payees. `x402.settle.oversize.v1` carries a dated note.
+- **The facilitator lists read again** (1 Dec, register `cp-2026-12-01-x402-facilitator-list-refreshed`): `x402.base.facilitated.share.24h.v2`, the share of EIP-3009 settlement transactions on Base sent by an address on the public x402 facilitator lists, against a dated snapshot of those lists.
+- **Is this address registration N's wallet now** (30 Nov): `registration.wallet.now.v1`. For a Base registration and an address: whether the address has an open binding to the registration, and of which kind.
+- **Drain-shaped payments, read from their own transaction** (27 and 30 Nov): `detector.drain_pattern.v5` gives a token we do not price a price at the block's time before the test, and `detector.drain_pattern.v6` compares exact values where v5 rounded to cents.
+- **A tenth payee fact** (27 Nov): `payee.facts.v3` adds `shared_new_destination`, whether several agents with different owners each made a large first payment into the address while it was new. Gate receipts name v3 since 27 November, 08:00 UTC (dated notes on `gate.receipt.v2` and `gate.receipt.v3`).
+- **Decoys, published keys and imitated addresses** (29 Nov): `canary.trigger.v2` (a planted decoy was touched, or money left a planted address), `wallet.key.public.v1` (an address whose private key is published, such as the default development accounts of common tools) and `address.imitations.v1` (the look-alikes planted against a paid address).
+- **A dated note on `poison.copy_lag.pairs.v1`** (27 Nov): from that day a campaign plants fake-symbol tokens within seconds of the payment they copy.
+- **Five definitions of 0.12.0 are superseded since**, each naming its successor (`superseded_by`) and its last day (`valid_until`): `canary.trigger.v1`, `detector.drain_pattern.v4`, `payee.facts.v2`, `x402.base.facilitated.share.24h.v1` and `x402.settle.submitter.v4`. They stay published.
+
 ## Fixture of 1 December 2026 (no release)
 
 - **`fixtures/erc8004-base-grounded-feedback-v2-2026-12-01.csv`: the monthly re-run under rule v2.** 861 of 644,835 feedback entries on Base follow a payment from the rater (0.134%), from 45 raters on 113 agents; 858 of them are the entries of the 16 November file and three are new. Notes: `fixtures/erc8004-base-grounded-feedback-v2-2026-12-01.md`.

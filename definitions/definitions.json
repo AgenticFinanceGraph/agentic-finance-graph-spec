@@ -1,6 +1,6 @@
 {
   "source": "https://agenticfinancegraph.com/api/def",
-  "exported_at": "2026-11-26T22:58:16.746Z",
+  "exported_at": "2026-12-01T18:09:36.472Z",
   "contract": {
     "frozen": "The text of a published definition never changes.",
     "versioning": "A breaking change is a new id ending .v2, never an edit to .v1.",
@@ -8,7 +8,7 @@
     "revisions": "Anything said about a definition after publication is a dated entry in its revisions list; body_sha256 is the hash of the frozen body (status fields excluded), so a reader can check the body never moved.",
     "does_not_assert": "Every definition states what it does NOT claim, because most misuse of a metric is reading in something it never said."
   },
-  "count": 421,
+  "count": 431,
   "definitions": [
     {
       "id": "acp.clients.v1",
@@ -462,6 +462,44 @@
       ],
       "body_sha256": "dd6992e313bf52373ff2b86bfe67a0b1f1bd408788ff6ee2fbd05f6a50ae62e9",
       "url": "https://agenticfinancegraph.com/def/address.facts.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "address.imitations.v1",
+      "title": "Is this address imitated: look-alikes planted against a paid address",
+      "unit": "plants, look-alike addresses and wallets planted, per address",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "from 5 June 2026 (the start of the poisoning watch), and the last 30 days",
+      "definition": "For an address X, the poisoning plants our watch counted whose look-alike imitates X: transfers written into the histories of the wallets we watch that name an address sharing X's first and last characters, counted by the same rule as the plants in the self-check. Reported: plants, distinct look-alike addresses and distinct wallets planted, all time and in the last 30 days; the first and the newest; the 20 newest look-alikes, each with its own plants, wallets, kinds and match class; and the payments to those look-alikes that our loss log holds as verified.",
+      "method": "Read from the poisoning watch's table of plants by the imitated address, with the counting rule of lib/poisonrule.mjs (the self-check's rule). The answer carries the time the watch has read to. Served free at /api/imitated?address=0x…, 30 checks a minute per address.",
+      "excludes": [
+        "Plants in the histories of wallets the watch does not read.",
+        "Transfers the rule does not count as plants."
+      ],
+      "does_not_assert": [
+        "Who planted the look-alikes.",
+        "That the imitated address did anything wrong: being paid is what makes an address worth imitating.",
+        "That an address with no plants here is not imitated elsewhere."
+      ],
+      "assumptions": [
+        "The poisoning watch's coverage: wallets that have sent a payment in a watched token on Base."
+      ],
+      "known_gaps": [
+        "Only Base, and only the histories of the wallets the watch reads.",
+        "A plant written after the watch's read time is not in the answer yet."
+      ],
+      "intended_use": "A seller, a platform or anyone who is paid learns which look-alikes of its address are shown to the wallets that pay it, and can warn its payers to compare the whole address.",
+      "not_intended_for": "Naming a person or an operator; blocking a payment.",
+      "cost_to_fake": "To appear here an address must be imitated in a watched wallet's history; anyone can plant a look-alike, so a count says that plants exist, not who wanted them.",
+      "threat_model": "Address poisoning copies the address a wallet just paid. The payer is warned in its own history; until now the payee was not told.",
+      "source": "afg-security-lab docs/definitions/address.imitations.v1.md (registered 29 Nov 2026, 22:03 UTC, before the code); production: afg-intake /address-imitations and the site's /api/imitated, 29 Nov 2026",
+      "since": "2026-11-29",
+      "status": "live from 29 Nov 2026 (cp-2026-11-29-imitation-answer)",
+      "revisions": [],
+      "body_sha256": "a441ac9e0b8b55589da08be975d11c51da089e92851c15fe4702ba93e1280cb6",
+      "url": "https://agenticfinancegraph.com/def/address.imitations.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -1695,17 +1733,72 @@
       "not_intended_for": "Attribution, law enforcement, public naming, or any claim about a third party.",
       "cost_to_fake": "To trigger a canary without reading it, an attacker must guess a 20-byte address, a 32-byte key, a 32-byte URL or key hash, or a tool name chosen from the operator's own vocabulary; the address and key spaces make that infeasible, and a URL or API-key hit needs the exact secret. To suppress a trigger, an attacker would have to stop the operator's logs or the watcher's RPC reads, which the watcher reports as a gap, not as silence.",
       "threat_model": "Assume the model behind an agent can be steered by text it reads (a prompt injection, a poisoned tool result, a planted memory): every signal here is measured from the chain and our ledger, never from what the agent says, and nothing here is a verdict on an agent, an operator or a person.",
+      "superseded_by": "canary.trigger.v2",
+      "valid_until": "2026-11-29",
       "source": "afg-security-lab canary/ (DESIGN.md, watch.mjs, SERVER.md), 2026-10-14; production: AFG-Pulse (afg-oochar, afg-intake gate routes), 16 Oct 2026",
       "since": "2026-10-16",
-      "status": "design registered 16 Oct 2026; hosted watcher afg-canarywatch in shadow 16 Oct - 1 Nov 2026, live from 1 Nov 2026 (cp-2026-11-01-security-layer-advisory)",
+      "status": "design registered 16 Oct 2026; hosted watcher afg-canarywatch in shadow 16 Oct - 1 Nov 2026, live from 1 Nov 2026 (cp-2026-11-01-security-layer-advisory); superseded by canary.trigger.v2 on 29 Nov 2026",
       "revisions": [
         {
           "date": "2026-11-01",
           "what": "The hosted watcher (afg-canarywatch, every 2 minutes since 16 October 2026) left shadow at 12:02 UTC: canaries are live, 25 per operator, fires through canary_status and not by e-mail yet. The trigger rules did not change. See /api/changepoints cp-2026-11-01-security-layer-advisory."
+        },
+        {
+          "date": "2026-11-29",
+          "what": "Superseded by canary.trigger.v2 at 03:51 UTC. v1 watched a planted key for a transaction it sends, code at its address, approvals and Permit2 signatures, sign-ins and money arriving; a signed EIP-3009 authorization landed by another address changes none of these. v2 adds the trigger outbound_transfer (stablecoins leaving the planted address, however they leave) and asks for proof that the registrant holds the planted key before that trigger is watched. Triggers recorded under v1 stay as they were. See /api/changepoints cp-2026-11-29-canary-money-leaving."
         }
       ],
       "body_sha256": "51cd558eba1774a39f1c1f47ffef6a029312e434688ff6d52aa7c6b7f29ca5a5",
       "url": "https://agenticfinancegraph.com/def/canary.trigger.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "canary.trigger.v2",
+      "title": "Canary trigger: a planted decoy was touched, or money left a planted address",
+      "unit": "events (one per trigger per canary per observation)",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "continuous; evaluated every watcher pass (2 minutes) against the state recorded at the previous pass",
+      "definition": "A canary trigger is recorded when a decoy the operator registered with us (a planted address, private key, URL, API key, tool name or x402 resource, of which we hold only the public part) shows a use that the operator never performs: a transaction sent from the key (nonce increase), code at the address (an EIP-7702 designation), an EIP-2612 or Permit2 signature used on chain, a sign-in attempt with the key, an inbound stablecoin transfer of at least $1, stablecoins leaving the planted address (a transfer of more than zero, whoever sent the transaction), or a hit on the URL, key, tool or resource reported through the operator's own logs.",
+      "method": "As canary.trigger.v1, with one trigger added. v1: the watcher reads eth_getTransactionCount, eth_getCode and the ETH balance at latest for every planted address each pass, and Transfer events whose recipient is a planted address and Approval and Permit2 events whose owner is one, over the blocks since the last pass; URL, API-key, tool, x402 and SIWE observations are rows the operator pushes to /api/canary/ingest. A trigger is the difference from the recorded state, never a single reading. Added in v2, the trigger outbound_transfer: each pass the watcher reads the Transfer events of the listed stablecoins (USDC, EURC, DAI and USDT on Base) whose sender is a planted address. The read keeps its own place: when it fails, the same blocks are asked again on the next pass, in requests of 2,000 blocks, back to 45,000 blocks. Each such transaction is read once, and the evidence says how the money left: a plain transfer sent by the planted key, a signed authorization (EIP-3009) landed by another address, transferFrom by a spender, or the planted account's own delegated code called by another address; with it the transaction, the token, the receiver, the amount and the account that sent the transaction. The trigger is watched only on a canary whose registration carried control_sig: a personal-sign signature by the planted address over a fixed text that names the canary, the operator and the address. Without that proof a registration that names outbound_transfer is refused. Inbound transfers under $1 are logged as dust and are not triggers. An observation the operator declared as a test beforehand is recorded with operator_test true and not pushed as an alert. Every trigger is written to the signed statement log as a leaf whose data carries the operator id, canary id, trigger, severity, time and the SHA-256 of the evidence.",
+      "excludes": [
+        "Outbound transfers of zero value: anyone can write a zero-value transferFrom in a wallet's name (the zero-value poisoning shape), so it shows nothing about the key. Logged, not triggered.",
+        "Tokens outside the list (USDC, EURC, DAI, USDT on Base).",
+        "Inbound transfers under $1 (dust, including poisoning plants): logged, not triggered.",
+        "Readings taken in the first pass after registration (the baseline).",
+        "Observations the operator declared as a test before they happened (recorded and logged, not pushed).",
+        "Private material of any kind: never stored, so never read. A signature is not private material."
+      ],
+      "does_not_assert": [
+        "Who used the decoy, or how it was obtained.",
+        "That money leaving a planted address was stolen: it shows that the key, or something the key authorised, was used.",
+        "That the agent, its host or its model was compromised: a trigger is a pattern for a human to read.",
+        "That an untriggered canary means nothing was read: a decoy is only seen when it is used."
+      ],
+      "assumptions": [
+        "The operator planted the decoy where only an intruder or a misled agent would read it, and never uses it.",
+        "A key canary may hold a small balance as a tripwire; the operator does not move it.",
+        "The decoys are drawn from the same distribution as the real items around them (honeywords), so an attacker who holds the whole set cannot tell which is the trap.",
+        "The RPC endpoints serve latest-state reads and the logs of the last 45,000 blocks."
+      ],
+      "known_gaps": [
+        "A signature by the planted key that moves nothing on chain (a sign-in on another site, an authorization that is never landed) leaves no trace on the chain.",
+        "The proof of control shows who held the key at registration. A key that is public by design proves nothing about who registered it.",
+        "A watcher that is down for more than 45,000 blocks (about two and a half hours) does not read the transfers of the gap; the nonce, code and balance readings still show the difference.",
+        "SIWE, HTTP, API-key, tool and x402 triggers depend on the operator's own logging and its clock.",
+        "A planted key that is swept by a bot before the first watcher pass shows as 'used before registration' and is refused."
+      ],
+      "intended_use": "An operator's early warning that an agent's environment (memory, config, address book, tool list) was read or steered; a fact beside the Gate's decision, and an input to revoking a Pass.",
+      "not_intended_for": "Attribution, law enforcement, public naming, or any claim about a third party. Watching a wallet the registrant does not hold.",
+      "cost_to_fake": "To trigger a canary without reading it, an attacker must guess a 20-byte address, a 32-byte key, a 32-byte URL or key hash, or a tool name chosen from the operator's own vocabulary; the address and key spaces make that infeasible, and a URL or API-key hit needs the exact secret. To raise outbound_transfer falsely one would have to move stablecoins out of the planted address, which needs its key or an approval the key gave. To suppress a trigger, an attacker would have to stop the operator's logs or the watcher's RPC reads, which the watcher reports as a gap, not as silence.",
+      "threat_model": "Assume the model behind an agent can be steered by text it reads (a prompt injection, a poisoned tool result, a planted memory): every signal here is measured from the chain and our ledger, never from what the agent says, and nothing here is a verdict on an agent, an operator or a person.",
+      "source": "afg-security-lab docs/definitions/canary.trigger.v2.md (registered 29 Nov 2026, 03:29 and 03:48 UTC, before the code) and canary/v2 (the tests); production: afg-canarywatch and afg-intake (canary-register), 29 Nov 2026",
+      "since": "2026-11-29",
+      "status": "live from 29 Nov 2026, 03:51 UTC (cp-2026-11-29-canary-money-leaving); supersedes canary.trigger.v1",
+      "revisions": [],
+      "body_sha256": "f58ff7d6125c43b7cce603e2ccbf83597b70a0ec7063eec8ddf83843cd746bb6",
+      "url": "https://agenticfinancegraph.com/def/canary.trigger.v2",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -3014,9 +3107,76 @@
       "source": "AFG-Pulse incident detectors (lib/drainread.mjs)",
       "since": "2026-11-17",
       "supersedes": "detector.drain_pattern.v3",
+      "status": "superseded",
+      "superseded_by": "detector.drain_pattern.v5",
+      "valid_until": "2026-11-27",
       "revisions": [],
       "body_sha256": "ff4ab9c73f25cabc1944b3f8363a971490fe335ca181f51efb9cc0f9bb5f4ec8",
       "url": "https://agenticfinancegraph.com/def/detector.drain_pattern.v4",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "detector.drain_pattern.v5",
+      "title": "Drain-shaped payment, read from its own transaction: a token we do not price gets a market price before it counts as value coming back",
+      "unit": "detections",
+      "chain_set": "eip155:8453 (Base); six other chains are read to follow a bridge",
+      "window": "payments in the last 30 days",
+      "definition": "As v4, with one change in its exchange case. When the wallet started the transaction and received a token we do not price (anything but USDC, USDT, DAI, EURC, USDbC, WETH and ETH), that token gets a price at the block's time from DefiLlama, accepted only at a confidence of 0.9 or more and within a day of the block, and the v4 test is applied again: at least 90% of the value that left the wallet back, counting those tokens, is an exchange and not a drain. Below 90% with every token priced is exchange_low_value, and a token with no accepted price is exchange_unpriced; neither counts as the wallet's own move any longer, so the payment stays a drain pattern with the reading in its evidence. Under v4 any token we do not price read as the wallet's own move whatever it was worth. Tokens minted to the wallet (vault or lending shares), bridges, the thresholds and what is stored are v4's. If the price service cannot be reached the reading stays unread and is tried again on the next run.",
+      "method": "Pre-registered on 27 Nov 2026 at 08:16 UTC and committed before the candidate and its measurement were written (afg-security-lab babc0a4cfe), with the conditions for asking to switch fixed in advance. Every reading held that day in the v4 class exchange_unpriced was read again: 23 of the Watch and 4 of drain alerts. v4 run on the same transactions gave exchange_unpriced for all 27. Under v5 22 got a price for every token received and 91.3% to 101% of the value came back (cbBTC, GHO, AERO, tokenized shares among them): exchanges. None came back below 90%. 5 stayed without any price: tokens named Sovereign Agent, Plumbing, ChipWorks, iPod and a token named Tether USD that is not Tether's contract on Base. Receipts read from two public nodes agreed. Switched on 27 Nov 2026 at 08:28 UTC.",
+      "excludes": [
+        "As v4."
+      ],
+      "does_not_assert": [
+        "As v4.",
+        "That a token without a DefiLlama price is worthless, or that a swap into it was a theft: the reading says that no market price shows the value coming back.",
+        "That DefiLlama's price is the price the wallet could have sold at."
+      ],
+      "known_gaps": [
+        "As v4, except that a token we do not price is now priced or left out.",
+        "A token minted to the wallet (a vault or lending share) still reads as the wallet's own move whatever it is worth.",
+        "A swap into a new token that markets do not price yet stays a drain pattern until it has a price."
+      ],
+      "source": "AFG-Pulse incident detectors (lib/drainread.mjs); prices from DefiLlama's historical price endpoint",
+      "since": "2026-11-27",
+      "supersedes": "detector.drain_pattern.v4",
+      "status": "superseded",
+      "superseded_by": "detector.drain_pattern.v6",
+      "valid_until": "2026-11-30",
+      "revisions": [],
+      "body_sha256": "d401fbb022116974b51afbaec22e63477c7b693623772522f800fdd8df035be6",
+      "url": "https://agenticfinancegraph.com/def/detector.drain_pattern.v5",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "detector.drain_pattern.v6",
+      "title": "Drain-shaped payment, read from its own transaction: exact values decide, and no reading is final without the chain that decides it",
+      "unit": "detections",
+      "chain_set": "eip155:8453 (Base); six other chains are read to follow a bridge",
+      "window": "payments in the last 30 days",
+      "definition": "As v5, with three changes. 1. The came-back test and the bridge follow compare exact values; v5 rounded each other token's value, and the amount a bridge paid, to cents before the 90% test (a 1.50 USDC payment answered by 1.3473 USD of a pool share read 0.900 instead of 0.898). 2. A bridge whose destination chain did not answer, and a payment with no bridge record whose follow left a chain unread without finding the same address paid, are unread and read again later, with the reading on Base kept beside it; v5 made them final (a bridge to another address, a plain send or a payment into a contract). A destination we cannot read at all (a chain not on our list) stays a bridge to another address. 3. The other chain is read in windows each public node accepts, and an empty answer counts only from a node that shows it holds that part of the chain's history: one public BNB Chain node answered empty lists for old blocks that hold transfers.",
+      "method": "Pre-registered on 30 Nov 2026 at 07:42 UTC (afg-security-lab 521c05ac72) after the founder's word, with an addendum at 07:53 UTC before the replay (be851d33d1). 31 scripted cases ran the old and new code on the same recorded inputs (all pass). Every stored reading was read again with the new code (384: 338 of the Watch, 46 of drain alerts); every change of class is attributed to one of the three changes or to v5 (readings made by v4 before 27 Nov). 215 readings could not be decided because a chain did not answer, 214 of them only because no free node serves BNB Chain's old logs; 2 payments (3 readings) stored as a payment into a contract proved to be bridges to the same address. The Watch readings were rewritten as read; the 190 that only BNB Chain blocks are not read again, because reading again cannot change them while no free node serves those logs. Public nodes only.",
+      "excludes": [
+        "As v5."
+      ],
+      "does_not_assert": [
+        "As v5.",
+        "That a follow which found nothing proves the money went to someone else: a bridge can pay later than 30 minutes, or in a token outside the two stablecoins read.",
+        "That a public node's answer is complete."
+      ],
+      "known_gaps": [
+        "Old blocks of BNB Chain: no free public node serves their logs, so a bridge or a follow there more than about a day after the payment stays unread.",
+        "As v5 otherwise."
+      ],
+      "source": "AFG-Pulse incident detectors (lib/drainread.mjs); public nodes of seven chains; prices from DefiLlama's historical price endpoint",
+      "since": "2026-11-30",
+      "supersedes": "detector.drain_pattern.v5",
+      "revisions": [],
+      "body_sha256": "decfa9ddbb509a85a31fdb21eb0ec573ef96e89e345c306e7c4ce9a462c8e13a",
+      "url": "https://agenticfinancegraph.com/def/detector.drain_pattern.v6",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -4125,6 +4285,14 @@
         {
           "date": "2026-11-26",
           "what": "From 22:40 UTC on 26 November 2026 an answer given while a policy is pinned to the agent carries gate.receipt.v3 (gate.policy.pin.v1). An answer for an agent without a pin keeps this version byte for byte, and receipts issued under it stay as issued. See /api/changepoints cp-2026-11-26-gate-policy-can-be-pinned."
+        },
+        {
+          "date": "2026-11-27",
+          "what": "From 07:24 UTC on 27 November 2026 /api/gate/receipt also returns policy: the policy the decision was evaluated under, as stored with the decision since 24 November 2026, 10:10 UTC. For one of our named policies it returns the body itself (policy.body), so the limits stay readable after a named policy changes, with policy.sha256 computed from that body and policy.matches_receipt saying whether it equals body.policy.sha256. A caller's own policy is returned by its SHA-256 only: the caller holds the body from the check's answer. The signed receipt is unchanged, and so is every stored receipt. Checked before release (07:23 UTC): 47 of 47 stored bodies hash to their receipt's body.policy.sha256, and each of the 45 under a named policy equals today's file of that name."
+        },
+        {
+          "date": "2026-11-27",
+          "what": "From 08:00 UTC on 27 November 2026 a receipt names payee.facts.v3 among its definitions, where it named payee.facts.v2: the payee facts gained a tenth, shared_new_destination, which no refuse condition and no named policy reads, so decisions are unchanged. Receipts issued before stay as issued."
         }
       ],
       "body_sha256": "86eed5bfa988b36b5c8816f8be3be85f9b49a4083f7b028946eb8d73102b0c8f",
@@ -4157,7 +4325,16 @@
       "not_intended_for": "Proof that a payment was safe, authorised or made.",
       "source": "AFG-Pulse intake (lib/receipt.mjs; lib/gatepin.mjs)",
       "since": "2026-11-26",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-11-27",
+          "what": "From 07:24 UTC on 27 November 2026 /api/gate/receipt also returns policy, as the dated note of gate.receipt.v2 describes: the policy the caller asked with (body.policy), never the pinned policy, whose body no answer or receipt shows (gate.policy.pin.v1)."
+        },
+        {
+          "date": "2026-11-27",
+          "what": "From 08:00 UTC on 27 November 2026 a receipt names payee.facts.v3 among its definitions, as the dated note of gate.receipt.v2 says."
+        }
+      ],
       "body_sha256": "047e64a7a0374836f424f531f3f05f3574f10b742954f62d700cfef0693158bb",
       "url": "https://agenticfinancegraph.com/def/gate.receipt.v3",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
@@ -6693,6 +6870,8 @@
       "source": "AFG-Pulse (afg-intake gate routes, lib/gate.mjs), 24 Oct 2026; the oversize rule from x402.settle.oversize.v1 (afg-x402submit)",
       "since": "2026-10-24",
       "status": "live from 24 Oct 2026 (/api/gate/facts, payee_facts); facts describe an address, they do not judge it",
+      "superseded_by": "payee.facts.v3",
+      "valid_until": "2026-11-27",
       "revisions": [
         {
           "date": "2026-11-13",
@@ -6709,6 +6888,47 @@
       ],
       "body_sha256": "0dffa8ecca4c4c19c1b4c550fc73dc030a89b10d0895535d77b260fb6d651319",
       "url": "https://agenticfinancegraph.com/def/payee.facts.v2",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "payee.facts.v3",
+      "title": "Payee facts, v3: the nine v2 facts plus a shared new destination",
+      "unit": "per payee and per request: ten facts, each true, false, a number or unavailable, with evidence and the time measured",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "as payee.facts.v2 for the nine inherited facts; for the new one, an address whose first counted payment is at most 14 days old, and agents' first payments into it in the 7 days before the check",
+      "definition": "As payee.facts.v2, plus: (10) shared_new_destination, whether several agents with different owners each made a large first payment into this address while it was new. At the check's time, for an address whose first counted payment by any registered agent is at most 14 days old: each agent's first counted payment into it, kept when made in the last 7 days and of at least $100; the kept agents grouped by the owner of their registration; true when there are at least 3 owners, false otherwise, also false when the address's first counted payment is older than 14 days or there is none; not computed for a labelled service or an address paid by 50 or more registered agents. The evidence gives the first counted payment, the number of kept first payments, the number of owners, their sum and the largest in USD, up to five agent ids, and the four thresholds. No refuse condition and no named policy reads it, so Gate decisions do not change.",
+      "method": "As payee.facts.v2 for the inherited facts. The new fact is SQL over the ledger's own tables at request time (money_events counted as pay.usd.total.v3; bindings with bind_method 1 or 6 for the owner), no chain call, cached ten minutes. Registered in the private lab before it was measured (27 Nov 2026, 07:38 UTC). Before release: in a replay at 00:00 UTC of each day from 28 Oct to 27 Nov 2026 the set computed by one SQL statement and again in JavaScript was equal on every day; the read took 1.1 ms at the 95th percentile over 200 payees; and every stored Gate decision with a stored policy got the same decision and reasons with the new fact added as true (47 of 47).",
+      "excludes": [
+        "As payee.facts.v2.",
+        "Payments by wallets that are not registered agents: the shape is read over our ledger only."
+      ],
+      "does_not_assert": [
+        "As payee.facts.v2.",
+        "That the address belongs to a drainer, that any payment was stolen, or that the payers lost money.",
+        "That the owners are unrelated people: an owner wallet stands in for an operator, so one operator with several owner wallets counts more than once, and operators who share one wallet count once."
+      ],
+      "assumptions": [
+        "As payee.facts.v2.",
+        "The owner of a registration is the wallet of its current binding with bind_method 1 or 6."
+      ],
+      "known_gaps": [
+        "As payee.facts.v2.",
+        "New services meet the shape in their first days. In the replay of 28 Oct to 27 Nov 2026 the five addresses that met it were all contracts, and three of them were later paid by 50 or more agents; read the code kind (kind) beside a true.",
+        "A payment reaches the ledger hours after its block, so the newest first payments may not be counted yet."
+      ],
+      "intended_use": "A line in a Gate answer, and a number for a client deciding whether to pay a brand-new address that several agents with different owners have just started paying in large first payments.",
+      "not_intended_for": "A verdict on a payee; a refuse condition (no named policy reads it); a public list of addresses.",
+      "cost_to_fake": "To make an address look shared: real first payments of $100 or more from registrations with three different owners, which cost the amounts paid. To avoid the shape: a new collecting address for every two owners.",
+      "threat_model": "As payee.facts.v2.",
+      "supersedes": "payee.facts.v2",
+      "source": "AFG-Pulse (afg-intake gate routes, lib/gate.mjs, lib/shareddest.mjs), 27 Nov 2026; lab registration 73e69056b5, results 42fc5a415c",
+      "since": "2026-11-27",
+      "status": "live from 27 Nov 2026, 08:00 UTC (/api/gate/facts, payee_facts, gate_check); facts describe an address, they do not judge it",
+      "revisions": [],
+      "body_sha256": "f33c15664ba63391fe15196292ba8e319b8d9d28d1f50200e966905cf71e0c77",
+      "url": "https://agenticfinancegraph.com/def/payee.facts.v3",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -6900,7 +7120,20 @@
       ],
       "source": "AFG-Pulse poisoning watch (poison-pairs.mjs)",
       "since": "2026-11-26",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-11-27",
+          "what": "The world moved, and one sentence of the method text no longer holds. From about 10:00 UTC on 27 November 2026 a new campaign plants fake-symbol tokens within seconds of the payment they copy. Read at 19:01 UTC with this definition's own rule: 401 new pairs on 397 wallets, copying 27 paid addresses with 3 tokens, at a median lag of 16 seconds (nine in ten within 61 seconds). The fake-symbol median over all pairs fell from 1,440.7 minutes at 09:50 UTC (389 pairs) to 1.1 minutes at 18:51 UTC (813 pairs). The method text says fake-symbol tokens arrive about a day after the payment: that was measured over the 16 days before and is not a property of the kind. Checked a second way at 19:07 UTC: five of the new pairs read from two public Base nodes carry the stored lags to the second (13, 14, 16 and 27 seconds, and 7,636 for one); in all five the planted token's symbol imitates USDC with look-alike and invisible characters and the sender is not the wallet. In our reading up to the run of 18:47 UTC no wallet had paid an address planted on it in this campaign. The rule did not change."
+        },
+        {
+          "date": "2026-11-27",
+          "what": "Read further on 27 November 2026, 20:36 to 20:53 UTC. Two readings in the note above are replaced. The plants are not aimed at registered agents: between 09:51 and 20:36 UTC the token behind most of them (0xee38d700a9852992de4c65073790b5b2a49e0bef) made 60,517 transfers that name 32,359 wallets and 2,133 look-alike addresses, in 2,531 transactions (every Transfer log of that contract in blocks 62,913,498 to 63,107,020, read from one public Base node in 97 windows; 14 stretches of 50 blocks holding 684 of the transfers were read again from a second node and are equal). Our table holds 536 of those transfers on 481 wallets, 1.5% of the wallets named; all 481 are bound to registrations. And it is not a new campaign but an older practice at a new speed: 58 token contracts with the same symbol bytes have planted on watched wallets since 4 October 2026 (17,972 plants on 1,786 wallets), and fake-symbol plants within five minutes of the payment they copy numbered 0 to 6 a day from 1 to 24 November, 12 on 25 November, 52 on 26 November and 530 on 27 November up to 20:47 UTC. The step at 09:51 UTC is one address: a look-alike of a work-escrow contract that 862 watched wallets paid on 27 November. 407 of the 466 wallets with a fast plant that day had just paid that contract, and the same look-alike was first planted on 18 November under another token contract. In 14 fast plants read from two nodes, one key sent every transaction through one contract, the sender is never the wallet, and each transfer names the wallet as sender and the look-alike as receiver and writes the amount of the payment it copies. This definition's own count at 20:49 UTC: 474 pairs first planted since 10:00 UTC, on 466 wallets, copying 37 paid addresses with 3 tokens, at a median lag of 16 seconds (nine in ten within 53 seconds). From 25 November to the run of 20:47 UTC no watched wallet paid an address that a fake-symbol token had planted on it. Our loss log holds one earlier payment to a look-alike that tokens with this symbol plant: 50 USDC on 25 September 2026, still held by that address, which has never sent a transaction (two nodes, 20:49 UTC). The rule did not change."
+        },
+        {
+          "date": "2026-11-27",
+          "what": "Corrected on 27 November 2026, 21:21 UTC. The note above calls the plants an older practice at a new speed. That is wrong: planting within minutes is not new. Fake-symbol plants within five minutes of the payment they copy, by month since our table begins on 5 June 2026: June 3,160, July 1,595, August 2,061, September 1,659, October 540, November 649 up to 20:47 UTC on the 27th. The day with the most such plants is 12 August (669, on 225 wallets). What 27 November is: the widest day, 466 watched wallets with such a plant against 225 on the widest day before, after 24 days of November with 0 to 6 plants a day. The other figures of the note above stand."
+        }
+      ],
       "body_sha256": "4c93a7ebad92d769f9020b0b4adf79c89045f28854b3b14ba20d0bed440a05ea",
       "url": "https://agenticfinancegraph.com/def/poison.copy_lag.pairs.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
@@ -8476,6 +8709,45 @@
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
     },
     {
+      "id": "registration.wallet.now.v1",
+      "title": "Is this address registration N's wallet now",
+      "unit": "one answer per (registration, address): yes or no, how, since when, and the registration's wallets now",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "now, as of the newest owner record we hold (read_to)",
+      "definition": "For a Base ERC-8004 registration N and an address A: whether A has an open binding to N in our bindings, and of which kind: holder (A holds the registration, ERC-721 ownerOf), declared (the registration's own agentWallet field names A) or minter (A is the account the registration was minted to, before it moved to its holder). Reported: is_wallet_now, how, since (the earliest start among the open bindings), A's ended bindings to N (was_wallet), N's open bindings (current_wallets, at most 10), and how many other registrations A is bound to now.",
+      "method": "Read from the bindings table that our registry jobs keep (census of holders, minted-to accounts, registration files), by the registration and by the address; read_to is the newest owner record for Base. Served free at /api/registration-wallet?agent=N&address=0x…, 30 checks a minute per address.",
+      "excludes": [
+        "Registrations on chains other than Base.",
+        "A transfer of the registration after read_to.",
+        "Wallets a registration names anywhere but its agentWallet field."
+      ],
+      "does_not_assert": [
+        "That whoever controls the address runs the agent's service: a holder can be a marketplace, a custody wallet or a multisig.",
+        "That paying the address is safe.",
+        "That a declared wallet is controlled by the holder."
+      ],
+      "assumptions": [
+        "The holder census and the registration files as our jobs read them."
+      ],
+      "known_gaps": [
+        "A registration minted in the last hours may not be held yet: known_registration false means not held here, never not on the chain.",
+        "Ownership changes reach the answer when the next owner record is written."
+      ],
+      "intended_use": "A payer told \"pay me, I am agent N\" checks in one call that the address it was given is N's wallet now, and sees N's wallet when it is not.",
+      "not_intended_for": "Proving who runs an agent; deciding a payment on its own.",
+      "cost_to_fake": "To be N's holder an address must hold the registration on chain; to be declared, the registration must name it. A message that claims a number costs nothing, which is why the call exists.",
+      "threat_model": "A payee impersonates a known agent by quoting its registration number with another address.",
+      "source": "afg-security-lab docs/definitions/registration.wallet.now.v1.md (registered 30 Nov 2026, 08:12 UTC, before the code); production: afg-intake /registration-wallet and the site's /api/registration-wallet, 30 Nov 2026",
+      "since": "2026-11-30",
+      "status": "live from 30 Nov 2026 (cp-2026-11-30-registration-wallet)",
+      "revisions": [],
+      "body_sha256": "dc45549de4c1150e4666333501f49fb3b9f7181538582437580d7759a7bd709d",
+      "url": "https://agenticfinancegraph.com/def/registration.wallet.now.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
       "id": "rep.agents.rated.v1",
       "title": "Registrations that have received feedback",
       "unit": "agents",
@@ -9994,6 +10266,45 @@
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
     },
     {
+      "id": "wallet.key.public.v1",
+      "title": "A wallet whose private key is published",
+      "unit": "addresses (a fixed list of 40)",
+      "chain_set": "any EVM chain (one key controls the same address everywhere); applied to Base answers",
+      "window": "none: a fixed list",
+      "definition": "An address is key-public when it is one of the default development accounts shipped with common Ethereum tools, derived from the recovery phrases those tools publish in their own documentation: the first 20 accounts of Hardhat and Anvil (Foundry), the first 10 of Ganache in deterministic mode and the first 10 of Truffle Develop, 40 addresses. Anyone can sign as such an address.",
+      "method": "The 40 addresses were derived on 29 November 2026 at m/44'/60'/0'/0/i from each tool's published recovery phrase; the first address of each tool matched the one the tool prints. They are a fixed table in the site's code (api/_publickeys.js); nothing is derived at run time. Where it is shown: the payer check answers key_public for the paying wallet and, when it is true, lists it first in worth_a_look; a Desk sign-in with such a wallet works and its answer carries key_public; operator functions (canaries: register, list, test, ingest, retire) are refused with status 403 for such a session, with the reason.",
+      "excludes": [
+        "Keys we plant ourselves as bait: a bait that announces itself is no bait. They are flagged in our own records only.",
+        "Keys exposed in other ways (a public repository, a log, a paste, a stolen phone): only keys published by the tools themselves are listed."
+      ],
+      "does_not_assert": [
+        "Who is using the address, or that a use is malicious.",
+        "That an address off the list has a private key that only its owner holds.",
+        "Anything about the tools named: printing development accounts is their documented purpose."
+      ],
+      "assumptions": [
+        "The recovery phrases and the derivation path are the ones the tools' documentation prints (checked against the first address each tool prints)."
+      ],
+      "known_gaps": [
+        "Accounts beyond the first 20 (Hardhat, Anvil) or the first 10 (Ganache, Truffle) of the same phrases are not listed.",
+        "Default accounts of other tools are not listed.",
+        "Not shown yet in the payee facts, the Gate or the self-check: each needs its own decision."
+      ],
+      "intended_use": "Telling a seller, a platform or our own Desk that a session, a registration or a payment by this wallet says nothing about who is behind it, and that anything stored under it can be read or changed by the next person who signs in with the same key.",
+      "not_intended_for": "A verdict on a person or a payment, or blocking a payment: the client decides.",
+      "cost_to_fake": "Nothing to fake: the flag is a fixed list. To avoid it, sign with any wallet whose key is not published.",
+      "threat_model": "On 29 November 2026 a scripted visitor signed in to our Desk with the first Hardhat account and registered canaries under it. A session of such a wallet can be taken over by anyone who reads the tool's documentation.",
+      "source": "afg-security-lab docs/definitions/wallet.key.public.v1.md (registered 29 Nov 2026, 04:03 UTC, before the code); production: site api/_publickeys.js, 29 Nov 2026",
+      "since": "2026-11-29",
+      "status": "live from 29 Nov 2026 (cp-2026-11-29-published-keys-flagged)",
+      "revisions": [],
+      "body_sha256": "0253e5eabf7547a9194bcebbe30d138de27633b2decc102bea6602b801fd57c7",
+      "url": "https://agenticfinancegraph.com/def/wallet.key.public.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
       "id": "x402.base.facilitated.share.24h.v1",
       "title": "Share of EIP-3009 settlement transactions on Base submitted by listed x402 facilitators",
       "unit": "share of transactions (sample)",
@@ -10010,9 +10321,63 @@
       ],
       "source": "AFG-Pulse EIP-3009 rail",
       "since": "2026-10-21",
+      "valid_until": "2026-12-01",
+      "superseded_by": "x402.base.facilitated.share.24h.v2",
       "revisions": [],
       "body_sha256": "0d26f98efcffc50282167fa2495a2fc298b1089e8a7347715fd421ec643239a1",
       "url": "https://agenticfinancegraph.com/def/x402.base.facilitated.share.24h.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "x402.base.facilitated.share.24h.v2",
+      "title": "Share of EIP-3009 settlement transactions on Base submitted by listed x402 facilitators",
+      "unit": "share of transactions (sample)",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "transactions of the last 24 hours",
+      "definition": "Of a random sample of the window's transactions carrying EIP-3009 authorisations on Base USDC, the share whose sender is on the public x402 facilitator lists: a dated snapshot of DefiLlama's list together with the Base addresses in x402scan's facilitator registry, which DefiLlama credits. With a 95% interval and the breakdown by facilitator name.",
+      "method": "As v1: afg-eip3009 samples up to 300 not-yet-sampled transactions each hour and reads their sender from a free public node; published once the day's sample holds at least 200 transactions. The snapshot of 1 Dec 2026 (DefiLlama dimension-adapters commit e8f527f8, x402scan commit 6bfa1738) holds 134 addresses, 11 more than the snapshot of 21 Oct and none fewer: six Fluxa keys, one each for Cascade, Dexter, Brave and Obol, and Central City's key on Arc. The sampled transactions still held (35 days) were labelled again with it. On the 24 hours to 06:43 UTC on 1 Dec, 3,636 sampled transactions gave 79.37% under the old list and 89.19% under the new one; one Fluxa key made most of the difference.",
+      "excludes": [
+        "Senders missing from both lists: counted as not x402, so the share is a floor."
+      ],
+      "does_not_assert": [
+        "That a listed facilitator's transaction is always an x402 payment, or that an unlisted sender's never is.",
+        "A census: it is a sample with its interval.",
+        "That the two lists are complete: a facilitator neither lists is counted as not x402."
+      ],
+      "source": "AFG-Pulse EIP-3009 rail",
+      "since": "2026-12-01",
+      "supersedes": "x402.base.facilitated.share.24h.v1",
+      "revisions": [],
+      "body_sha256": "0141ecd1b904afce3f33f03bd9b8be93341a587b72fd1c7f1ae9d3abfdd26988",
+      "url": "https://agenticfinancegraph.com/def/x402.base.facilitated.share.24h.v2",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "x402.base.routes.v1",
+      "title": "x402 on Base by route: signed USDC payments sorted by who sent them",
+      "unit": "payments and USD per UTC day, by route",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "one UTC day",
+      "definition": "Every USDC payment on Base made by an EIP-3009 authorisation in the day, sorted by the sender of its transaction. Marked: a key on the facilitator lists that marks its payments with its wallet code. A listed key, no mark: a listed key calling transferWithAuthorization on USDC itself. Through a listed facilitator's contract: a listed key without a mark, through a contract. Settled by a listed seller itself: a payee on the outside x402 seller list sending its own payment. Everything else (the payer, a payee not on the seller list, keys on no list, smart-account bundles) is described and not counted as x402. Each route is reported apart and none is added to another.",
+      "method": "A private reader holds every USDC authorisation of the day (raw rows kept 7 days). Every payment of $0.10 or more is read itself from free public Base nodes; payments below $0.10 are sampled per payee and day at evenly spaced positions (3 below 100 payments, 10 up to 9,999, 30 above) and estimated in proportion to the sample. The facilitator lists are the snapshot of 1 Dec 2026 (DefiLlama's list and the Base addresses in x402scan's registry, 134 addresses). The routes and the rest sum to the day's payments and dollars exactly. Written down in our lab before the code (28 Nov 2026); the test day passed both required checks. First publication: 26 to 30 Nov 2026, read on 1 Dec 2026.",
+      "excludes": [
+        "Payments not made by EIP-3009 authorisation: plain transfers and other tokens.",
+        "Senders on neither facilitator list: they fall in everything else, so the listed routes are floors."
+      ],
+      "does_not_assert": [
+        "That a payment in a route is a purchase, or an x402 payment at all: the chain does not say what a payment was for.",
+        "That any route is agent spending.",
+        "That the facilitator lists or the seller list are complete."
+      ],
+      "source": "AFG-Pulse x402 reader (private), step 5",
+      "since": "2026-12-01",
+      "revisions": [],
+      "body_sha256": "68da57ff216235e6f4b30e90678ce1094107bc124bdb0fede78a080ecd2eb6c1",
+      "url": "https://agenticfinancegraph.com/def/x402.base.routes.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -10395,7 +10760,12 @@
       ],
       "source": "AFG-Pulse x402 submitters",
       "since": "2026-10-24",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-12-01",
+          "what": "From 1 Dec 2026 the settlements read are those of x402.settle.submitter.v5: transfers into the zero address and the dead address are left out. From 18 Nov to 1 Dec 2026 the figure held USDC burns read as oversize settlements (x402_settle_oversize_usd_7d reached $32.8M on 25 Nov). Register entry cp-2026-12-01-x402-burn-addresses-are-not-sellers."
+        }
+      ],
       "body_sha256": "ae8d4ef2797ca6a7ebaf2718f42612913f3a8851f87cafefed9e331a35add656",
       "url": "https://agenticfinancegraph.com/def/x402.settle.oversize.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
@@ -10504,6 +10874,8 @@
       "supersedes": "x402.settle.submitter.v3",
       "source": "AFG-Pulse x402 submitters",
       "since": "2026-10-23",
+      "valid_until": "2026-12-01",
+      "superseded_by": "x402.settle.submitter.v5",
       "revisions": [
         {
           "date": "2026-11-14",
@@ -10512,6 +10884,34 @@
       ],
       "body_sha256": "7484de7b075fbf12437d4a6de0854377cecf99d02815aa256a586c0e05fb040c",
       "url": "https://agenticfinancegraph.com/def/x402.settle.submitter.v4",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "x402.settle.submitter.v5",
+      "title": "Who submits x402 settlements",
+      "unit": "shares of settlements in the last 24 hours; x402_settle_txs_24h in transactions",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "rolling 24 hours; up to 2,500 transactions read per run, spread evenly over the window",
+      "definition": "Stablecoin transfers into the payee addresses of the seller set (x402.recipients.known.v1: addresses harvested from a public index of x402 services), found with eth_getLogs over the whole window. The zero address and the dead address (0x…dEaD) are never watched, although the index lists services that name them as payee: a transfer into either is a token burn, not a payment to a seller. x402_settle_txs_24h is the number of such transfers found. A sample of them, every k-th transfer in block order across the window and every seller, is read for its sender and function; the shares and the third-party list come from that sample. An authorisation (transferWithAuthorization or receiveWithAuthorization, EIP-3009) counts whether it is called directly or inside a batch, the batched ones read from the receipt's AuthorizationUsed with the payer as authorizer. An authorisation submitted by the payer itself is self; by a sender on the public facilitator list, or by one that landed authorisations for at least 5 different sellers in the window, is facilitator, reported by name when the list names it; by anyone else is third_party. A plain transfer by the payer is payer_transfer; a 4337 bundle or a smart-account execute is bundler_or_smart_account.",
+      "method": "As v4, with two addresses left out of the seller set from 1 Dec 2026. Under v4, from 16 to 30 Nov 2026, the job read 582 transfers into the zero address worth $35.67M (of 76,513 transfers read in November, worth $35.72M): USDC burns, read as transfers into a listed seller. Stored rows are kept; the oversize list (x402.settle.oversize.v1) leaves them out. afg-x402submit, daily at 04:40 UTC. The facilitator list is a dated snapshot of DefiLlama dimension-adapters dexs/x402/facilitators.ts (which credits x402scan and x402-list.com), kept in config/x402-facilitators.json with its commit. Under v3 the transactions read were the first 2,500 found, which were the earliest blocks of the first batch of 400 sellers, and x402_settle_txs_24h was the number read, so it sat at 2,500 from 15 October while 14,628 transfers were found on 23 October. If any seller batch cannot be read in full, x402_settle_txs_24h is not written for that run.",
+      "excludes": [
+        "Sellers not in the seller set.",
+        "The zero address and the dead address, whatever the index says.",
+        "Transfers outside the sample for the shares and the third-party list (the document gives transfers found, transactions read and the sampling step)."
+      ],
+      "does_not_assert": [
+        "That a third-party submission was hostile: the list is transactions to read, not a verdict.",
+        "That the public list is complete or correct: a name is the list's attribution, cited with its commit.",
+        "That x402_settle_txs_24h counts only x402 payments: any stablecoin transfer into a listed payTo address is counted."
+      ],
+      "supersedes": "x402.settle.submitter.v4",
+      "source": "AFG-Pulse x402 submitters",
+      "since": "2026-12-01",
+      "revisions": [],
+      "body_sha256": "9f6049da4afd104c83a7c90d17420edd5cc0d8dd5e02c914209454243415c02c",
+      "url": "https://agenticfinancegraph.com/def/x402.settle.submitter.v5",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
