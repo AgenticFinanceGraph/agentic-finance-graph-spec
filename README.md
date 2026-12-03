@@ -42,4 +42,4 @@ A count only becomes a standard when others can reproduce it and argue with it. 
 
 ## Licence
 
-CC BY 4.0. Cite as: Agentic Finance Graph, *Accounting specification for machine money*, v0.9 (2026).
+CC BY 4.0. Cite as: Agentic Finance Graph, *Accounting specification for machine money*, v0.14.0 (3 December 2026).

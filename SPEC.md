@@ -1,6 +1,6 @@
 # The Agentic Finance Graph accounting specification
 
-**Version 0.13.0 (draft), 1 December 2026.** Licence: CC BY 4.0.
+**Version 0.14.0 (draft), 3 December 2026.** Licence: CC BY 4.0.
 
 This document states how Agentic Finance Graph counts money held and spent by AI agents: which transfers count as an agent paying someone, which are excluded and why, how an agent is ranked, and how the counting is checked. It is written so that anyone can implement it from public chain data and compare their numbers with ours. Where this document and a definition in [`definitions/definitions.json`](definitions/definitions.json) disagree, the definition wins; definitions are frozen once published (a breaking change is a new id ending `.v2`, never an edit to `.v1`).
 
@@ -83,20 +83,26 @@ The other detection kinds (mint bursts, retry storms, endpoints that never answe
 
 Known limits of the drain rule: it reads the four stablecoins only; it watches bound wallets only; a large first payment to a new seller trips it legitimately.
 
-**Address poisoning** (`poison.*.v2`, 12 October 2026). A poisoner plants a look-alike of an address the agent pays, hoping a later payment copies the wrong one. A plant is either:
+**Address poisoning** (`poison.events.24h.v3` and its family, 3 December 2026). A poisoner plants a look-alike of an address the agent pays, hoping a later payment copies the wrong one. A plant is a transfer in the wallet's name that is either:
 
-- a zero-value transfer of a real token from the agent's wallet; or
+- a zero-value transfer of a real token; or
 - a transfer of a token whose symbol imitates a real one; or
-- another token sent to an address without code.
+- a transfer of any other token.
+
+For all three the named address holds no contract code, and the transaction is not the wallet's own act: the wallet did not send it, it is not addressed to the wallet, and it carries no user operation of the wallet.
 
 The recipient must match one of the wallet's payees on the first 3 and last 4 hex characters, the threshold of Tsuchiya, Dong, Soska and Christin, *Blockchain Address Poisoning* (USENIX Security 2025). For a fake-symbol token the last 4 alone suffice.
 
-We measured the rule against the paper before adopting it:
+We measured the rule against the paper before adopting it (version 2, 12 October 2026):
 
 - of 82,132 plants either rule counts, our earlier first-4 + last-4 rule found 80,509 and the paper's 80,880;
 - a second, independent read of 300 sampled plants from the chain found every one sent by somebody other than the wallet, to an address without code.
 
-The paper's third kind, the incoming *tiny transfer* (look-alike to wallet, a real token, under 10 USD), is read hourly from Base's public node since 12 October 2026 and published on its own (`poison.tiny.24h.v1`); in its first hours we saw none.
+Version 3 asks the two conditions of every plant instead of finding them in a sample. Read over all 83,638 transactions since June, it takes 4 of 123,436 stored plants out of the count, three wallets' own swaps in November.
+
+Copies follow payments from one dollar on (`poison.followed.bysize.v1`). On 3 December 2026 a fake-symbol copy of the paid address had come within 20 minutes after 0.045% of the payments below one dollar, and after 2.9% of those of one dollar or more.
+
+The paper's third kind, the incoming *tiny transfer* (look-alike to wallet, a real token, under 10 USD), is read hourly from Base's public node since 12 October 2026 and published on its own (`poison.tiny.24h.v1`); in its first hours we saw none. From 5 November to 3 December 2026 the read covered about six minutes of each hour, because Base had begun to make a block every 0.2 seconds; since then it covers the whole hour (register `cp-2026-12-03-tiny-transfers-whole-hour`).
 
 **Drain, wallet abandoned** (`drain.abandoned.v1`, 13 October 2026) is published as candidates, never as detections. A dominant-share window opens when, in the 72 hours after an agent's first counted payment to a new payee, that payee takes at least 80% of everything the agent paid, at the drain thresholds above, with two or more payments of varying amounts. The window is a candidate when the payee is not a service (no label, paid by fewer than ten registered agents) and the agent has paid no one else from the end of the window until now, for at least 30 days. A person cashing out and a thief with a stolen key leave the same shape.
 
@@ -136,4 +142,4 @@ A signed tree head (size, root hash, time; Ed25519, `afg-statement-log:v1:<size>
 
 ## 10. Citing
 
-Agentic Finance Graph, *Accounting specification for machine money*, v0.13.0, 1 December 2026, https://agenticfinancegraph.com. Live figures: https://agenticfinancegraph.com/api/state. Definitions: https://agenticfinancegraph.com/api/def.
+Agentic Finance Graph, *Accounting specification for machine money*, v0.14.0, 3 December 2026, https://agenticfinancegraph.com. Live figures: https://agenticfinancegraph.com/api/state. Definitions: https://agenticfinancegraph.com/api/def.

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.14.0 — 3 December 2026
+
+438 definitions (7 new), re-exported verbatim at 16:08 UTC; checks and test vectors unchanged. No body hash differs from 0.13.0. SPEC.md describes address poisoning under version 3.
+
+- **One rule for planted look-alikes** (3 Dec, register `cp-2026-12-03-one-rule-for-planted-lookalikes`): `poison.events.24h.v3`, `poison.targeted.7d.v3` and `poison.targeted.share.7d.v3`. For every kind of plant the named address holds no contract code, and the transaction is not the wallet's own act. The rule was written down with its forecasts before it was run. It takes 4 of 123,436 stored transfers out of the count, three wallets' own swaps in November.
+- **Which payments are copied** (3 Dec): `poison.followed.bysize.v1`, the share of USDC payments after which a fake-symbol copy of the paid address comes into the same wallet within 20 minutes, by size of the payment. The step is at one dollar: 7 of 3,278 payments between 99 cents and one dollar, 348 of 9,266 at exactly one dollar.
+- **An arrival on another chain answers one payment** (2 Dec): `detector.drain_pattern.v7`. When a payment left Base through a bridge, one arrival at the payer's own address stands for one payment, between 90% and 105% of its value; version 6 added arrivals up.
+- **Collector shape** (2 Dec): `shape.collector.v1`, an address that several agent wallets paid once before they went silent. A shape to look at, never a finding about the address.
+- **Registrations on other chains** (1 Dec): `xchain.registration.holder.now.v1`, whether an address holds registration N on BNB Chain, Ethereum, OP Mainnet, Arbitrum or Polygon.
+- **Dated notes.** `poison.tiny.24h.v1`: from 5 November to 3 December the hourly read covered about six minutes of each hour (register `cp-2026-12-03-tiny-transfers-whole-hour`). Further notes on `address.facts.v1`, `behaviour.out_of_character.v6`, the three `poison.copy_lag` definitions, `poison.losses.v2`, `poison.loss.usd.v2`, `poison.loss.wallets.v2` and `treasury.usd.total.v3`.
+- **Four definitions of 0.13.0 are superseded since**, each naming its successor (`superseded_by`) and its last day (`valid_until`): `detector.drain_pattern.v6`, `poison.events.24h.v2`, `poison.targeted.7d.v2` and `poison.targeted.share.7d.v2`. They stay published.
+- **README.md** cites the current version; it still said 0.9.
+
 ## 0.13.0 — 1 December 2026
 
 431 definitions (10 new), re-exported verbatim at 18:09 UTC; checks and test vectors unchanged. No body hash differs from 0.12.0.
