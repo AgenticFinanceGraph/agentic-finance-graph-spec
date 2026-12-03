@@ -1,6 +1,6 @@
 {
   "source": "https://agenticfinancegraph.com/api/def",
-  "exported_at": "2026-12-01T18:09:36.472Z",
+  "exported_at": "2026-12-03T16:08:45.373Z",
   "contract": {
     "frozen": "The text of a published definition never changes.",
     "versioning": "A breaking change is a new id ending .v2, never an edit to .v1.",
@@ -8,7 +8,7 @@
     "revisions": "Anything said about a definition after publication is a dated entry in its revisions list; body_sha256 is the hash of the frozen body (status fields excluded), so a reader can check the body never moved.",
     "does_not_assert": "Every definition states what it does NOT claim, because most misuse of a metric is reading in something it never said."
   },
-  "count": 431,
+  "count": 438,
   "definitions": [
     {
       "id": "acp.clients.v1",
@@ -458,6 +458,10 @@
         {
           "date": "2026-11-13",
           "what": "Correction. From 8 November (when the feed began) to 13 November 2026 11:56 UTC the field poison_lookalike was true for every address whose code the poisoning job had read, which included four contracts that job rules out as plants (0x11111605…ca11 and three siblings, paid by 177, 95, 64 and 11 registered agents). A contract is a counterpart, never a plant. The field is now true only for an address without contract code that the poisoning job counts as the recipient of a plant (poison.events.24h.v2): after the correction 2 of 29,982 addresses carry it, both plain keys. The same over-reading sat in the venue and precheck packs (planted_as_lookalike), corrected at the same time."
+        },
+        {
+          "date": "2026-12-03",
+          "what": "From 3 December 2026 the field poison_lookalike follows poison.events.24h.v3. Until then it used the same condition on the address (no contract code) and did not ask who had sent the transfer; no address changes its value by it."
         }
       ],
       "body_sha256": "dd6992e313bf52373ff2b86bfe67a0b1f1bd408788ff6ee2fbd05f6a50ae62e9",
@@ -1503,7 +1507,16 @@
       "source": "AFG-Pulse Watch (lib/oochar.mjs levelInForce, lib/ownmove.mjs, lib/drainread.mjs), from 25 November 2026, 03:10 UTC",
       "since": "2026-11-25",
       "supersedes": "behaviour.out_of_character.v3",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-12-02",
+          "what": "From 2 December 2026, 13:07 UTC, the reading from the payment's own transaction is also made for an agent's newest scored payment when it is older than 30 days. The known gap \"The reading is made for payments of the last 30 days\" no longer holds for that payment; an older payment that is not its agent's newest still keeps its v3 level. The reader is detector.drain_pattern.v7. Register: /api/changepoints cp-2026-12-02-watch-reads-the-newest-payment-of-a-quiet-agent."
+        },
+        {
+          "date": "2026-12-02",
+          "what": "Blind spot as a number, read on 2 December 2026 at 14:47 UTC: the three amount reasons cannot fire under 20 USD (v2's rule, unchanged). In the 90 days before, 183,386 of 3,161,917 counted payments were 20 USD or more (5.80%); they carried 96.79% of the dollars and came from 9,541 of the 28,493 agents that paid. Of the 7,989 agent wallets in the blast-radius reading, 726 held 20 USD or more. A payment under 20 USD is still scored through the other reasons; its size alone never raises it. For losses at those sizes the self-check carries the collector shape (shape.collector.v1). The payment figures were confirmed on 399 payments drawn at random and read from the chain. Register: /api/changepoints cp-2026-12-02-self-check-shows-the-collector-shape."
+        }
+      ],
       "body_sha256": "876ecc7fe52f311c206225727e758bc682d121113be1a81d2e40cad8985a6d50",
       "url": "https://agenticfinancegraph.com/def/behaviour.out_of_character.v6",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
@@ -3174,9 +3187,54 @@
       "source": "AFG-Pulse incident detectors (lib/drainread.mjs); public nodes of seven chains; prices from DefiLlama's historical price endpoint",
       "since": "2026-11-30",
       "supersedes": "detector.drain_pattern.v5",
-      "revisions": [],
+      "status": "superseded",
+      "superseded_by": "detector.drain_pattern.v7",
+      "valid_until": "2026-12-02",
+      "revisions": [
+        {
+          "date": "2026-12-02",
+          "what": "For the Watch's readings, a chain whose free nodes refuse or fail a window of logs is read from a paid archive node since 2 December 2026, 09:54 UTC. The free nodes are asked first; an empty answer from the paid node counts only after it showed that it holds that history; a reading says which node answered. The words \"Public nodes only\" in the method, and the known gap for old blocks of BNB Chain, no longer hold for the Watch. They still hold for drain alerts, whose reader is called as before. The 191 Watch readings that waited were read once: 190 decided, 1 left undecided (what arrived on the other chain was 38.7 times the payment). Register: /api/changepoints cp-2026-12-02-watch-follows-older-payments-on-every-chain."
+        }
+      ],
       "body_sha256": "decfa9ddbb509a85a31fdb21eb0ec573ef96e89e345c306e7c4ce9a462c8e13a",
       "url": "https://agenticfinancegraph.com/def/detector.drain_pattern.v6",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "detector.drain_pattern.v7",
+      "title": "Drain-shaped payment, read from its own transaction: an arrival on another chain answers one payment, and only when its amount is near that payment",
+      "unit": "detections",
+      "chain_set": "eip155:8453 (Base); six other chains are read to follow a bridge",
+      "window": "payments in the last 30 days",
+      "definition": "As v6, with one change in how a payment that left Base is followed on other chains. v6 added up every listed-stablecoin transfer that reached the paying address in the 30 minutes after the payment and read the payment as the wallet's own move when the sum was at least 90% of it. v7: 1. An arrival is one destination transaction: the listed stablecoins it transfers to the address, added up. 2. An arrival fits a payment when it is between 90% and 105% of the payment's value. 3. The wallet's other payments on our ledger within 31 minutes are taken into account: arrivals are taken in time order, and each goes to the latest payment made before it (30 seconds allowed) that it fits and that has no arrival yet. A payment is the wallet's own move only if an arrival goes to it. 4. Native ETH, on the chains where it is read, counts under the same two limits, and only when no listed-token arrival went to the payment. A bridge deposit that names the paying address is decided on Base, as before.",
+      "method": "Pre-registered on 2 Dec 2026 at 10:03 UTC (afg-security-lab 7a64861), before any code, after one reading showed the fault: a payment of 64.79 USD was matched to 2,507.60 USD that had reached the address from another wallet; it was held back and never stored as an own move. 17 scripted cases ran the old and the new code on the same inputs, and the 31 recorded cases of v6 keep their class. Replayed on the stored readings before the switch: the 9 Watch readings that had been found by following another chain all stay the wallet's own move, each answered by one transaction of 0.9922 to 1.0001 of the payment, 0 to 1,513 seconds after it; 2 of them now carry the arrival that is theirs (one had been stored on the arrival of the wallet's next payment, one on the sum of two arrivals); the held reading is a plain send. The 3 drain-alert readings found by a follow are one transaction each and do not change. In force since 2 Dec 2026, 12:11 UTC, on the founder's word. For the Watch a chain whose free nodes do not answer is read from a paid archive node (since 2 Dec 2026, 09:54 UTC); drain alerts are read with free nodes only.",
+      "excludes": [
+        "As v6."
+      ],
+      "does_not_assert": [
+        "As v6.",
+        "That a payment whose arrival was not found went to someone else: a payout can be split over two transactions, come later than 30 minutes, in a token outside the two stablecoins, or on a chain we do not read.",
+        "That the arrival given to a payment is that payment's own payout in every case: when a wallet sends the same amount twice within seconds and one payout arrives, the later payment is read as the own move."
+      ],
+      "known_gaps": [
+        "Payments of the wallet that are not on our ledger are not considered when arrivals are matched.",
+        "The wallet's other payments are looked at 31 minutes each way; a chain of payments that goes back further is cut there.",
+        "The native-ETH side of an old payment is known only where a free node still serves that old state.",
+        "As v6 otherwise, except its gap for old blocks of BNB Chain, which no longer holds for the Watch (the dated note of 2 December 2026 on v6)."
+      ],
+      "source": "AFG-Pulse incident detectors and the Watch (lib/drainread.mjs); public nodes of seven chains, and for the Watch a paid archive node as the last resort; prices from DefiLlama's historical price endpoint",
+      "since": "2026-12-02",
+      "supersedes": "detector.drain_pattern.v6",
+      "revisions": [
+        {
+          "date": "2026-12-02",
+          "what": "Blind spot as a number, read on 2 December 2026 at 14:47 UTC: the size test opens on a payment of at least 250 USD. In the 90 days before, 6,584 of 3,161,917 counted payments were that large (0.21%); they carried 59.85% of the dollars and came from 877 of the 28,493 agents that paid. Of the 7,989 agent wallets in the blast-radius reading, 126 held 250 USD or more, stablecoins and gas ETH together. A loss under 250 USD does not open this rule, however much of a wallet it is; for those sizes the self-check carries the collector shape (shape.collector.v1), which has no size floor. The payment figures were confirmed on 399 payments drawn at random and read from the chain. Register: /api/changepoints cp-2026-12-02-self-check-shows-the-collector-shape."
+        }
+      ],
+      "body_sha256": "043bafc2eacabee3f056639c34757b716776dd3989b7585aadda104bc2472c21",
+      "url": "https://agenticfinancegraph.com/def/detector.drain_pattern.v7",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -7049,6 +7107,10 @@
         {
           "date": "2026-11-26",
           "what": "From 22:49 UTC on 26 November 2026 the copy lag is also published once per wallet and copied address, by kind of plant (poison.copy_lag.pairs.v1). These figures count every copied payment, so a wallet that paid one address many times weighs as many cases: on 26 November 2026 one plant on one wallet with 1,816 payments to one address took the median from 1,440.4 to 4,407.7 minutes. They are unchanged and keep being published; the figures by kind of poison.copy_lag.pairs.v1 say how soon a copy follows a payment."
+        },
+        {
+          "date": "2026-12-03",
+          "what": "From the run of 3 December 2026, 15:14 UTC, a counted plant is one by poison.events.24h.v3 (until then v2). Four transfers of November are no longer counted; the wallets they name had sent them themselves."
         }
       ],
       "body_sha256": "973f57a610677b1ee6b3b4ff64faf3e1c6c6ca20fbf53553ab6a7b1aded1f542",
@@ -7081,6 +7143,10 @@
         {
           "date": "2026-11-26",
           "what": "From 22:49 UTC on 26 November 2026 the copy lag is also published once per wallet and copied address, by kind of plant (poison.copy_lag.pairs.v1). This figure counts every copied payment, so a wallet that paid one address many times weighs as many cases: on 26 November 2026 one plant on one wallet with 1,816 payments to one address took the median from 1,440.4 to 4,407.7 minutes. It is unchanged and keeps being published; the figures by kind of poison.copy_lag.pairs.v1 say how soon a copy follows a payment."
+        },
+        {
+          "date": "2026-12-03",
+          "what": "From the run of 3 December 2026, 15:14 UTC, a counted plant is one by poison.events.24h.v3 (until then v2). Four transfers of November are no longer counted; the wallets they name had sent them themselves."
         }
       ],
       "body_sha256": "45485947bfbec8176138b2715221430c6fee564c3ac9ee1176c0dc6685a6acd7",
@@ -7132,6 +7198,10 @@
         {
           "date": "2026-11-27",
           "what": "Corrected on 27 November 2026, 21:21 UTC. The note above calls the plants an older practice at a new speed. That is wrong: planting within minutes is not new. Fake-symbol plants within five minutes of the payment they copy, by month since our table begins on 5 June 2026: June 3,160, July 1,595, August 2,061, September 1,659, October 540, November 649 up to 20:47 UTC on the 27th. The day with the most such plants is 12 August (669, on 225 wallets). What 27 November is: the widest day, 466 watched wallets with such a plant against 225 on the widest day before, after 24 days of November with 0 to 6 plants a day. The other figures of the note above stand."
+        },
+        {
+          "date": "2026-12-03",
+          "what": "From the run of 3 December 2026, 15:14 UTC, a counted plant is one by poison.events.24h.v3 (until then v2). Four transfers of November are no longer counted; the wallets they name had sent them themselves."
         }
       ],
       "body_sha256": "4c93a7ebad92d769f9020b0b4adf79c89045f28854b3b14ba20d0bed440a05ea",
@@ -7190,6 +7260,8 @@
       "since": "2026-10-12",
       "supersedes": "poison.events.24h.v1",
       "validation": "Measured on 12 Oct 2026 against Tsuchiya, Dong, Soska & Christin, Blockchain Address Poisoning (USENIX Security 2025): of 82,132 plants either rule counts, rule v1 counted 80,509 and the paper's first-3 + last-4 rule 80,880; v2 counts all of them. A second, independent read from the chain on a random sample of 300 counted plants found every one sent by somebody other than the wallet (directly or through an ERC-4337 UserOperation) to an address without contract code; the same check on 50 zero-value plants that only the 3 + 4 rule catches found the same. Incoming tiny transfers (look-alike to wallet, a real token, under 10 USD), the paper's third kind, are not read by this watch.",
+      "valid_until": "2026-12-03",
+      "superseded_by": "poison.events.24h.v3",
       "revisions": [
         {
           "date": "2026-10-12",
@@ -7198,6 +7270,39 @@
       ],
       "body_sha256": "7612cfc341870586e90f537653f1ce460b367dcdd187385a8fe554dc9fb4391f",
       "url": "https://agenticfinancegraph.com/def/poison.events.24h.v2",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "poison.events.24h.v3",
+      "title": "Poisoning transfers into agent wallets' history, last 24 hours",
+      "unit": "transfers",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "rolling 24 hours",
+      "definition": "A poisoning transfer is a Transfer in the name of the wallet that is (a) a Transfer of zero in USDC, USDT, DAI, USDbC, EURC, WETH or cbBTC (anyone can call transferFrom for zero without an approval) to an address whose first 3 and last 4 hex characters both match a different payee of the wallet, or (b) a Transfer in a token that is not one of those contracts but whose symbol, after removing accents and invisible characters and mapping look-alike letters (Cyrillic, Greek, Georgian, Lisu) to Latin, reads as one of them, to an address whose last 4 hex characters match one of the wallet's payees, or (c) a Transfer of any other token to an address whose first 3 and last 4 hex characters both match a payee. New in v3, for all three: the named address holds no contract code (a key that is delegated under EIP-7702 is still a key), and the transaction is not the wallet's own act. It is the wallet's own act when the wallet sent it, when it is addressed to the wallet, or when it is addressed to an ERC-4337 EntryPoint and carries a user operation of the wallet. Counted over the last 24 hours across every watched wallet.",
+      "method": "Every Base wallet that has made at least one counted agent payment (money_events kind PAY), with the payees it has paid. One eth_getLogs per 2,000 wallets returns every ERC-20 Transfer whose sender is one of them, from any token contract. The code of each named address, and the sender and the target of each planting transaction, are read in the same hourly run from free public Base nodes; a transfer counts until they are read. Since 3 December 2026 one text of the rule serves this figure, the lookups (the Gate, payee facts, the self-check, address facts), the monthly edition and its preview, and the books.",
+      "excludes": [
+        "Fake-symbol tokens sent to addresses that resemble none of the wallet's payees (they are not tied to a payment to copy).",
+        "Transfers to an address that holds contract code: a counterpart, for example a new deployment of a contract the wallet already uses.",
+        "Transfers in the wallet's own transaction or user operation: its own swap of a token whose symbol reads like a stablecoin is not a plant.",
+        "Incoming tiny transfers (poison.tiny.24h.v1).",
+        "NFT transfers."
+      ],
+      "does_not_assert": [
+        "That the wallet's owner noticed, or lost anything.",
+        "Who planted a transfer."
+      ],
+      "known_gaps": [
+        "A user operation of the wallet that is wrapped in a call to another contract is not recognised as the wallet's own act; this can only leave such a transfer in the count."
+      ],
+      "source": "AFG-Pulse poisoning watch",
+      "since": "2026-12-03",
+      "supersedes": "poison.events.24h.v2",
+      "validation": "Written down on 3 December 2026 at 14:37 UTC, before the readings it needed were complete, with four forecasts and five tests (afg-security-lab, docs/definitions/poison.events.24h.v3.md). Then the sender of all 83,638 planting transactions since 5 June 2026 and the code of the 18,914 named addresses were read. On the 126,453 stored rows version 2 counts 123,436 transfers on 3,353 wallets and version 3 counts 123,432 on 3,352. The four that fall out are three wallets' own swaps, on 12, 23 and 24 November; no day changes by more than two transfers. The rule as SQL and as code gives the same set on every stored row. Of 100 counted transfers drawn by the hash of their place in the chain and read again on other nodes, none was sent by the wallet it names and no named address holds contract code; 17 of the 100 are keys delegated to a contract. The test that found the four came from an outside reader (issue 17 of our specification repository).",
+      "revisions": [],
+      "body_sha256": "803f99fa71cbfbfe2f8356b959058593f42d7764c39a49a98f93b8d9f6d13008",
+      "url": "https://agenticfinancegraph.com/def/poison.events.24h.v3",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -7219,6 +7324,42 @@
       "revisions": [],
       "body_sha256": "6cb23624ac70db09c77a41cb23da0bb407513c5f59fb63b48f24aab97a2f21b5",
       "url": "https://agenticfinancegraph.com/def/poison.fake_tokens.7d.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "poison.followed.bysize.v1",
+      "title": "Payments followed by a planted look-alike of the address just paid, by size of the payment",
+      "unit": "share of payments",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "USDC payments from 5 June 2026 to the time of the reading; measured by hand, not a live series",
+      "definition": "Of the USDC payments made by the watched wallets (Base wallets of registered agents that have made at least one counted payment), the share after which, within 20 minutes and on the same wallet, a fake-symbol plant (case b of poison.events.24h) names a different address that repeats the first four and the last four hexadecimal characters of the address just paid. Read by size of the payment.",
+      "method": "Two ways on the same tables. Forward: for every payment, is there such a plant in the 20 minutes after it. Back: for every fake-symbol plant, the newest USDC payment of the same wallet, in the 20 minutes before it, to the very address the plant imitates, and the size of that payment. First written down and measured on 28 November 2026 (afg-security-lab, engine/RESULTS.md), read again on 3 December with the same result.",
+      "excludes": [
+        "Plants written as a transfer of zero or with another worthless token.",
+        "Plants that come later than 20 minutes.",
+        "Payments in other tokens than USDC."
+      ],
+      "does_not_assert": [
+        "That the size of a payment caused any single plant: 'followed' is a matter of time and of the same characters.",
+        "That a wallet which pays less than one dollar is never planted: 992 of the 2,202,625 payments below one dollar were followed too.",
+        "Who runs the programs behind the plants, or how many there are."
+      ],
+      "validation": "Reading of 3 December 2026, 14:21 UTC: 2,528,284 USDC payments by 29,976 wallets. Below 1 USDC 992 of 2,202,625 were followed (0.045%); from 1 USDC up 9,478 of 325,659 (2.91%); from 1 to under 20 USDC 5,899 of 103,764 (5.69%); from 20 USDC up 3,579 of 221,895 (1.61%). On the two sides of one dollar: 0.99 to under 1.00 USDC 7 of 3,278 (0.21%), exactly 1.00 USDC 348 of 9,266 (3.76%). Back from the plants: of 20,101 fake-symbol plants that came within 20 minutes after a payment to the address they imitate, 19,284 (95.9%) followed a payment of 1 USDC or more, while 87.1% of all payments are smaller; the median plant came 242 seconds after the payment. Reading of 28 November, 09:49 UTC: 0.045%, 2.91%, 5.71%, 0.15% and 3.83%.",
+      "known_gaps": [
+        "Only wallets of registered agents on Base are read; other people's wallets and other chains are not."
+      ],
+      "intended_use": "To know from which payment on a wallet's history is being written by others too, so that a payee is never taken from it unchecked.",
+      "not_intended_for": [
+        "Rating an agent or the people behind it.",
+        "Choosing a size of payment that is not seen: the shares are small everywhere and can change on any day."
+      ],
+      "source": "AFG-Pulse poisoning watch",
+      "since": "2026-12-03",
+      "revisions": [],
+      "body_sha256": "9ccaa8cc0a620522d003fbd803c606c7a45311c7aa92574f04d4065086b878dd",
+      "url": "https://agenticfinancegraph.com/def/poison.followed.bysize.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -7271,7 +7412,12 @@
       "since": "2026-10-12",
       "supersedes": "poison.loss.usd.v1",
       "validation": "Measured on 12 Oct 2026 against Tsuchiya, Dong, Soska & Christin, Blockchain Address Poisoning (USENIX Security 2025): of 82,132 plants either rule counts, rule v1 counted 80,509 and the paper's first-3 + last-4 rule 80,880; v2 counts all of them. A second, independent read from the chain on a random sample of 300 counted plants found every one sent by somebody other than the wallet (directly or through an ERC-4337 UserOperation) to an address without contract code; the same check on 50 zero-value plants that only the 3 + 4 rule catches found the same. Incoming tiny transfers (look-alike to wallet, a real token, under 10 USD), the paper's third kind, are not read by this watch.",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-12-03",
+          "what": "From the run of 3 December 2026, 15:14 UTC, the plant that comes before a loss is one by poison.events.24h.v3 (until then v2). The two losses on record do not change."
+        }
+      ],
       "body_sha256": "3d11e4cfa5ebbc417bdcef9464518c8e481990916f9423f50a8ab947416a65d9",
       "url": "https://agenticfinancegraph.com/def/poison.loss.usd.v2",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
@@ -7322,7 +7468,12 @@
       "since": "2026-10-12",
       "supersedes": "poison.loss.wallets.v1",
       "validation": "Measured on 12 Oct 2026 against Tsuchiya, Dong, Soska & Christin, Blockchain Address Poisoning (USENIX Security 2025): of 82,132 plants either rule counts, rule v1 counted 80,509 and the paper's first-3 + last-4 rule 80,880; v2 counts all of them. A second, independent read from the chain on a random sample of 300 counted plants found every one sent by somebody other than the wallet (directly or through an ERC-4337 UserOperation) to an address without contract code; the same check on 50 zero-value plants that only the 3 + 4 rule catches found the same. Incoming tiny transfers (look-alike to wallet, a real token, under 10 USD), the paper's third kind, are not read by this watch.",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-12-03",
+          "what": "From the run of 3 December 2026, 15:14 UTC, the plant that comes before a loss is one by poison.events.24h.v3 (until then v2). The two losses on record do not change."
+        }
+      ],
       "body_sha256": "ce6d720fae22c2dae45fefe86b65e01ec5943fafe7b73755f30c274755a41334",
       "url": "https://agenticfinancegraph.com/def/poison.loss.wallets.v2",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
@@ -7385,6 +7536,10 @@
         {
           "date": "2026-10-12",
           "what": "From 22:10 UTC the second, independent read of a loss falls back to the transaction receipt from Base's public RPC nodes (mainnet.base.org, then base-rpc.publicnode.com), operated separately from the log provider, when Blockscout's Base API refuses our requests (it answers our collector with a Cloudflare challenge since 12 October 2026). Each loss records which source confirmed it (verified_by)."
+        },
+        {
+          "date": "2026-12-03",
+          "what": "From the run of 3 December 2026, 15:14 UTC, the plant that comes before a loss is one by poison.events.24h.v3 (until then v2). The two losses on record do not change."
         }
       ],
       "body_sha256": "c6b8f38bfe0a034e3486a79b4d3354a2a4dabecd69cd5e85073e568728ce3a0b",
@@ -7437,9 +7592,34 @@
       "since": "2026-10-12",
       "supersedes": "poison.targeted.7d.v1",
       "validation": "Measured on 12 Oct 2026 against Tsuchiya, Dong, Soska & Christin, Blockchain Address Poisoning (USENIX Security 2025): of 82,132 plants either rule counts, rule v1 counted 80,509 and the paper's first-3 + last-4 rule 80,880; v2 counts all of them. A second, independent read from the chain on a random sample of 300 counted plants found every one sent by somebody other than the wallet (directly or through an ERC-4337 UserOperation) to an address without contract code; the same check on 50 zero-value plants that only the 3 + 4 rule catches found the same. Incoming tiny transfers (look-alike to wallet, a real token, under 10 USD), the paper's third kind, are not read by this watch.",
+      "valid_until": "2026-12-03",
+      "superseded_by": "poison.targeted.7d.v3",
       "revisions": [],
       "body_sha256": "6b9cc84ce15f842d89e4b120b342727796747435c4b4a9bcbfee349d76189aae",
       "url": "https://agenticfinancegraph.com/def/poison.targeted.7d.v2",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "poison.targeted.7d.v3",
+      "title": "Agent wallets targeted by poisoners, last 7 days",
+      "unit": "wallets",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "rolling 7 days",
+      "definition": "Distinct watched wallets with at least one poisoning transfer (poison.events.24h.v3 rule) in the last 7 days.",
+      "method": "Every Base wallet that has made at least one counted agent payment (money_events kind PAY), with the payees it has paid. One eth_getLogs per 2,000 wallets returns every ERC-20 Transfer whose sender is one of them, from any token contract.",
+      "excludes": [],
+      "does_not_assert": [
+        "That a targeted wallet paid a poisoner."
+      ],
+      "source": "AFG-Pulse poisoning watch",
+      "since": "2026-12-03",
+      "supersedes": "poison.targeted.7d.v2",
+      "validation": "As poison.events.24h.v3. On no day since 5 June 2026 does the number of wallets hit change by more than two.",
+      "revisions": [],
+      "body_sha256": "52897d69519cb810420b1e6da29a665cd61d0ecd9ebcfd2c3d002dcad0e95eb6",
+      "url": "https://agenticfinancegraph.com/def/poison.targeted.7d.v3",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -7492,9 +7672,36 @@
       "since": "2026-10-12",
       "supersedes": "poison.targeted.share.7d.v1",
       "validation": "Measured on 12 Oct 2026 against Tsuchiya, Dong, Soska & Christin, Blockchain Address Poisoning (USENIX Security 2025): of 82,132 plants either rule counts, rule v1 counted 80,509 and the paper's first-3 + last-4 rule 80,880; v2 counts all of them. A second, independent read from the chain on a random sample of 300 counted plants found every one sent by somebody other than the wallet (directly or through an ERC-4337 UserOperation) to an address without contract code; the same check on 50 zero-value plants that only the 3 + 4 rule catches found the same. Incoming tiny transfers (look-alike to wallet, a real token, under 10 USD), the paper's third kind, are not read by this watch.",
+      "valid_until": "2026-12-03",
+      "superseded_by": "poison.targeted.share.7d.v3",
       "revisions": [],
       "body_sha256": "7088085f66b171f663706ea391fbaacd5a0b2694cc3eeb1fbc2cd11cc3a960ea",
       "url": "https://agenticfinancegraph.com/def/poison.targeted.share.7d.v2",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "poison.targeted.share.7d.v3",
+      "title": "Share of paying agent wallets targeted, last 7 days",
+      "unit": "ratio",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "rolling 7 days",
+      "definition": "Of the watched wallets that made a real payment in USDC, USDT, DAI, USDbC, EURC, WETH or cbBTC in the last 7 days, the share that also received at least one poisoning transfer (poison.events.24h.v3 rule) in those 7 days.",
+      "method": "Every Base wallet that has made at least one counted agent payment (money_events kind PAY), with the payees it has paid. One eth_getLogs per 2,000 wallets returns every ERC-20 Transfer whose sender is one of them, from any token contract.",
+      "excludes": [
+        "Wallets that did not pay in the window."
+      ],
+      "does_not_assert": [
+        "Causation: a wallet that pays is simply visible to poisoners."
+      ],
+      "source": "AFG-Pulse poisoning watch",
+      "since": "2026-12-03",
+      "supersedes": "poison.targeted.share.7d.v2",
+      "validation": "As poison.events.24h.v3.",
+      "revisions": [],
+      "body_sha256": "0da9e78d1f3f1be377aaea3e82bb6df389ea1547258978b5f3d49d9d56e15940",
+      "url": "https://agenticfinancegraph.com/def/poison.targeted.share.7d.v3",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -7517,7 +7724,12 @@
       ],
       "source": "AFG-Pulse poisoning watch",
       "since": "2026-10-12",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-12-03",
+          "what": "Coverage. From 5 November to 3 December 2026 each hourly run read only the last 1,800 blocks, about six minutes of its hour: the limit was written for blocks of two seconds, and since 5 November a Base block takes 0.2 seconds. The values of those days are floors and stay as published. From the run of 3 December 2026, 15:14 UTC, every hour is read in full again, in ranges of up to 9,000 blocks, and missed runs are caught up for six hours."
+        }
+      ],
       "body_sha256": "31ccc8fd62ff653e5988d64b0e71799fe1918ab7a39e48f35758aacdd1fcf831",
       "url": "https://agenticfinancegraph.com/def/poison.tiny.24h.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
@@ -9132,6 +9344,51 @@
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
     },
     {
+      "id": "shape.collector.v1",
+      "title": "Collector shape: an address that several agent wallets paid once before they went silent",
+      "unit": "addresses, and for each the wallets that paid it once",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "counted payments from 60 days to 7 days before the reading; a stored case is shown for as long as the wallet has not paid again",
+      "definition": "An address has the collector shape when, among counted payments from 60 to 7 days before the reading: (1) our payee table holds it as an account without contract code (a plain or a delegated account); (2) at least 5 agent wallets each paid it for the first time, all of their payments to it within one hour, after at least one earlier counted payment, and made no counted payment to anyone in the 7 days after (one-shot payers); (3) the one-shot payers are at least 60% of all agent wallets that paid it in the window; (4) the most frequent amount among those payments covers at most 40% of them. For each one-shot payment the chain is read once: what the paying wallet held in the paid token in the block before the payment and in the block of the payment. Left at exactly zero means at most 0.000001 of the token. The self-check of an agent shows one line when its wallet is a one-shot payer of such an address and has made no counted payment since.",
+      "method": "Written down on 2 Dec 2026 at 13:50 UTC (afg-security-lab 4afc0eb) with five forecasts, before it was run. Run on the ledger the same day: of the addresses paid in the window, 387 had five or more one-shot payers, 364 of them contracts, and 1 met all four conditions; of the five forecasts one held (2 to 30 addresses had been expected). That address was read from the chain: 7 one-shot payers, 5 left at exactly zero, every payment the wallet's own transaction, and 3 of the 7 paying again since. On synthetic data at the ledger's sizes (the simulator amlsim-agentic, configuration afg-2k-micro, proposed in its pull request 1): 8 of 8 injected campaigns found; no one-time fee, bridge exit or seller with stopped buyers flagged; all 6 injected own cash-outs flagged, because their shape is the same. Computed once a day (01:15 UTC) by a job on our server; its first run was on 2 Dec 2026 at 14:41 UTC over 18,468 addresses. Served in the free self-check (/api/self-check, MCP self_check).",
+      "excludes": [
+        "Payments to contracts (routers, bridges, escrows): money that leaves through them is not this shape.",
+        "Payments the ledger marks as a deposit into the payer's own position.",
+        "A wallet that has made a counted payment after the stored one: the line is no longer shown for it.",
+        "Wallets with no counted payment before the one to the address."
+      ],
+      "does_not_assert": [
+        "That anything was taken. An operator that moves its own wallets' balances to one address has exactly this shape, and so do several people who sell to one cash-out desk.",
+        "Who controls the address, or that it did anything wrong.",
+        "That a wallet outside every stored shape was not emptied: a single wallet, or fewer than five, does not make the shape.",
+        "That the paying wallets belong to different people: a registration's owner field does not show that."
+      ],
+      "assumptions": [
+        "A wallet that keeps working keeps paying: seven days without a counted payment after sending money away is read as a stop.",
+        "Our payee table's reading of whether an address has contract code."
+      ],
+      "known_gaps": [
+        "It speaks at least seven days after the payment.",
+        "Only Base, and only counted payments of bound agent wallets.",
+        "Four wallets or fewer to one address are not shown.",
+        "The balance is read for the paid token only: other tokens and ETH in the wallet are not part of left at exactly zero.",
+        "One window has been read so far; how often the shape occurs over a year is not known."
+      ],
+      "intended_use": "The owner of an agent sees that its wallet's last payment went where the last payments of several other silent wallets went, and can answer the one question the chain cannot: did I do this?",
+      "not_intended_for": "Calling an address or a person a wrongdoer; blocking a payment; a statement about the paying agents' independence without other evidence.",
+      "cost_to_fake": "To stay out of the shape, whoever collects uses a new receiving address for every four wallets, or keeps the wallets paying. To put an address into the shape costs five wallets with a payment history each, and what they send.",
+      "threat_model": "At the sizes agent wallets use (the median counted payment of 90 days was 0.045 USD on 2 Dec 2026), a rule that looks at the amount cannot see a wallet being emptied. The receiving end can: money taken from many wallets ends at few addresses.",
+      "source": "afg-security-lab research/micro-scale (REGISTRATION.md 4afc0eb, RESULTS.md, LIVE-REGISTRATION.md 12c44c4); production: engine/collector.mjs (daily), afg-intake /wallet-collector and the site's self-check, 2 Dec 2026",
+      "since": "2026-12-02",
+      "status": "live from 2 Dec 2026 (cp-2026-12-02-self-check-shows-the-collector-shape)",
+      "revisions": [],
+      "body_sha256": "40456c0275959d6dd2e91d1482638ff15f833dff8833b998cfe10fb3a55d79a0",
+      "url": "https://agenticfinancegraph.com/def/shape.collector.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
       "id": "sol.agents.cards.v1",
       "title": "Solana agent cards: retrievable, valid, declaring a service",
       "unit": "ratio / registrations",
@@ -9847,7 +10104,12 @@
       "source": "AFG-Pulse treasury read",
       "since": "2026-11-25",
       "supersedes": "treasury.usd.total.v2",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-12-02",
+          "what": "The list in force is version 2026-12-01.1 from the figures of 2 December 2026, 05:57 UTC: TOSHI, SERV, DRV, TIG and DEGEN are valued, five of the six tokens that this definition says wait for their address check. Each Base address was read on the issuer's own page on 1 December, and the change was written down before the list was changed. KTA stays counted and not valued: on 1 December its issuer's site and documentation did not name the Base address. The five held $13,946 in the first figures under the new list, 1.6% of the total. Register: /api/changepoints cp-2026-12-02-treasury-list-five-tokens."
+        }
+      ],
       "body_sha256": "8de0f567f430c150b37aa8af444f935ef638d1d3b238b56bbd10b07423ab6ded",
       "url": "https://agenticfinancegraph.com/def/treasury.usd.total.v3",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
@@ -11526,6 +11788,48 @@
       "revisions": [],
       "body_sha256": "69c515bcc8df97cd04661bdcda1b7b8a4b2ddd4023071e7f6641bace6e258d9c",
       "url": "https://agenticfinancegraph.com/def/xchain.owners.paying.30d.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "xchain.registration.holder.now.v1",
+      "title": "Is this address the holder of registration N on BNB Chain, Ethereum, OP Mainnet, Arbitrum or Polygon",
+      "unit": "one answer per (chain, registration, address): yes or no, and the registration's holder at our newest owner read",
+      "chain_set": "eip155:56 (BNB Chain), eip155:1 (Ethereum), eip155:10 (OP Mainnet), eip155:42161 (Arbitrum One), eip155:137 (Polygon PoS)",
+      "window": "the newest complete daily owner read of that chain (read_to)",
+      "definition": "For a registration N of the ERC-8004 identity registry at 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432 on one of the five chains, and an address A: whether A held N (ERC-721 ownership) at our newest complete owner read of that chain. Reported: is_wallet_now, how (holder, or empty), the holder under current_wallets (one address), how many other registrations on that chain A holds with up to five of their numbers, read_to (when that read ended) and holder_read_at (when this registration's holder was read). A registration we hold that was not in the newest complete read is answered no, with in_newest_read false and the holder we last read given apart under last_read_holder. Registration N on one chain is another registration than N on any other chain.",
+      "method": "Read from our table of holders, one row per chain and registration, rewritten once a day (about 02:40 UTC) from the registry contract's owners list with token balances (Alchemy NFT API, getOwnersForContract); a read that does not finish is tried again three hours later. Served free at /api/registration-wallet?agent=N&address=0x…&chain=bnb | ethereum | op | arbitrum | polygon (the CAIP-2 id is accepted too), 30 checks a minute per address. Without chain the Base answer of registration.wallet.now.v1 is given.",
+      "excludes": [
+        "The declared agentWallet and the minter: read on Base only.",
+        "History: since and was_wallet are not given, the table keeps the current holder only.",
+        "A transfer or a mint after read_to.",
+        "Registrations on Solana."
+      ],
+      "does_not_assert": [
+        "That whoever controls the address runs the agent's service: a holder can be a marketplace, a custody wallet or a multisig.",
+        "That paying the address is safe.",
+        "That registration N on one chain and registration N on another chain are the same agent.",
+        "Anything about a transfer after read_to."
+      ],
+      "assumptions": [
+        "The owners list as the provider's index returns it."
+      ],
+      "known_gaps": [
+        "Owners on these chains are read once a day: an answer can be a day behind the chain, and longer after a read that did not finish.",
+        "A registration minted since the last read is not held yet: known_registration false means not held here, never not on the chain.",
+        "Before the release the holders of 40 drawn registrations were compared with ownerOf at each chain's head on public nodes, and all 40 were equal. That is a sample, not a census."
+      ],
+      "intended_use": "A payer told \"pay me, I am agent N on BNB Chain\" checks in one call that the address it was given holds registration N there, and sees the holder when it does not.",
+      "not_intended_for": "Proving who runs an agent; deciding a payment on its own; treating a number on one chain as the same agent on another.",
+      "cost_to_fake": "To be answered yes an address must hold the registration on that chain. A message that claims a number costs nothing, which is why the call exists.",
+      "threat_model": "A payee impersonates a known agent by quoting its registration number on a chain with another address.",
+      "source": "afg-security-lab docs/definitions/xchain.registration.holder.now.v1.md (registered 1 Dec 2026, 22:59 UTC, before the code); its checks X1 to X6 ran on the live route before the release and held; production: afg-intake /registration-wallet and the site's /api/registration-wallet, 1 Dec 2026",
+      "since": "2026-12-01",
+      "status": "live from 1 Dec 2026 (cp-2026-12-01-registration-holder-other-chains)",
+      "revisions": [],
+      "body_sha256": "e7175450a7d8a85f03fa137f215769f2ff3fc2b444811fa5f30aa1d44151f7ee",
+      "url": "https://agenticfinancegraph.com/def/xchain.registration.holder.now.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
