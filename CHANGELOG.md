@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.15.0 — 5 December 2026
+
+452 definitions (14 new), re-exported verbatim at 13:08 UTC; checks and test vectors unchanged. No body hash differs from 0.14.0. SPEC.md is unchanged apart from its version.
+
+- **The record of signed USDC payments on Base** (5 Dec). Every EIP-3009 authorisation of Base USDC is read each hour and folded into daily tables kept for 30 days; the record began on 3 December 2026. Four free answers read it: `seller.facts.v1` (who an address is as a public directory of x402 services lists it, and what it is usually paid, to the millionth of a dollar), `payer.x402.record.v1` (what a paying wallet did in signed payments, and what it holds now), `token.check.v1` (a token we list by address, or one named like it) and `receipt.check.v1` (what our ledger holds about one transaction).
+- **Is this the address of the site you are buying from** (5 Dec): `seller.host.v1`. Whether the directory lists a pay-to address for a given site, for another site of the same domain, for another site, or not at all. In x402 the server names the address to pay; this is a fixed comparison with a list the server does not control, after the finding of arXiv 2612.03456 that the agent-payment set-ups it studied do not bind the payee.
+- **Three checks at 0.2 cents** (5 Dec), from the same record: `seller.payers.v1` (the wallets that paid an address, largest first), `seller.days.v1` (an address day by day, with the usual price of each day and the days it changed) and `wallet.sellers.v1` (every seller one wallet paid).
+- **Transfers into listed x402 sellers, one calendar month** (5 Dec): `x402.seller.inflow.month.v1`, for a closed month and one chain: count, dollars, sellers that received one, and sending wallets.
+- **Payee facts v4 and v5** (4 Dec). `payee.facts.v4` adds whether the address itself is a planted copy, and the look-alike check for any wallet as payer. `payee.facts.v5`, the same day: an address in real use is not read as a copy, and a copy planted by a tiny transfer counts. `payee.facts.v3` and `payee.facts.v4` are superseded (`valid_until` 4 December 2026) and stay published.
+- **Planted addresses as licence files** (5 Dec): `feed.planted.hashes.v1` (a signed file of hashes, one for every address the free address check answers as planted) and `feed.planted.labelled.v1` (the same addresses in clear, with what was measured about each).
+- **Arc** (5 Dec): `arc.agents.closed_day.v1`, registrations on Arc and the holders of a registration that sent USDC on one closed day.
+- **Dated notes.** `poison.tiny.24h.v1`: the reading of 5 November to 3 December from the chain ended; the period holds 3,595 tiny transfers from 843 look-alike addresses to 329 agent wallets. `reg.chains.upperbound.v2`: 44 chains are probed since 4 December. `pay.builder.attribution.v2`: Base's documentation says writing Builder Codes into the on-chain registry is paused. Notes on `gate.receipt.v2`, `gate.receipt.v3`, `behaviour.out_of_character.v3` and `behaviour.out_of_character.v6` say which definitions a Gate receipt names since 4 December.
+
 ## 0.14.0 — 3 December 2026
 
 438 definitions (7 new), re-exported verbatim at 16:08 UTC; checks and test vectors unchanged. No body hash differs from 0.13.0. SPEC.md describes address poisoning under version 3.

@@ -1,6 +1,6 @@
 {
   "source": "https://agenticfinancegraph.com/api/def",
-  "exported_at": "2026-12-03T16:08:45.373Z",
+  "exported_at": "2026-12-05T13:08:29.806Z",
   "contract": {
     "frozen": "The text of a published definition never changes.",
     "versioning": "A breaking change is a new id ending .v2, never an edit to .v1.",
@@ -8,7 +8,7 @@
     "revisions": "Anything said about a definition after publication is a dated entry in its revisions list; body_sha256 is the hash of the frozen body (status fields excluded), so a reader can check the body never moved.",
     "does_not_assert": "Every definition states what it does NOT claim, because most misuse of a metric is reading in something it never said."
   },
-  "count": 438,
+  "count": 452,
   "definitions": [
     {
       "id": "acp.clients.v1",
@@ -1056,6 +1056,46 @@
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
     },
     {
+      "id": "arc.agents.closed_day.v1",
+      "title": "Arc: registrations, and the holders of a registration that sent USDC on one closed day",
+      "unit": "registrations; addresses; transfers; US dollars; for one closed UTC day",
+      "chain_set": "eip155:5042 (Arc)",
+      "window": "the registry from its first event to the end of the day; USDC transfers and signed payments of one closed UTC day, bounded by block time",
+      "definition": "For one closed UTC day on Arc: (1) registrations, the ids of the ERC-8004 identity registry minted up to the last block of the day, and the addresses that hold one at that block; (2) the USDC transfers of the day without mints and burns: their count, the sending and the receiving addresses, and the dollars; (3) of those, the transfers sent by an address that holds a registration or held one at or before the transfer, with the count of such addresses and the dollars; (4) the signed payments of the day (the AuthorizationUsed events of Arc's USDC, each matched to its transfer): their count, the signers and the dollars, and the signers that hold or held a registration.",
+      "method": "Read by hand from Arc's public nodes (rpc.mainnet.arc.io and rpc.quicknode.mainnet.arc.io) with eth_getLogs. The first and the last block of the day are found by block time on both nodes and must agree. Registrations are the Transfer events of the registry at 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432. USDC movements are read at the system address 0xff…fe with 18 decimals; the ERC-20 at 0x36…00 repeats a part of them and is not added. Every tenth range of blocks is read again on the other node and compared. A forecast of the main figures is written before each day is read.",
+      "excludes": [
+        "Mints and burns of USDC.",
+        "Payments by a wallet that holds no registration, even where an agent pays from it.",
+        "Tokens other than USDC."
+      ],
+      "does_not_assert": [
+        "That a registration is a working agent, or who runs it. A registration is a claim by whoever made it.",
+        "That registered agents on Arc do not pay: an agent can pay from a wallet that holds no registration, so the counts of paying holders are floors.",
+        "Anything about days that were not read, or about what comes.",
+        "That the dollars moved on Arc are payments for goods or services."
+      ],
+      "assumptions": [
+        "The address that holds a registration is the simplest tie between an agent and a wallet.",
+        "One AuthorizationUsed event with its transfer is one signed payment."
+      ],
+      "known_gaps": [
+        "Single days read by hand: 2 and 4 December 2026 so far.",
+        "No reading of the address a registration was minted to or of the wallets it declares, as on Base.",
+        "No receipt check of each transfer."
+      ],
+      "intended_use": "A baseline of how far registrations and payments have met on Arc, repeated about once a week.",
+      "not_intended_for": "A ranking of Arc's agents, a statement about any operator, or a forecast.",
+      "source": "Agentic Finance Graph, read by hand (arc-day.mjs, arc-day-bounds.mjs, arc-count.mjs)",
+      "since": "2026-12-05",
+      "status": "two closed days read: 2 and 4 December 2026",
+      "revisions": [],
+      "body_sha256": "49716eb79a9f4535f6b7764f0d0219aca65a6efd8a3e5883c1b51c5373604854",
+      "url": "https://agenticfinancegraph.com/def/arc.agents.closed_day.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
       "id": "bankr.bound.v1",
       "title": "Bankr fee recipients bound to a tracked agent",
       "unit": "addresses",
@@ -1462,6 +1502,10 @@
         {
           "date": "2026-11-21",
           "what": "A note, no change. A candidate for the next version added one reason: a payee the agent has paid before, paid at least ten times the largest earlier amount to it, on a payment of at least $250 whose amount is already outside the agent's range, unless the payment went into the agent's own position or 100 or more registered agents paid the payee before. Six conditions were written down on 14 November 2026 at 07:25 UTC, before any run, with the rule that all six must hold or v3 stays. Five held. The catch rate on the labelled cases (13 of 15) and on the synthetic control (301 of 319) was unchanged. In the simulator 8 of 10 planted drains to a payee the agent already paid were caught, and no agent without a planted pattern gained an alert. In the production data of 17 to 31 October 2026 (1,951,717 scored payments) the candidate raised 3 payments, against a limit of 10. In seven days beside the Watch in production, from 14 November 07:31 UTC to 21 November 07:31 UTC (23,917 scored payments of 7,756 agents), it raised none, against a limit of 5. The sixth did not hold: of the raised payments, read one by one, fewer than half were allowed to go to the agent's own address or to a service, and on our reading all three went to exchange deposit addresses. Each paid address passed the money on in full within ten minutes (read on a public block explorer and again from the chain's logs on 21 November 2026), to wallets that the explorer labels as an exchange's; for one of the three the label is on the wallet its earlier forwards went to, and its last forward went to an unlabelled wallet that has sent more than 90,000 transactions. The reading of each payment was written down before the count was taken. v3 stays, and no score, level or published figure changes. Whose exchange account a deposit address belongs to cannot be read from the chain."
+        },
+        {
+          "date": "2026-12-04",
+          "what": "A note, no change. This definition is superseded for the Watch's level since 25 November 2026, and it is still the definition the Gate's signal is scored under (behaviour.out_of_character.v6 says so in its exclusions). From 16:12 UTC on 4 December 2026 the Gate names behaviour.out_of_character.v6 as the definition in force and gives this id as scored_under."
         }
       ],
       "body_sha256": "4e99db58f6d0f64ea730c748a24b88f27221b1e31f6a91809fe44438f8080594",
@@ -1515,6 +1559,10 @@
         {
           "date": "2026-12-02",
           "what": "Blind spot as a number, read on 2 December 2026 at 14:47 UTC: the three amount reasons cannot fire under 20 USD (v2's rule, unchanged). In the 90 days before, 183,386 of 3,161,917 counted payments were 20 USD or more (5.80%); they carried 96.79% of the dollars and came from 9,541 of the 28,493 agents that paid. Of the 7,989 agent wallets in the blast-radius reading, 726 held 20 USD or more. A payment under 20 USD is still scored through the other reasons; its size alone never raises it. For losses at those sizes the self-check carries the collector shape (shape.collector.v1). The payment figures were confirmed on 399 payments drawn at random and read from the chain. Register: /api/changepoints cp-2026-12-02-self-check-shows-the-collector-shape."
+        },
+        {
+          "date": "2026-12-04",
+          "what": "From 16:12 UTC on 4 December 2026 the Gate's answer, its score block and its receipt name this definition, where they named behaviour.out_of_character.v3. Nothing in the reading changes. As the exclusion above says, the Gate judges a payment before it exists and its signal stays on the v3 score; the score block now carries both ids, definition_id for the definition in force and scored_under for the definition the score is computed under, as the Watch's own rows do."
         }
       ],
       "body_sha256": "876ecc7fe52f311c206225727e758bc682d121113be1a81d2e40cad8985a6d50",
@@ -4150,6 +4198,89 @@
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
     },
     {
+      "id": "feed.planted.hashes.v1",
+      "title": "Planted look-alike addresses as a signed file of hashes, for a licence holder",
+      "unit": "one file for each licence key: a sorted list of hashes of 32 hex characters, one for each address",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "every address the address check's list holds at the moment of the request (planted since 5 June 2026), read up to read_to; built from the hourly reading, at most every 10 minutes",
+      "definition": "The file holds one hash for every address for which the free address check answers list.planted true at that moment (payee.facts.v5: planted as a look-alike in the payment history of an agent wallet we read, by poison.events.24h.v3 or by a tiny real transfer with a full match, and not an address that three or more registered agents paid before its first plant). A hash is HMAC-SHA-256 with the salt of the licence key as the key and the 20 bytes of the address as the message, cut to the first 16 bytes and written as 32 lowercase hex characters. The hashes stand in ascending order.",
+      "method": "GET /api/feed/planted with the header Authorization: Bearer <licence key>. GET /api/feed/key gives the salt (32 bytes as hex), the end of the licence and the files the key covers. To check an address at home, compute the hash of its 20 bytes with your salt and look it up in the list: no call to us is made for a payment, so we do not learn which addresses you check. The header of the file is signed as a Gate receipt is: signed.canonical is the canonical JSON of the header, signed.signature is its Ed25519 signature in base64 by the key afg-pass-2026-10 (/.well-known/afg-pass-keys.json), and lines_sha256 in the header is the SHA-256 of the hashes joined with one line feed, so every line is under the signature. The answer carries an ETag; sent back as If-None-Match, an unchanged file answers 304 with the headers X-AFG-Read-To, X-AFG-Generated-At and X-AFG-Count. For one key: 60 whole files and 600 calls an hour. A key is 32 random bytes; we store its SHA-256, never the key, and count fetches per key and day, nothing else. A key in the address of a request is refused: it belongs in the header.",
+      "excludes": [
+        "The wallets that were planted on: they are in no file.",
+        "The address a copy imitates: only in the labelled file (feed.planted.labelled.v1).",
+        "An address that three or more registered agents had paid before its first plant: our list holds it, the check does not read it as a copy, and it is not in the file.",
+        "Addresses found only by the account's code: that reading is made for one address at a time."
+      ],
+      "does_not_assert": [
+        "Who holds an address, or that anybody meant harm: a hash says that an address was planted as a look-alike in a history we read.",
+        "That an address which is not in the file is safe to pay.",
+        "That the file is complete for wallets we do not read."
+      ],
+      "assumptions": [
+        "The licence holder keeps the salt with the software that checks addresses and gives it to nobody else: with the salt, a copy of the file can be read.",
+        "The hourly planting job ran; read_to in the header shows how far."
+      ],
+      "known_gaps": [
+        "Only wallets tied to registered agents are read (about 49,000 wallets on 4 December 2026). A copy planted only on another wallet is not in the file.",
+        "A new plant is in the file after the next hourly reading, so a copy can be about an hour old before it appears. read_to in the header says how far the reading is.",
+        "The tiny transfers of 5 November to 3 December 2026 are being read again from the chain since 4 December (register entry cp-2026-12-04-tiny-transfers-of-november-read-again). Until that has ended, a look-alike of those weeks that only ever sent a tiny transfer can be missing.",
+        "The account's code (planted_code of payee.facts.v5) finds copies that nobody we read was hit by; it is read for one address at a time by /api/planted and is in no file."
+      ],
+      "intended_use": "A wallet, a payment service or an agent platform that wants to stop a payment to a planted copy without sending us the addresses its users pay.",
+      "not_intended_for": "Naming or accusing anybody, judging a person, or proof of who controls an address. Passing the file on to others needs a licence that says so.",
+      "cost_to_fake": "Whoever plants decides which address is planted, and three transactions put a plain-key address on our list. The check leaves out an address that three or more registered agents paid before its first plant, so putting an address in real use into the file fails; for an address nobody pays it costs the planter those transactions. payee.facts.v5 states the numbers.",
+      "source": "AFG-Pulse (lib/feed.mjs, lib/planted.mjs), 4 December 2026",
+      "since": "2026-12-05",
+      "status": "live from 5 December 2026 for licence holders. Staged test of 4 December 2026, 18:45 UTC: 18,702 addresses in the file, and for 803 real addresses asked both ways the file and the address check gave the same answer in every case.",
+      "revisions": [],
+      "body_sha256": "5661cd3d2243012d6f6cd090525c593751967d1f2148ccc641b3f381828393c9",
+      "url": "https://agenticfinancegraph.com/def/feed.planted.hashes.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "feed.planted.labelled.v1",
+      "title": "Planted look-alike addresses in clear, with what was measured about each, for a licence holder",
+      "unit": "one row for each address: seven fields",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "every address the address check's list holds at the moment of the request (planted since 5 June 2026), read up to read_to; built from the hourly reading, at most every 10 minutes",
+      "definition": "The file holds one row for every address for which the free address check answers list.planted true at that moment (the same addresses as feed.planted.hashes.v1). The fields of a row: planted_address; address_it_copies (the address it was made to look like, the one named most often when there are several, empty when the plant names none); first_planted and last_planted (UTC, to the second); times_planted; agent_wallets (how many agent wallets it was planted on); method (token with a copied symbol, look-alike token, zero-value transfer of a real token, tiny real transfer; several are joined with a semicolon). The rows stand in ascending order of planted_address.",
+      "method": "GET /api/feed/planted-labelled with the header Authorization: Bearer <licence key>, for a key that was issued for this file; add ?format=csv for comma-separated text with one first line of column names. The header is signed as in feed.planted.hashes.v1; lines_sha256 is the SHA-256 of the rows, each row's fields joined with commas and the rows joined with one line feed (without the line of column names). In the CSV form the signed header is in the response header X-AFG-Signed as base64. ETag, If-None-Match and the limits are those of feed.planted.hashes.v1.",
+      "excludes": [
+        "The wallets that were planted on: no row names one.",
+        "Which collecting set-up an address belongs to.",
+        "An address that three or more registered agents had paid before its first plant.",
+        "Addresses found only by the account's code."
+      ],
+      "does_not_assert": [
+        "Who holds an address, or that anybody meant harm.",
+        "That address_it_copies is the only address a copy imitates: it is the one named most often in the transfers we stored.",
+        "That an address which is not in the file is safe to pay."
+      ],
+      "assumptions": [
+        "The hourly planting job ran; read_to in the header shows how far."
+      ],
+      "known_gaps": [
+        "Only wallets tied to registered agents are read (about 49,000 wallets on 4 December 2026). A copy planted only on another wallet is not in the file.",
+        "A new plant is in the file after the next hourly reading, so a copy can be about an hour old before it appears. read_to in the header says how far the reading is.",
+        "The tiny transfers of 5 November to 3 December 2026 are being read again from the chain since 4 December (register entry cp-2026-12-04-tiny-transfers-of-november-read-again). Until that has ended, a look-alike of those weeks that only ever sent a tiny transfer can be missing.",
+        "The account's code (planted_code of payee.facts.v5) finds copies that nobody we read was hit by; it is read for one address at a time by /api/planted and is in no file."
+      ],
+      "intended_use": "Research, a risk team's own list, or a product that shows its user which address a copy imitates. Use inside the licence holder's own product; passing the rows on to others needs a licence that says so.",
+      "not_intended_for": "Naming or accusing anybody, judging a person, or proof of who controls an address.",
+      "cost_to_fake": "Whoever plants decides which address is planted, and three transactions put a plain-key address on our list. The check leaves out an address that three or more registered agents paid before its first plant, so putting an address in real use into the file fails; for an address nobody pays it costs the planter those transactions. payee.facts.v5 states the numbers.",
+      "source": "AFG-Pulse (lib/feed.mjs, lib/planted.mjs), 4 December 2026",
+      "since": "2026-12-05",
+      "status": "live from 5 December 2026 for licence keys issued for it. Staged test of 4 December 2026: 18,702 rows, each address of which hashes into the other file of the same key.",
+      "revisions": [],
+      "body_sha256": "4d55f96934f81e8958a76a481409d7bf0c84c5e024059c04baa91a7e42312aa8",
+      "url": "https://agenticfinancegraph.com/def/feed.planted.labelled.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
       "id": "fleet.sibling.v1",
       "title": "fleet_sibling_exposure: a drained agent's operator set",
       "unit": "notices (one per sibling per drain)",
@@ -4351,6 +4482,14 @@
         {
           "date": "2026-11-27",
           "what": "From 08:00 UTC on 27 November 2026 a receipt names payee.facts.v3 among its definitions, where it named payee.facts.v2: the payee facts gained a tenth, shared_new_destination, which no refuse condition and no named policy reads, so decisions are unchanged. Receipts issued before stay as issued."
+        },
+        {
+          "date": "2026-12-04",
+          "what": "From 13:20 UTC on 4 December 2026 the payee facts in a Gate answer are read under payee.facts.v4: they gained two, planted_lookalike and planted_code, whose default in every policy is to be ignored, so decisions are unchanged unless an operator's own policy names them (all 114 stored decisions with a stored policy replay to the same decision, reasons and policy hash). From 16:12 UTC on the same day a receipt names payee.facts.v4 and behaviour.out_of_character.v6 among its definitions, where it named payee.facts.v3 and behaviour.out_of_character.v3; both ids now come from the code that computes them. No receipt was issued to an outside caller between the two times. behaviour.out_of_character.v6 is the Watch definition in force since 25 November 2026, and its own text keeps the Gate's signal on the v3 score, because a payment that is only planned has no transaction to read: the score, its reasons and every decision are computed as before, and the answer's score block carries both ids (definition_id for the definition in force, scored_under for the definition the score is computed under). Receipts issued before stay as issued. This note first gave 13:20 UTC for the receipt as well; corrected at 16:12 UTC on 4 December 2026."
+        },
+        {
+          "date": "2026-12-04",
+          "what": "From 17:23 UTC on 4 December 2026 a receipt names payee.facts.v5, where it named payee.facts.v4 (the name comes from the code that computes the facts). Under payee.facts.v5 a payee that is a contract in use is not read as a look-alike of an earlier payee, so a policy that blocks on poisoning_lookalike no longer blocks a vendor's next contract. None of the 462 decisions stored until then would read differently: six carried the look-alike reason, each for a plain key that no agent had paid. Receipts issued before stay as issued."
         }
       ],
       "body_sha256": "86eed5bfa988b36b5c8816f8be3be85f9b49a4083f7b028946eb8d73102b0c8f",
@@ -4391,6 +4530,14 @@
         {
           "date": "2026-11-27",
           "what": "From 08:00 UTC on 27 November 2026 a receipt names payee.facts.v3 among its definitions, as the dated note of gate.receipt.v2 says."
+        },
+        {
+          "date": "2026-12-04",
+          "what": "From 16:12 UTC on 4 December 2026 a receipt names payee.facts.v4 and behaviour.out_of_character.v6 among its definitions, where it named payee.facts.v3 and behaviour.out_of_character.v3, as the dated note of gate.receipt.v2 says. This note first gave 13:20 UTC; corrected at 16:12 UTC on 4 December 2026."
+        },
+        {
+          "date": "2026-12-04",
+          "what": "From 17:23 UTC on 4 December 2026 a receipt names payee.facts.v5, as the dated note of gate.receipt.v2 says."
         }
       ],
       "body_sha256": "047e64a7a0374836f424f531f3f05f3574f10b742954f62d700cfef0693158bb",
@@ -6292,7 +6439,12 @@
       "since": "2026-10-13",
       "supersedes": "pay.builder.attribution.v1",
       "note": "Every counted payment read under v1 was read again with this parser on 13 October 2026; see /api/changepoints cp-2026-10-13-builder-parser for the counts before and after.",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-12-05",
+          "what": "Coverage. Base's documentation, read on 5 December 2026, says that writing Builder Codes into the on-chain registry is paused: a code is issued by Base's dashboard, and activity that carries it is tracked without the registry. So a code that this reading shows as not registered can be a valid code issued since the pause. Our own code bc_yqx4j4qp is such a case: the registry contract answers \"not registered\" for it."
+        }
+      ],
       "body_sha256": "b18563a409a345d6ce4320590bea4df6eb47dcfdf714c60b2e1c20b355a6bf45",
       "url": "https://agenticfinancegraph.com/def/pay.builder.attribution.v2",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
@@ -6984,9 +7136,150 @@
       "source": "AFG-Pulse (afg-intake gate routes, lib/gate.mjs, lib/shareddest.mjs), 27 Nov 2026; lab registration 73e69056b5, results 42fc5a415c",
       "since": "2026-11-27",
       "status": "live from 27 Nov 2026, 08:00 UTC (/api/gate/facts, payee_facts, gate_check); facts describe an address, they do not judge it",
+      "superseded_by": "payee.facts.v4",
+      "valid_until": "2026-12-04",
       "revisions": [],
       "body_sha256": "f33c15664ba63391fe15196292ba8e319b8d9d28d1f50200e966905cf71e0c77",
       "url": "https://agenticfinancegraph.com/def/payee.facts.v3",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "payee.facts.v4",
+      "title": "Payee facts, v4: the ten v3 facts, whether the address itself is a planted copy, and the look-alike check for any wallet",
+      "unit": "per payee and per request: twelve facts, each true, false, a number or unavailable, with evidence and the time measured",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "as payee.facts.v3 for the inherited facts, with the three transfer facts (relay_shape, swap_unfreezable, funded_by_exits_to) read over the seven days before the answer by block time; the list of planted copies from 5 June 2026 to the time the answer states (read_to); a payer's own history is its last 1,000 outgoing stablecoin transfers",
+      "definition": "As payee.facts.v3, plus two facts about the address itself and one widened fact. (11) planted_lookalike: true, with the first and the last date, when the address was planted as a look-alike in the history of an agent wallet we read: a transfer that the wallet did not send names this address, and it copies the first and last characters of an address the wallet paid (the public rule poison.events.24h.v3). A true also carries how many registered agents have counted payments to the address (also_paid_by_agents). (12) planted_code: true when the account borrows its code (EIP-7702) from a contract on our list of the code that planted copies run. (4) poisoning_lookalike is answered for any Base wallet given as payer, not only for a registered agent: the payer's own last outgoing stablecoin transfers are read at request time, and the address is a match when its first 3 and last 4 hex characters equal those of a different address the payer paid; addresses that share only the last 4 are counted as weak matches and do not make the fact true; an earlier payment to the asked address does not clear a match. GET /api/planted?address= gives the two new facts alone: planted is true when either says yes, false when both were read and both say no, and null when the list says no and the account's code was not read in time.",
+      "method": "As payee.facts.v3 for the inherited facts; the three transfer facts take their window from block times (the block seven days before the head on Base's block schedule) and their method text names the two times. planted_lookalike is one indexed read of our table of planted transfers (kept since 5 June 2026, filled every hour) by the rule poison.events.24h.v3: the kind and match of the transfer, the named address holds no contract code, and the transaction is not the wallet's own act. planted_code compares the delegate of an EIP-7702 account, read with eth_getCode and kept an hour, with a private list of contracts; which contracts are on it is not published. For a payer that is not a registered agent: one alchemy_getAssetTransfers read of its last 1,000 outgoing transfers of USDC, USDT, EURC and DAI, zero-value transfers left out, kept ten minutes a payer, at most 500 fresh reads a day; after that the fact is unavailable and says so. Tests before release (4 Dec 2026, on a staged copy beside production): the two known payments by agents to copies are both on the list with a first date before the payment; a known payment by a wallet that is not a registered agent went to a copy the list does not hold, and its account code finds it; with the paying wallet as payer and its history cut at the time before the payment, two of the three are matches and the third shares only its last four characters (a weak match, value false); 300 planted addresses answer true and 300 counted payees that are not planted answer false; 31 accounts that run the code of planted copies answer true and 17 ordinary accounts false; all 114 stored Gate decisions with a stored policy replay to the same decision, reasons and policy hash with both new facts set to true; the list read takes 0.8 ms at the median (1,000 reads).",
+      "excludes": [
+        "As payee.facts.v3.",
+        "Copies planted on wallets we do not read: the list holds what was written into the histories of agent wallets that have sent a payment in a watched token.",
+        "Which address a planted copy imitates, how often it was planted and in whose history: these stay in the paid venue pack."
+      ],
+      "does_not_assert": [
+        "As payee.facts.v3.",
+        "That an address is safe: a false of the list means not seen in the histories we read, never that nobody planted it elsewhere.",
+        "That a planted address belongs to anybody, or who controls it.",
+        "That a payment to a planted copy was a mistake: a wallet may pay any address on purpose."
+      ],
+      "assumptions": [
+        "As payee.facts.v3.",
+        "A transfer that a wallet did not send and that names a look-alike of an address the wallet paid was planted to be copied."
+      ],
+      "known_gaps": [
+        "As payee.facts.v3.",
+        "Whoever plants decides which address is planted: a transfer that names an address, written into the history of a read wallet that pays a look-alike of it, puts that address on the list. The list says that an address was planted, not who holds it. A planted copy is an address agents do not pay on purpose: of 27,952 addresses that agents paid with counted payments from 1 June to 2 December 2026, two are on the list, and both are the known mistaken payments. So every true carries also_paid_by_agents; three or more paying agents is said in the method text.",
+        "At most 0.08% of the listed addresses can be ordinary ones (95% confidence): two of 18,480 listed addresses hold a dollar or more in stablecoins, against 20.9% of 3,000 ordinary payees.",
+        "The account-code reading finds copies of the collecting set-ups whose contracts we know. A set-up that deploys a new contract is found only after we have seen it.",
+        "The payer's history is its last 1,000 outgoing stablecoin transfers on Base; an address it paid before that, or on another chain, is not compared.",
+        "From 5 November 2026, 18:00 UTC, to 4 December 2026, 13:20 UTC, the three transfer facts read 16.8 hours instead of seven days (register entry cp-2026-12-04-payee-transfer-facts-seven-days)."
+      ],
+      "intended_use": "A yes or no before a payment, for an agent's operator and for any wallet: is the address I was given a planted copy. And the twelve facts in a Gate answer.",
+      "not_intended_for": "A verdict on an address or on whoever holds it; a list of addresses to publish; a statement that an address with no reading here is safe to pay.",
+      "cost_to_fake": "To keep a copy off the list: plant it only on wallets we do not read; the account's code and the payer's own history still see it. To avoid the account-code reading: deploy a new contract, for cents; the list and the payer's own history still see the copy. To put an ordinary address on the list: a transfer that names it, into the history of a read wallet that pays a look-alike of it; the count of paying agents beside the yes shows such an address.",
+      "threat_model": "As payee.facts.v3.",
+      "supersedes": "payee.facts.v3",
+      "source": "AFG-Pulse (afg-intake: /planted and the gate routes; lib/gate.mjs, lib/planted.mjs, lib/poisonrule.mjs), 4 Dec 2026",
+      "since": "2026-12-04",
+      "status": "live from 4 Dec 2026, 13:20 UTC to 17:23 UTC; superseded by payee.facts.v5 the same day",
+      "superseded_by": "payee.facts.v5",
+      "valid_until": "2026-12-04",
+      "revisions": [
+        {
+          "date": "2026-12-04",
+          "what": "A correction that concerns the route /api/planted, whose public text says that the addresses asked are not written to our database or logs. For the list ask (POST) and for the logs this held from the start. For the single ask (GET) it holds from 16:17 UTC on 4 December 2026: from 13:20 UTC until then, an address whose account code was not in our hour-old cache was written into that cache with its code kind and the time of the reading, without who asked. In that time the route was called 48 times, all by our own test, so no address asked by an outside caller was stored. Since 16:17 UTC the single ask writes nothing: it reads the cache, then a public node, and keeps a node's answer in memory for an hour."
+        },
+        {
+          "date": "2026-12-04",
+          "what": "Superseded by payee.facts.v5 from 17:23 UTC on 4 December 2026. Three things change: a copy planted by a tiny real transfer counts; an address that three or more registered agents paid before its first plant is not read as a copy; a contract that three or more other agents pay is not read as a look-alike of an earlier payee."
+        }
+      ],
+      "body_sha256": "05e723014e2ddf8792507d8fb7eb0c9cf9bd6a1fa8bbdcd3b7ec6a90ec718dda",
+      "url": "https://agenticfinancegraph.com/def/payee.facts.v4",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "payee.facts.v5",
+      "title": "Payee facts, v5: as v4, with an address in real use not read as a copy, and a copy planted by a tiny transfer counted",
+      "unit": "per payee and per request: twelve facts, each true, false, a number or unavailable, with evidence and the time measured",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "as payee.facts.v4",
+      "definition": "As payee.facts.v4, with three changes to two of the twelve facts. (11) planted_lookalike also counts an address that sent a read wallet a tiny real transfer and copies the first 3 or 4 and the last 4 hex characters of a different address that wallet paid (the transfers of poison.tiny.24h.v1, with such a match); the evidence says when a true rests on such transfers alone (planted_by). (11) planted_lookalike is false, with listed: true and the counts in the evidence, when three or more registered agents had counted payments to the address before the time it was first planted: an address in use before the plant is not read as a copy. (4) poisoning_lookalike is false, with the matches kept in the evidence, when the payee holds contract code of its own and three or more other registered agents have counted payments to it: a contract in use, for example a vendor's next contract under the same address pattern, is not read as a look-alike. The twelve names and their types are unchanged.",
+      "method": "As payee.facts.v4. The list of the check is the public count poison.events.24h.v3 and, beside it, the tiny transfers of poison.tiny.24h.v1 whose sender matches a different payee of the wallet on the first 4 and last 4, or first 3 and last 4, hex characters; the two conditions of the public rule hold for both (the address holds no contract code; the transaction is not the wallet's own act), and the public count itself is not changed. Paid before the first plant: one read of the counted payments to the address before that time, counted up to three agents. A contract in use: the payee's code kind (a contract of its own, not borrowed code) and the number of registered agents with counted payments to it, without the asking agent. Readings before release (4 Dec 2026): replayed on every counted first payment from 1 June to 4 December 2026 (1,093,039 pairs of agent and payee, 29,849 agents), the look-alike test rang 108 times; one ring is a known mistaken payment to a planted copy, a plain key that no agent had paid before, and 107 are four contracts of one vendor, deployed one after the other under one address pattern and paid by 64 to 178 agents each; under this version 4 rings are left, the known one among them. 87 addresses that had sent such tiny transfers since 31 October were on no list, and 391 of these transfers reached 44 agent wallets on 3 and 4 December alone; all 87 answer true now. No address listed on 4 December was in use before its plant (0 of 18,701), so no answer of that kind moved. On temporary tables with the production code: an address that 1,200 agents had paid before a plant aimed at it answers false with listed true; paid by two agents before, or by five only afterwards, it answers true. Staged beside production: the 300 planted and 300 ordinary test addresses answer as under v4; an agent that paid one of the vendor's contracts and asks about the next gets a look-alike under v4 and a contract in use under v5; the single ask takes 5.5 ms at the median.",
+      "excludes": [
+        "As payee.facts.v4.",
+        "A tiny transfer whose sender matches only the last four characters of a payee, or whose sender holds contract code."
+      ],
+      "does_not_assert": [
+        "As payee.facts.v4.",
+        "That an address in use before a plant is the one its payers mean to pay: the fact says that it was in use, not whose it is.",
+        "That a contract in use is honest: the fact says that agents pay it, and that its likeness to an earlier payee is not read as a copy."
+      ],
+      "assumptions": [
+        "As payee.facts.v4.",
+        "A planted copy is made for the plant, so nobody pays it before: an address that three registered agents paid before it was first planted was in use.",
+        "A vendor's contracts under one address pattern are paid by many agents; a copy is not."
+      ],
+      "known_gaps": [
+        "As payee.facts.v4, except that an ordinary address which three or more registered agents paid before the plant can no longer be put on the list. From 1 June to 4 December 2026, 1,758 plain-key addresses were paid by three or more agents; an address with fewer payers can still be put there, and the answer carries the counts.",
+        "The first three agents that pay a vendor's next contract can still get a match: in the replay 3 such rings were left on the four contracts, where there were 107.",
+        "Both tests count registered agents, and a registration costs cents: three registered agents that pay a copy before it is planted, or that pay a contract at a ground address first, make it read as in use. That is three payments for each copy, and the payments, the registrations and their funding stay in our tables.",
+        "A tiny transfer that reached a wallet we do not read is on no list; the account's code and the payer's own history still see such a copy."
+      ],
+      "intended_use": "A yes or no before a payment, for an agent's operator and for any wallet: is the address I was given a planted copy. And the twelve facts in a Gate answer.",
+      "not_intended_for": "A verdict on an address or on whoever holds it; a list of addresses to publish; a statement that an address with no reading here is safe to pay.",
+      "cost_to_fake": "As payee.facts.v4, and: to make a copy read as in use, three registered agents that pay it before the plant (three payments of any size); to make a contract at a ground address read as a contract in use, one deployment and three registered agents that pay it first, about five transactions on Base. To put an ordinary address on the list now takes an address that fewer than three registered agents paid before.",
+      "threat_model": "As payee.facts.v4.",
+      "supersedes": "payee.facts.v4",
+      "source": "AFG-Pulse (afg-intake: /planted and the gate routes; lib/gate.mjs, lib/planted.mjs, lib/poisonrule.mjs; afg-poison reads the code of the senders of tiny transfers), 4 Dec 2026",
+      "since": "2026-12-04",
+      "status": "live from 4 Dec 2026, 17:23 UTC (/api/planted, /api/gate/facts, payee_facts, gate_check); facts describe an address, they do not judge it",
+      "revisions": [],
+      "body_sha256": "533770ed358e28c2d7d3fdd390910a499c331b7e0ca0c92e5f9f5e8ac25317c8",
+      "url": "https://agenticfinancegraph.com/def/payee.facts.v5",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "payer.x402.record.v1",
+      "title": "Payer record: what a paying wallet did in signed payments, and what it holds now",
+      "unit": "one answer for each wallet: counts, days, USD amounts, and one balance reading",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "the whole UTC days of signed USDC payments that we keep, at most 30, and today up to read_to; the record began on 3 December 2026. The balance is read at the moment of the answer",
+      "definition": "For one wallet on Base, whether or not a registration is bound to it: (1) paid, its signed USDC payments in the window: their count, the sellers paid, the days with a payment, the dollars, the average and the largest amount, how many went to addresses that an outside directory lists as x402 services, and the number of sellers it paid on two or more different days; (2) sellers_most_paid, the five sellers it paid most often, each with its count, days and dollars, and the host of the service where the directory lists the address; (3) holds_now, the wallet's balance of Base USDC, read from a public node when the answer is made, with the time and the node.",
+      "method": "Every hour afg-eip3009 reads every AuthorizationUsed event of Base USDC with its transfer and keeps the rows for three days. At the end of each run, today's and yesterday's rows are folded into two daily tables kept for 30 days: one row a day for each payer and seller, and one row a day for each seller and exact amount. A day is written only while the three-day table holds it whole, and is not changed afterwards. The answer reads the payer's rows. The balance is one eth_call of balanceOf at a public Base node (a second node is tried when the first does not answer within 2.5 seconds); when neither answers, the balance is null and says so.",
+      "excludes": [
+        "Payments that are not signed USDC payments on Base: plain transfers, other tokens, other chains.",
+        "Days before 3 December 2026, and days older than 30.",
+        "Tokens other than USDC in holds_now."
+      ],
+      "does_not_assert": [
+        "Who holds the key.",
+        "That the wallet will pay what it owes later. The balance is one reading and can change in the next block.",
+        "Promises to pay that were never put on the chain, such as the vouchers of deferred payment.",
+        "That a wallet with no record is new or empty. It may pay in other ways."
+      ],
+      "assumptions": [
+        "One AuthorizationUsed event with its transfer is one payment by the wallet that signed it."
+      ],
+      "known_gaps": [
+        "The window began on 3 December 2026 and reaches 30 days on 2 January 2027.",
+        "Only USDC on Base.",
+        "A payer check served from the site's cache can be up to ten minutes old; holds_now carries its own time."
+      ],
+      "intended_use": "For a seller or a platform that serves first and is paid later, or that wants to know whether a payer is a returning one.",
+      "not_intended_for": "A credit rating, a score, or a statement about a person.",
+      "source": "AFG-Pulse (afg-eip3009 with lib/payrecord.mjs); a public Base node for the balance",
+      "since": "2026-12-05",
+      "status": "live since 5 December 2026, inside the payer check (/api/payer, MCP payer_check)",
+      "revisions": [],
+      "body_sha256": "0871436df31db9d35402a25e26ac9aaf7d630e0ba5cd738584f0957bc1e87792",
+      "url": "https://agenticfinancegraph.com/def/payer.x402.record.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -7728,6 +8021,14 @@
         {
           "date": "2026-12-03",
           "what": "Coverage. From 5 November to 3 December 2026 each hourly run read only the last 1,800 blocks, about six minutes of its hour: the limit was written for blocks of two seconds, and since 5 November a Base block takes 0.2 seconds. The values of those days are floors and stay as published. From the run of 3 December 2026, 15:14 UTC, every hour is read in full again, in ranges of up to 9,000 blocks, and missed runs are caught up for six hours."
+        },
+        {
+          "date": "2026-12-04",
+          "what": "Coverage. From 18:50 UTC on 4 December 2026 the tiny transfers of 5 November, 18:00 UTC, to 3 December 2026, 15:00 UTC, are read again from the chain, day by day (the hourly job read about six minutes of each hour in that time). The reading is the hourly job's own, with one difference a late reading needs: a sender is left out as a counterparty only when the wallet had paid it before the transfer. Rows are stored with their own block times; no published 24-hour value is rewritten, and the values of those days stay floors. In the sample read first (2 December, 12:00 UTC, to 3 December, 12:00 UTC) 194 tiny transfers with a full match were found where 12 had been stored. The count for the whole period is added here when the reading has ended."
+        },
+        {
+          "date": "2026-12-05",
+          "what": "Coverage. The reading of 5 November to 3 December 2026 from the chain ended at 12:19 UTC on 5 December 2026. The period now holds 3,595 tiny transfers with a full match, from 843 look-alike addresses to 329 agent wallets. 3,423 of them were added by this reading; the 172 that had been stored for the period were all found again."
         }
       ],
       "body_sha256": "31ccc8fd62ff653e5988d64b0e71799fe1918ab7a39e48f35758aacdd1fcf831",
@@ -8587,6 +8888,41 @@
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
     },
     {
+      "id": "receipt.check.v1",
+      "title": "Receipt check: what our ledger holds about one transaction",
+      "unit": "one answer for each transaction hash",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "the agents' ledger from 3 February 2026; signed USDC payments of the last three days",
+      "definition": "For one transaction hash on Base: (1) ledger, the entries the agents' ledger holds for it: the agent's registration number, the kind, the paying and the receiving address, the amount, the token, the time, whether the entry is counted as a payment, and the reason when it is not (before the agent's registration; a routing step whose money came back to the payer's control; a receipt not read yet), and whether a counted payment is a position the payer still holds; with the class and name of the destination where our public label file names it; (2) signed_payments, the signed USDC payments in the transaction, kept for three days; (3) x402_settlement, the class our settlement reader gave the transaction when it sampled it.",
+      "method": "The ledger table (pay.usd.total.v3 and its exclusions), the three-day table of signed payments (afg-eip3009) and the settlement sample (x402.settle.submitter.v5), each read by the transaction hash.",
+      "excludes": [
+        "Transactions in which no wallet tied to a registered agent paid and which hold no signed USDC payment of the last three days."
+      ],
+      "does_not_assert": [
+        "That a transaction not in our records failed or does not matter.",
+        "What was bought.",
+        "That a counted payment was a purchase: about half of the counted dollars are positions the payer still holds, and each entry says which it is."
+      ],
+      "assumptions": [
+        "The ties between wallets and registrations as our bindings hold them."
+      ],
+      "known_gaps": [
+        "Signed payments older than three days are kept as daily sums, not by transaction.",
+        "An entry whose receipt is not read yet is shown as not counted yet."
+      ],
+      "intended_use": "Reconciling one payment: an agent, an operator or an accountant asks what we counted and why.",
+      "not_intended_for": "Proof of delivery, or a statement about the parties.",
+      "source": "AFG-Pulse (afg-payer, afg-eip3009, afg-x402submit with lib/payrecord.mjs)",
+      "since": "2026-12-05",
+      "status": "live since 5 December 2026",
+      "revisions": [],
+      "body_sha256": "b94ec3f3ed400090d343a789643e73d8f848cf3bf271d5c2ffd92c5247a5a245",
+      "url": "https://agenticfinancegraph.com/def/receipt.check.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
       "id": "reg.bursthours.v1",
       "title": "Hours containing a minting burst",
       "unit": "hours",
@@ -8730,6 +9066,10 @@
         {
           "date": "2026-11-15",
           "what": "Two samples of this reading were about 2,200 too low: 7 November 2026 (05:37 UTC) and 15 November 2026 (05:36 UTC). A public node's answer that was neither an owner nor a revert was read as \"no such id\", and the search on Monad stopped at id 8,192 (8,193 registrations shown) while two public nodes hold 10,426. Corrected at 09:57 UTC on 15 November 2026: such an answer is asked again and is then an error; a reading below the previous document's is not published; totals are not stored when a chain that held registrations could not be read. Register entry cp-2026-11-15-regchains-error-read-as-absent. Stored values are not rewritten."
+        },
+        {
+          "date": "2026-12-04",
+          "what": "Coverage. Since 10:59 UTC on 4 December 2026 44 chains are probed and not 40: Arc, Robinhood Chain, Tempo and SKALE Base were added. They held 528,845 registrations in the first reading (Arc 497,801, Robinhood Chain 26,799, SKALE Base 2,368, Tempo 1,877). Register entry cp-2026-12-04-regchains-four-chains. Stored values are not rewritten."
         }
       ],
       "body_sha256": "ba7314b017a47718cec15cdd8917471cca6a752d780cf16faefd43af122135a2",
@@ -9344,6 +9684,159 @@
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
     },
     {
+      "id": "seller.days.v1",
+      "title": "A seller day by day: signed payments, wallets and the usual price of each day",
+      "unit": "one answer for each address: counts, days, and USD amounts to the millionth of a dollar",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "the whole UTC days of signed USDC payments that we keep, at most 30, and today up to read_to. The record began on 3 December 2026, so until 2 January 2027 the window is shorter than 30 days; each answer states its first and last day",
+      "assumptions": [
+        "One AuthorizationUsed event with its transfer is one payment by the wallet that signed it."
+      ],
+      "known_gaps": [
+        "The window began on 3 December 2026 and reaches 30 days on 2 January 2027.",
+        "Only USDC on Base.",
+        "Today's payments are in the answer up to the last hourly reading (read_to)."
+      ],
+      "not_intended_for": "A rating of a seller or a wallet, a credit score, or a statement about people.",
+      "since": "2026-12-05",
+      "definition": "For one address on Base, one row for each UTC day of the window with a signed USDC payment to it: payments, paying wallets, new wallets (whose first payment to it in the window fell on that day) and returning wallets, dollars, the largest payment, the most common exact amount of the day with its share (stated for days with 20 or more payments) and the number of distinct amounts. With every exact amount it was paid over the window (the 50 most common, each with its payments, days and share), and price steps: the days on which the most common amount of the day differed from that of the last day that had one.",
+      "method": "Every hour afg-eip3009 reads every AuthorizationUsed event of Base USDC with its transfer and keeps the rows for three days. At the end of each run, today's and yesterday's rows are folded into two daily tables kept for 30 days: one row a day for each payer and seller, and one row a day for each seller and exact amount. A day is written only while the three-day table holds it whole, and is not changed afterwards. Checked before the first sale on 5 December 2026, 31 checks: for two sellers and two wallets every total equals a plain sum of the daily tables, and the day before equals the single payments of the three-day table (for the largest seller, 128,946 payments from 651 wallets on 4 December 2026).",
+      "excludes": [
+        "Payments that are not signed USDC payments on Base.",
+        "Authorisations of amount zero.",
+        "Days before 3 December 2026, and days older than 30."
+      ],
+      "does_not_assert": [
+        "That a price step is a change of price: a seller with several products can show a step without changing a price.",
+        "What was sold, or that the service delivered.",
+        "On the first day of the record every wallet counts as new; today is a running day."
+      ],
+      "intended_use": "Following a seller's demand and price over days: before relying on a quoted price, or to watch one's own service.",
+      "source": "AFG-Pulse (afg-eip3009 with lib/payrecord.mjs and lib/paydepth.mjs)",
+      "status": "live since 5 December 2026, sold as /check/sellerdays at 0.2 cents",
+      "revisions": [],
+      "body_sha256": "7bee61055325f67d359f6fd88c08d668344c4ccb1a47d4387dbe0b4175816d92",
+      "url": "https://agenticfinancegraph.com/def/seller.days.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "seller.facts.v1",
+      "title": "Seller facts: who an address is as listed, and what it is usually paid",
+      "unit": "one answer for each address: counts, days, and USD amounts to the millionth of a dollar",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "the whole UTC days of signed USDC payments that we keep, at most 30, and today up to read_to. The record began on 3 December 2026, so until 2 January 2027 the window is shorter than 30 days; each answer states its first and last day",
+      "definition": "For one address on Base: (1) listed, whether an outside directory of x402 services names the address, with the host of the service, the days the directory first and last showed it, and the number of resources it lists; (2) paid, the signed USDC payments that reached the address in the window (EIP-3009 authorisations of Base USDC, each with its transfer): their count, the distinct paying wallets, the days with a payment, the dollars, and the wallets that paid on two or more different days; (3) price, stated only when at least 20 such payments exist: the most common exact amount with its share of the payments, the median, the 95th percentile, the smallest and the largest amount, the number of distinct amounts and the five most common; (4) your_amount, when an amount is given: how many payments were exactly that amount, how many times the most common amount it is, and whether it lies above every payment seen.",
+      "method": "Every hour afg-eip3009 reads every AuthorizationUsed event of Base USDC with its transfer and keeps the rows for three days. At the end of each run, today's and yesterday's rows are folded into two daily tables kept for 30 days: one row a day for each payer and seller, and one row a day for each seller and exact amount. A day is written only while the three-day table holds it whole, and is not changed afterwards. The answer reads those two tables and the directory table, which is read from an outside index of x402 services. Checked before the first publication on 5 December 2026: for the listed seller with the most paying wallets and the day 3 December 2026, the two daily tables, the three-day table and our other reader (stablecoin transfers into listed sellers through another provider, x402.seller.inflow.usd.24h.v1) each count 124,004.",
+      "excludes": [
+        "Payments that are not signed USDC payments on Base: plain transfers, other tokens, other chains.",
+        "Authorisations of amount zero.",
+        "Days before 3 December 2026, and days older than 30."
+      ],
+      "does_not_assert": [
+        "That the address is honest, that the service delivers, or who runs it. The directory names an address; we did not verify the service.",
+        "That a payment above the usual price is an overcharge. A seller with several products or with usage pricing has several prices.",
+        "That every signed payment is an x402 sale. The same kind of signature is used elsewhere.",
+        "That an address with no payments here receives none. Most payments on Base are not signed payments."
+      ],
+      "assumptions": [
+        "The outside directory's listing of services and their pay-to addresses, as read at the time.",
+        "One AuthorizationUsed event with its transfer is one payment."
+      ],
+      "known_gaps": [
+        "The window began on 3 December 2026 and reaches 30 days on 2 January 2027.",
+        "Today's payments are in the answer up to the last hourly reading (read_to).",
+        "Only USDC on Base."
+      ],
+      "intended_use": "A number beside a quoted price before an agent or a wallet signs a payment, and a first look at who a pay-to address is.",
+      "not_intended_for": "A rating of a seller, a statement about people, or a finding of wrongdoing.",
+      "source": "AFG-Pulse (afg-eip3009 with lib/payrecord.mjs); an outside index of x402 services for the listing",
+      "since": "2026-12-05",
+      "status": "live since 5 December 2026",
+      "revisions": [],
+      "body_sha256": "4e9d32d278ee2a288dfceeb40246d197b0f019546650c9e51f1e904d725dd3ad",
+      "url": "https://agenticfinancegraph.com/def/seller.facts.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "seller.host.v1",
+      "title": "Seller site check: is this pay-to address listed for the site you are buying from",
+      "unit": "one answer for each address and site",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "the directory of x402 services as last read from the outside index, at the moment of the answer",
+      "definition": "For one address on Base and one site (a host name, or the host of a resource address), match is one of: listed_for_this_site, the outside directory of x402 services lists the address under that site; listed_for_same_domain, under another site of the same domain; listed_for_another_site, under a site of another domain; site_listed_with_other_addresses, the address is not listed and the site is, with other addresses; domain_listed_with_other_addresses, neither is listed and other sites of the same domain are; not_known, nothing to compare. With it: the site the address is listed under, the number of addresses listed for the site (up to 20 of them by address) and for its domain.",
+      "method": "One read of the directory table, which holds the pay-to addresses on Base that an outside index of x402 services lists, each with one example resource; the site of an address is the host of that resource. The domain is the last two labels of the host, or three when the second-last label is a common second level of a country domain (co, com, org, net, gov, ac, edu, or, ne, go). No language model is involved.",
+      "excludes": [
+        "Addresses and sites that the outside index does not list.",
+        "Sites an address serves beyond the one example resource the index keeps for it."
+      ],
+      "does_not_assert": [
+        "That the site is honest, that the address is safe to pay, or who runs either.",
+        "That a mismatch is fraud. A new address of a listed site is not in the index yet, and an address that serves several sites is listed under one of them.",
+        "That a match proves the server did not swap the address. It shows that the directory names the same address for the site, as read at the time."
+      ],
+      "assumptions": [
+        "The outside index lists the pay-to addresses that x402 services declare."
+      ],
+      "known_gaps": [
+        "The index keeps one example resource per address.",
+        "The domain rule is a plain one and does not know every country's second-level names."
+      ],
+      "intended_use": "A fixed comparison before signing: the payer compares the pay-to address that a server named with an independent list for the site it is buying from, and keeps the answer beside the payment.",
+      "not_intended_for": "A rating of a site or a statement about people.",
+      "source": "AFG-Pulse (lib/payrecord.mjs, hostCheck); an outside index of x402 services",
+      "since": "2026-12-05",
+      "status": "live since 5 December 2026, as site= on /api/seller",
+      "revisions": [],
+      "body_sha256": "99b3bdda5bf22ff630798a0b8e32b0c95fedd936df07c371a6f29273de14ddac",
+      "url": "https://agenticfinancegraph.com/def/seller.host.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "seller.payers.v1",
+      "title": "Who pays this seller: the wallets behind one address's signed payments",
+      "unit": "one answer for each address: counts, days, and USD amounts to the millionth of a dollar",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "the whole UTC days of signed USDC payments that we keep, at most 30, and today up to read_to. The record began on 3 December 2026, so until 2 January 2027 the window is shorter than 30 days; each answer states its first and last day",
+      "assumptions": [
+        "One AuthorizationUsed event with its transfer is one payment by the wallet that signed it."
+      ],
+      "known_gaps": [
+        "The window began on 3 December 2026 and reaches 30 days on 2 January 2027.",
+        "Only USDC on Base.",
+        "Today's payments are in the answer up to the last hourly reading (read_to)."
+      ],
+      "not_intended_for": "A rating of a seller or a wallet, a credit score, or a statement about people.",
+      "since": "2026-12-05",
+      "definition": "For one address on Base, the wallets that paid it by signed USDC payment in the window (EIP-3009 authorisations of Base USDC, each with its transfer), ordered by payments and then dollars, at most 500: for each, its payments, dollars, days with a payment, first and last day, largest payment, the number of addresses it paid by signature in the window, and the ERC-8004 registration on Base its wallet is tied to, when it is tied to one. With the totals: paying wallets, payments, dollars, the wallets that paid on two or more days and their share of the payments, the wallets that paid once, and the share of the payments made by the top wallet and by the top ten.",
+      "method": "Every hour afg-eip3009 reads every AuthorizationUsed event of Base USDC with its transfer and keeps the rows for three days. At the end of each run, today's and yesterday's rows are folded into two daily tables kept for 30 days: one row a day for each payer and seller, and one row a day for each seller and exact amount. A day is written only while the three-day table holds it whole, and is not changed afterwards. Checked before the first sale on 5 December 2026, 31 checks: for two sellers and two wallets every total equals a plain sum of the daily tables, and the day before equals the single payments of the three-day table (for the largest seller, 128,946 payments from 651 wallets on 4 December 2026). The tie to a registration comes from our open bindings.",
+      "excludes": [
+        "Payments that are not signed USDC payments on Base: plain transfers, other tokens, other chains.",
+        "Authorisations of amount zero.",
+        "Days before 3 December 2026, and days older than 30."
+      ],
+      "does_not_assert": [
+        "Who holds a wallet.",
+        "That a wallet which paid before will pay again.",
+        "That a wallet tied to a registration paid as that agent: a tie says the wallet is bound to the registration, not who made the payment.",
+        "That one row is one customer: a wallet that pays for many users (a platform's or a facilitator's own wallet) is one row."
+      ],
+      "intended_use": "For a seller or a platform: who pays an address, how concentrated that is, and which payers came back.",
+      "source": "AFG-Pulse (afg-eip3009 with lib/payrecord.mjs and lib/paydepth.mjs); the bindings for the tie to a registration",
+      "status": "live since 5 December 2026, sold as /check/sellerpayers at 0.2 cents",
+      "revisions": [],
+      "body_sha256": "9b02086c5c0d25e39b42d525d1b8da41ebfc38a78968c42c1344755c2060ce44",
+      "url": "https://agenticfinancegraph.com/def/seller.payers.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
       "id": "shape.collector.v1",
       "title": "Collector shape: an address that several agent wallets paid once before they went silent",
       "unit": "addresses, and for each the wallets that paid it once",
@@ -9684,6 +10177,41 @@
       "revisions": [],
       "body_sha256": "9d1d9126cb4d504f5456d825128d1539fd5c6205a7aefc38d6e59041f9ebea8a",
       "url": "https://agenticfinancegraph.com/def/sweep.watched.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "token.check.v1",
+      "title": "Token check: a token we list, or one named like it",
+      "unit": "one answer for each token address",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "the tokens our poisoning watch recorded since 5 June 2026, at the moment of the answer",
+      "definition": "For one token address on Base, what is one of: known, one of six tokens we list by address (USDC, USDT, EURC and DAI, which our ledger counts as payment tokens, and WETH and cbBTC); named_like_another, a token our poisoning watch recorded whose symbol reads like a watched symbol once look-alike letters are replaced, and whose address is not that token's; seen_in_plants, a token that was used to write look-alike transfers into the histories of agent wallets and whose own name copies nothing we watch; or not_on_our_lists. The answer gives the symbol as written, the symbol it reads like and the address of the token we know by that symbol, and how often and into how many agent wallets the token was planted, with the first and the newest time.",
+      "method": "The token table and the plant events of the hourly poisoning watch (poison.events.24h.v3). The six listed addresses are fixed in the code.",
+      "excludes": [
+        "Tokens that never appeared in the histories of the agent wallets we read."
+      ],
+      "does_not_assert": [
+        "That a token not on our lists is bad, or that a listed one is safe to hold.",
+        "Who made a token.",
+        "That six tokens are all the real ones: they are the ones we list."
+      ],
+      "assumptions": [
+        "A symbol that reads like a watched symbol at another address is a copy of the name."
+      ],
+      "known_gaps": [
+        "Six tokens are listed by address; every other honest token answers not_on_our_lists.",
+        "Only the histories of the agent wallets we follow on Base are read."
+      ],
+      "intended_use": "A wallet or an agent that received a token and wants to know whether its name is a copy.",
+      "not_intended_for": "A token rating or advice to buy, hold or sell.",
+      "source": "AFG-Pulse (afg-poison with lib/payrecord.mjs)",
+      "since": "2026-12-05",
+      "status": "live since 5 December 2026",
+      "revisions": [],
+      "body_sha256": "ba926579fee183097068a8f91df5a3d18a6a9bd708776b6c62f68c834dbaaf41",
+      "url": "https://agenticfinancegraph.com/def/token.check.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -10567,6 +11095,44 @@
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
     },
     {
+      "id": "wallet.sellers.v1",
+      "title": "Where a wallet pays: every seller of one wallet's signed payments",
+      "unit": "one answer for each address: counts, days, and USD amounts to the millionth of a dollar",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "the whole UTC days of signed USDC payments that we keep, at most 30, and today up to read_to. The record began on 3 December 2026, so until 2 January 2027 the window is shorter than 30 days; each answer states its first and last day",
+      "assumptions": [
+        "One AuthorizationUsed event with its transfer is one payment by the wallet that signed it."
+      ],
+      "known_gaps": [
+        "The window began on 3 December 2026 and reaches 30 days on 2 January 2027.",
+        "Only USDC on Base.",
+        "Today's payments are in the answer up to the last hourly reading (read_to)."
+      ],
+      "not_intended_for": "A rating of a seller or a wallet, a credit score, or a statement about people.",
+      "since": "2026-12-05",
+      "definition": "For one wallet on Base, every address it paid by signed USDC payment in the window, ordered by payments and then dollars, at most 500: payments, dollars, days, first and last day, largest and average payment, and the host of the service where the outside directory of x402 services lists the address. With the wallet's totals for each day, the ERC-8004 registration on Base it is tied to (if any), and its USDC balance read from a public node at the moment of the answer.",
+      "method": "Every hour afg-eip3009 reads every AuthorizationUsed event of Base USDC with its transfer and keeps the rows for three days. At the end of each run, today's and yesterday's rows are folded into two daily tables kept for 30 days: one row a day for each payer and seller, and one row a day for each seller and exact amount. A day is written only while the three-day table holds it whole, and is not changed afterwards. Checked before the first sale on 5 December 2026, 31 checks: for two sellers and two wallets every total equals a plain sum of the daily tables, and the day before equals the single payments of the three-day table (for the largest seller, 128,946 payments from 651 wallets on 4 December 2026). The balance is one eth_call of balanceOf at a public Base node; when no node answers within 2.5 seconds it is null and says so.",
+      "excludes": [
+        "Payments that are not signed USDC payments on Base.",
+        "Days before 3 December 2026, and days older than 30.",
+        "Tokens other than USDC in the balance."
+      ],
+      "does_not_assert": [
+        "Who holds the key or what was bought.",
+        "That the wallet will pay again. The balance is one reading and can change in the next block.",
+        "That a busy wallet is one buyer: a platform's own wallet that pays for many users looks like one."
+      ],
+      "intended_use": "For a seller before serving a new payer, or an operator reading what its own agent wallet paid by signature.",
+      "source": "AFG-Pulse (afg-eip3009 with lib/payrecord.mjs and lib/paydepth.mjs); a public Base node for the balance",
+      "status": "live since 5 December 2026, sold as /check/walletpays at 0.2 cents",
+      "revisions": [],
+      "body_sha256": "03825f78bbad59620ad7af576a9ca42138dd2a95185d2956f2535bfaae146761",
+      "url": "https://agenticfinancegraph.com/def/wallet.sellers.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
       "id": "x402.base.facilitated.share.24h.v1",
       "title": "Share of EIP-3009 settlement transactions on Base submitted by listed x402 facilitators",
       "unit": "share of transactions (sample)",
@@ -10888,6 +11454,44 @@
       "revisions": [],
       "body_sha256": "36d1b24dd2cc4c811734fe9be776e7614d24151b24ee2f0bb3a17f616a0265a8",
       "url": "https://agenticfinancegraph.com/def/x402.seller.agent.payers.24h.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "x402.seller.inflow.month.v1",
+      "title": "Transfers into listed x402 sellers, one calendar month",
+      "unit": "transfers / USD / sellers / paying wallets, by chain",
+      "chain_set": "eip155:8453 (Base), eip155:137 (Polygon PoS), eip155:42161 (Arbitrum One), eip155:10 (OP Mainnet), Solana",
+      "window": "one closed calendar month, UTC",
+      "definition": "For one closed month and one chain: the stablecoin transfers that reached the payTo addresses of sellers listed in Coinbase's x402 Bazaar. Reported as their count, their value in USD, the number of sellers that received at least one, and the number of distinct wallets that sent one. A transfer counts when it moves a listed stablecoin (on Base: USDC, USDT, EURC, DAI) with an amount above zero, is not a mint, and is not sent by an address to itself. A seller counts from the reading that first held it as listed.",
+      "method": "The hourly sums behind x402.seller.inflow.usd.24h.v1 (one log request for each 1,000 sellers with the recipient set, from a cursor, every three hours) are kept by day and seller when the month has closed; the hourly table itself keeps 35 days. November 2026 on Base: 6,702,326 transfers, 1,406,866 USD, 2,289 sellers, 37,300 paying wallets. Counted a second way on 5 December 2026: every day of November 2026 on Base was read again from a public node of another operator, seller by seller, under the same rule. For the sellers and days of the first count the second count finds 6,705,629 transfers where the first holds 6,702,326: 3,303 more (0.0493%), between 0.0023% and 0.1866% by day, and for no seller on any day did it find fewer. In dollars: 1,414,370 against 1,406,866.",
+      "excludes": [
+        "Mints, transfers of an address to itself, and transfers of amount zero.",
+        "Tokens that are not on the chain's list of stablecoins.",
+        "A seller's transfers before the reading that first held it as listed: 8,643 transfers in November 2026 on Base, found by the second count and not part of the figure."
+      ],
+      "does_not_assert": [
+        "That each transfer is an x402 sale: an address can also receive other money, so for the listed sellers the figure is an upper limit.",
+        "The size of x402 as a whole: most sellers are not listed, so for x402 as a whole the figure is a floor.",
+        "Who a paying wallet belongs to, or that it is an agent."
+      ],
+      "assumptions": [
+        "The Bazaar's list of sellers and their payTo addresses, as our census read it at the time of each reading."
+      ],
+      "known_gaps": [
+        "Only Base was counted a second way. Polygon, Arbitrum, OP Mainnet and Solana were counted once.",
+        "The paying wallets on Base were counted in two tables of ours, not from a second source.",
+        "EURC is valued at the rate of the reading that stored it."
+      ],
+      "intended_use": "Sizing what listed x402 sellers receive in a month, by chain, with its limits stated.",
+      "not_intended_for": "A statement of x402 revenue of any one seller, or of who paid.",
+      "source": "AFG-Pulse x402 flow (afg-x402flow); the second count of 5 December 2026 (x402-recount-day.mjs)",
+      "since": "2026-12-05",
+      "status": "defined 5 December 2026 with November 2026 as its first month",
+      "revisions": [],
+      "body_sha256": "dad2c881647b074453eb80f6892aef69a5b6497fa47f0f646ced3d084dc152c5",
+      "url": "https://agenticfinancegraph.com/def/x402.seller.inflow.month.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
