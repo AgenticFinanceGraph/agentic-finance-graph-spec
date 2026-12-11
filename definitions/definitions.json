@@ -1,6 +1,6 @@
 {
   "source": "https://agenticfinancegraph.com/api/def",
-  "exported_at": "2026-12-11T15:11:20.345Z",
+  "exported_at": "2026-12-11T22:27:03.066Z",
   "contract": {
     "frozen": "The text of a published definition never changes.",
     "versioning": "A breaking change is a new id ending .v2, never an edit to .v1.",
@@ -8,7 +8,7 @@
     "revisions": "Anything said about a definition after publication is a dated entry in its revisions list; body_sha256 is the hash of the frozen body (status fields excluded), so a reader can check the body never moved.",
     "does_not_assert": "Every definition states what it does NOT claim, because most misuse of a metric is reading in something it never said."
   },
-  "count": 467,
+  "count": 473,
   "definitions": [
     {
       "id": "acp.clients.v1",
@@ -2308,7 +2308,12 @@
       ],
       "source": "AFG-Pulse controller mix",
       "since": "2026-09-30",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-12-11",
+          "what": "Between 21:55 and 22:01 UTC on 11 December 2026 the account types of 3,630 paying or bound wallets were corrected from a new code read: 3,499 plain keys became contracts and 131 became keys with borrowed code. Until then a wallet's type was read once and not again. The share paid from plain keys moved from 31.51% to 30.20% (register cp-2026-12-11-wallet-types-read-again-from-the-chain). From this day the type is read again at each code check."
+        }
+      ],
       "body_sha256": "45405268cd5ea46452921416fd691a4acfd0544d4fa37894fa98c54ad9249836",
       "url": "https://agenticfinancegraph.com/def/controller.kind.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
@@ -4619,6 +4624,47 @@
       "revisions": [],
       "body_sha256": "a32905eccd7e91ac11fc5f1edb480b44bb886e9b7259e473761dcab43d025551",
       "url": "https://agenticfinancegraph.com/def/gate.receipt.v4",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "gate.refuse.planted.v1",
+      "title": "The Gate's named policies refuse a payee that is a planted copy",
+      "unit": "per Gate check: up to two reasons, planted_lookalike and planted_code",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "at the time of the check",
+      "definition": "A Gate check whose payee is, by the payee facts (payee.facts.v5), a planted look-alike address (fact 11, planted_lookalike, true) or an account that runs the code of planted copies (fact 12, planted_code, true) carries that fact as a reason. Under the named policies balanced, recommended, recommended-v3 and strict the decision is block; under log-only the reason is logged and nothing else changes. A fact that is false is no reason. A fact that could not be read is the reason unavailable, as for every other fact.",
+      "method": "planted_lookalike and planted_code are two names in the policy vocabulary's refuse_conditions, with the actions block, warn, log and ignore. The evaluator has read them in a caller's own policy since 4 December 2026, with the default ignore. On 11 December 2026 at 16:34 UTC the bodies of the five named policies were changed to name both: log in log-only, block in the other four. Nothing else in the bodies changed, so each body has a new SHA-256 (policy.sha256 in a receipt): log-only c75925c46278a1ec663fad9c7078f5b3785fd5880b709cc1eada4f479fa4242b to 424fc82738fce6db361125439b9e8e2941e405fbd8f310a433fb8fcc7b16eb81; balanced 83b6979c7a412d33855a1d277e3abec79ac6a1c5452ec5b386a415c390ebc2ef to f0fa91112ba82696b404038ce122247f6b5bda8d5233df19e389d874a3ea78fd; recommended c1a05cc8d45f78cc284039a215d318f3dd9c1c9bf3af44ff0d25edb855fc6004 to 6720925b12ed5cc1c568994645a2e3cacae3256d6b14dd06f8569b04ba02001c; recommended-v3 e78dea71c0ff1344d078441ef73251a5a1d5245925164e350f68d46cc89ba046 to 918559924e09ead6d1e6be71b95496f1448314d2daa094584d64642927c82530; strict 366d3966adae97858cc66b2e2829053ec3d20d33c26ea13b7736bd5a21c3838c to 54c047bfc4b4970d846141466230c91bfffdd8eae0cb3dfea37a8306550eb38f. A caller's own policy that names neither condition keeps its answers; one that names them decides by the action it gives. A policy pinned by a registration's owner (gate.policy.pin.v1) keeps the body it was pinned with. A receipt issued before the change names the earlier SHA-256 and verifies as before; /api/gate/receipt returns the body a decision was evaluated under, and /api/gate/policies lists the earlier bodies under their SHA-256. Tests. Before the change, on a staged copy with the production evaluator: 1,908 checks of each fact true, false, unread and absent under each named policy and under a caller's policy that names one, both or neither condition, none failed; the 480 decisions stored since 16 October 2026 (most of them our own tests) evaluated again with the list of 11 December under the old and the new body: 13 answers of the 453 that could be evaluated change, every one for a payee on the list, none for a payee off it. After the change, asked from outside: a planted copy as payee answers block under balanced, recommended, recommended-v3 and strict with the reason planted_lookalike, and log under log-only, where every one of the five had answered allow at 16:28 UTC; an ordinary payee and a caller's own policy answer as before; all 9 receipts verify with the published key; 10 of 10 receipts issued before the change verify. The rule was written down at 15:27 UTC on 11 December 2026, before the change.",
+      "excludes": [
+        "A payee whose fact is false.",
+        "A payee whose fact could not be read: that is the reason unavailable, under the action the policy gives to unavailable.",
+        "An address our list holds as planted that three or more registered agents had paid before the day it was first planted: payee.facts.v5 answers it as an address in use, not as a copy.",
+        "A caller's own policy that does not name the two conditions.",
+        "A policy pinned before the change: it keeps its body."
+      ],
+      "does_not_assert": [
+        "That a payee which is not refused is not a copy. A copy nobody has seen planted, or one planted on a wallet we do not read, whose account runs no listed code, passes this rule.",
+        "Anything about who holds a refused address or why it was planted: the list says that the address was planted as a look-alike in the history of a wallet we read.",
+        "That a payment was stopped. The Gate answers and signs its answer; the client decides what to do with it.",
+        "That an allow means the address is safe to pay."
+      ],
+      "assumptions": [
+        "The planted list is right about an address when it says true: an address in real use is filtered by the in-use test of payee.facts.v5 before this rule reads the fact."
+      ],
+      "known_gaps": [
+        "The list covers the wallets we read: agent wallets since June 2026 and, since 11 December 2026, the pay-to addresses of listed x402 sellers, the addresses they send their money on to, and collecting addresses (poison.watch.extra.v2).",
+        "The code list behind fact 12 holds the contracts we have seen planted copies borrow their code from; a copy that borrows other code is not found by it.",
+        "How often the rule would have acted on real payments, read on the ledger at 15:26 UTC on 11 December 2026: of 103,776 counted payments of registered agents in 30 days, none went to an address the check answers as planted; over 190 days, 2 of 3,789,144 ($50 and $10, each after the address was first planted). Few payments meet the rule; it is a default for the rare case."
+      ],
+      "intended_use": "A default for an operator who picks a policy by name: a known planted copy as payee is refused without writing a policy.",
+      "not_intended_for": "A finding about the person behind an address; a statement that a payee is safe; a replacement for the client's own list of the addresses it pays.",
+      "cost_to_fake": "To get an honest address refused, someone must get it onto the list: plant it as a look-alike of an address a wallet we read has paid, which needs an address whose first and last characters copy that address, and the address must not be in use by three or more registered agents before the plant. To get a copy past the rule: plant it only on wallets we do not read, or never plant it at all and deliver it another way.",
+      "source": "AFG Gate (the evaluator and the five policy files); payee facts (payee.facts.v5)",
+      "since": "2026-12-11",
+      "revisions": [],
+      "body_sha256": "45383c78ed3e339062a0ccec680c5fb2fd799893c1c429074803822573c1b2ef",
+      "url": "https://agenticfinancegraph.com/def/gate.refuse.planted.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -7597,6 +7643,10 @@
         {
           "date": "2026-12-11",
           "what": "Since 14:44 UTC on 11 December 2026 the list behind this is wider than agent wallets: it also holds look-alike addresses planted in the histories of seller pay-to addresses, of the addresses they send money on to, and of collecting addresses (poison.watch.extra.v2), found by the same rule and kept in tables of their own. 3,814 addresses joined the list that day. The text of this definition and its figures about agent wallets are unchanged. See /api/changepoints cp-2026-12-11-planted-list-reads-beyond-agent-wallets."
+        },
+        {
+          "date": "2026-12-11",
+          "what": "From 16:34 UTC on 11 December 2026 the five named Gate policies act on facts 11 and 12 (planted_lookalike, planted_code): block under balanced, recommended, recommended-v3 and strict, log under log-only (gate.refuse.planted.v1). The facts themselves are computed as before."
         }
       ],
       "body_sha256": "533770ed358e28c2d7d3fdd390910a499c331b7e0ca0c92e5f9f5e8ac25317c8",
@@ -9981,7 +10031,12 @@
       "source": "AFG-Pulse reputation ingest, income scan, payment scan and the registry's transfer history",
       "since": "2026-11-16",
       "supersedes": "rep.grounded.v1",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-12-11",
+          "what": "From 22:14 UTC on 11 December 2026 the reading for one agent has its own route, /api/reputation?agent=<id>, and says what the reviewing addresses paid the agent, all time, and how many of them were never seen paying it. The rule is unchanged."
+        }
+      ],
       "body_sha256": "8064521fa8de9aa95775fcd00ebb359fcf31a38f4de05c6db378403a1cde267f",
       "url": "https://agenticfinancegraph.com/def/rep.grounded.v2",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
@@ -10310,6 +10365,152 @@
       "revisions": [],
       "body_sha256": "9b02086c5c0d25e39b42d525d1b8da41ebfc38a78968c42c1344755c2060ce44",
       "url": "https://agenticfinancegraph.com/def/seller.payers.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "session.owners.manager.v1",
+      "title": "Smart wallets of ranked agents where the spend-permission manager is an owner",
+      "unit": "wallets",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "at the last owner reading of each wallet",
+      "definition": "Wallets bound to an agent at L7 or above that answer as a Coinbase Smart Wallet and for which isOwnerAddress(0xf85210b21cc50302f477ba56686d2019dc9b67ad) is true: the wallet can carry spend permissions.",
+      "method": "As session.permissions.v1, the owner reading. Series wallets_smart_manager_owner. First point 22:06 UTC on 11 December 2026: 17,570.",
+      "excludes": [
+        "Plain keys: a wallet that holds no code. A second copy of a key leaves no trace on the chain.",
+        "Smart wallets of other families (Safe and others) and accounts with borrowed code (EIP-7702) that point at other code: each needs its own reading. They are counted as not answering, never guessed.",
+        "Session signers kept inside another module of a smart account, or at a wallet provider: the chain does not show them."
+      ],
+      "does_not_assert": [
+        "That a permission is in force on the wallet: see session.permissions.inforce.v1."
+      ],
+      "source": "AFG-Pulse session-permission read (smart-wallet owners by eth_call, spend-permission manager events, Base)",
+      "since": "2026-12-11",
+      "revisions": [],
+      "body_sha256": "29ecc2fe03fa6fc7c75d1ca31fdc556409953b239e24f15ab30d4bfe9c1f2e49",
+      "url": "https://agenticfinancegraph.com/def/session.owners.manager.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "session.owners.multi.v1",
+      "title": "Smart wallets of ranked agents with more than one owner",
+      "unit": "wallets",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "at the last owner reading of each wallet",
+      "definition": "Wallets bound to an agent at L7 or above that answer as a Coinbase Smart Wallet and whose owner count is two or more.",
+      "method": "As session.permissions.v1, the owner reading. Series wallets_smart_multi_owner. First point 22:06 UTC on 11 December 2026: 17,603 of 33,524 smart wallets.",
+      "excludes": [
+        "Plain keys: a wallet that holds no code. A second copy of a key leaves no trace on the chain.",
+        "Smart wallets of other families (Safe and others) and accounts with borrowed code (EIP-7702) that point at other code: each needs its own reading. They are counted as not answering, never guessed.",
+        "Session signers kept inside another module of a smart account, or at a wallet provider: the chain does not show them."
+      ],
+      "does_not_assert": [
+        "That the owners are different people.",
+        "That a wallet with one owner has one holder of its key."
+      ],
+      "source": "AFG-Pulse session-permission read (smart-wallet owners by eth_call, spend-permission manager events, Base)",
+      "since": "2026-12-11",
+      "revisions": [],
+      "body_sha256": "3099eaa4ec5927058fdcfce4068f4582262fb82f6f18faca4e3cd623eda7d50c",
+      "url": "https://agenticfinancegraph.com/def/session.owners.multi.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "session.permissions.agents.v1",
+      "title": "Ranked agents with a spend permission in force on a bound wallet",
+      "unit": "agents",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "at the time of the run",
+      "definition": "Agents at L7 or above with at least one bound wallet that is the account of a spend permission in force.",
+      "method": "As session.permissions.v1, the permission reading. Series agents_spend_permission. First point 22:06 UTC on 11 December 2026: 15,901 of 31,861 agents at L7 or above (49.9%).",
+      "excludes": [
+        "Session signers kept inside another module of a smart account, or at a wallet provider: the chain does not show them.",
+        "A permission that is signed and not yet submitted to the manager.",
+        "Token allowances (approve) and EIP-7702 delegations: measured elsewhere (agent.blast_radius.v1, wallet.7702.delegated.v1)."
+      ],
+      "does_not_assert": [
+        "That a wallet with a permission is at risk, or that the address that may draw belongs to another party: in nearly every pair counted today it is a second smart wallet bound to the same registration.",
+        "Who holds an owner key or a spender address.",
+        "That the amount a permission allows is money at risk. A permission of 100,000 USDC a day on a wallet that holds one dollar reaches one dollar."
+      ],
+      "source": "AFG-Pulse session-permission read (smart-wallet owners by eth_call, spend-permission manager events, Base)",
+      "since": "2026-12-11",
+      "revisions": [],
+      "body_sha256": "dbc1c9033eb11506184b7adc0880a5a75f58f06c3acd8608893b4804ab31830c",
+      "url": "https://agenticfinancegraph.com/def/session.permissions.agents.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "session.permissions.inforce.v1",
+      "title": "Wallets of ranked agents with a spend permission in force",
+      "unit": "wallets",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "at the time of the run",
+      "definition": "Wallets bound to an agent at L7 or above that are the account of at least one spend permission in force: approved on the chain, not revoked, start <= now < end.",
+      "method": "As session.permissions.v1, the permission reading. Series wallets_spend_permission. First point 22:06 UTC on 11 December 2026: 15,901.",
+      "excludes": [
+        "Session signers kept inside another module of a smart account, or at a wallet provider: the chain does not show them.",
+        "A permission that is signed and not yet submitted to the manager.",
+        "Token allowances (approve) and EIP-7702 delegations: measured elsewhere (agent.blast_radius.v1, wallet.7702.delegated.v1)."
+      ],
+      "does_not_assert": [
+        "That a wallet with a permission is at risk, or that the address that may draw belongs to another party: in nearly every pair counted today it is a second smart wallet bound to the same registration.",
+        "Who holds an owner key or a spender address.",
+        "That the amount a permission allows is money at risk. A permission of 100,000 USDC a day on a wallet that holds one dollar reaches one dollar."
+      ],
+      "source": "AFG-Pulse session-permission read (smart-wallet owners by eth_call, spend-permission manager events, Base)",
+      "since": "2026-12-11",
+      "revisions": [],
+      "body_sha256": "33cde13a7ad6b9c45cd898155580b97d40c52eba28975a943cd38d7ff9ec0939",
+      "url": "https://agenticfinancegraph.com/def/session.permissions.inforce.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "session.permissions.v1",
+      "title": "Who else can move money out of an agent's smart wallet: owners and spend permissions",
+      "unit": "per wallet: its owners, whether the spend-permission manager is one of them, and each spend permission in force",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "at the last reading of each wallet (owners) and of the manager's events (permissions)",
+      "definition": "For every wallet bound to an agent at L7 or above: (1) whether it answers as a Coinbase Smart Wallet and, if so, how many owners it has and whether Coinbase's spend-permission manager is one of them; (2) every spend permission of that manager whose account is the wallet and which is in force: approved on the chain, not revoked, and inside its start and end times. A spend permission lets one named address, the spender, take up to a stated amount of one token from the wallet in each period, without a new signature of the wallet's owner.",
+      "method": "Owners: four view calls a wallet (implementation, ownerCount, removedOwnersCount, isOwnerAddress of the manager) through Multicall3 on public Base nodes. Every wallet bound to an agent at L7 or above is asked, whatever account type our own table gives it. A wallet whose implementation() is not one of the two published implementations of the Coinbase Smart Wallet is counted as another family or as not answering. Each wallet is read again at least every seven days, and in the next run after an approval or a revocation names it. Permissions: every event of the manager contract 0xf85210b21cc50302f477ba56686d2019dc9b67ad (SpendPermissionApproved, SpendPermissionRevoked, SpendPermissionUsed) since its first, with the topics computed from the contract's published source. In force: the first approval of a permission hash, no revocation of that hash, start <= now < end. The reading runs twice a day inside the delegation sweep. Figures are written only when the events are read to the head of the chain and at least 99% of the wallets have an owner reading no older than seven days; otherwise the last point stays. Per wallet and per agent: /api/session-permissions. Reading of 11 December 2026, 22:06 UTC (the manager's events to block 69,181,639). Of the 47,718 wallets bound to the 31,861 agents at L7 or above, 33,524 answer as Coinbase Smart Wallets (70.3%), 12,163 hold no code (plain keys, 25.5%), and 2,031 are accounts with borrowed code that point elsewhere or contracts of another family. Of the smart wallets, 15,921 have one owner, 17,552 have two and 51 have three or more (up to 10); the spend-permission manager is an owner of 17,570, and 33 have a second owner that is not the manager. A spend permission is in force on 15,901 wallets of 15,901 agents: 49.9% of the agents at L7 or above, and 96% of every account on Base that has one (16,535). In 15,897 of the 15,901 pairs the address that may draw is a second smart wallet bound to the same registration: a funding wallet lets the agent's operating wallet draw from it. No pair is mutual. 15,899 of the 15,904 permissions are for USDC, 15,902 with a period of one day (8,800 at 100,000 USDC, 4,995 at 25 USDC, 1,000 at 0.30 USDC, 1,000 at 1 USDC, 100 at 2,500 USDC a day), and every one ends more than five years from now. 15,897 of the agents were registered between 11 and 24 October 2026 (5,001 on 22 October). Used so far: 274,668 draws of USDC worth $9,691,045.89 on 15,898 wallets. One wallet accounts for $9,331,969.53 of that (96.3%); since 15 November it is the only one drawing (3,345 draws). Our ledger holds 274,656 rows for the same transfers, worth $9,691,044.39: 12 rows fewer than the manager's own events. 274,654 of them are marked as a hop between the agent's own wallets and are outside counted payments. What the permissions reach today: the 15,901 funding wallets held $752.17 of stablecoins together at their last balance reading (none older than 11 December), and 1 held $10 or more. Tests of 11 December 2026: 20 permissions in force and 5 revoked ones, taken at fixed positions, were checked against the manager contract itself (its hash of the permission, isApproved, isValid, isRevoked, and the manager as an owner of the account): 20 of 20 and 5 of 5. 50 of 50 owner counts read again one by one on another node were the same. The manager's count of draws and our own ledger are two routes to the same transfers, and they differ by 12 rows of 274,668. The code of every wallet typed as a plain key was read on the same day: 12,163 hold none. The reading was written down at 15:40 UTC on 11 December 2026, before any owner or permission was read; its four forecasts were all wrong (it expected a permission on fewer than 300 wallets).",
+      "excludes": [
+        "Plain keys: a wallet that holds no code. A second copy of a key leaves no trace on the chain.",
+        "Smart wallets of other families (Safe and others) and accounts with borrowed code (EIP-7702) that point at other code: each needs its own reading. They are counted as not answering, never guessed.",
+        "Session signers kept inside another module of a smart account, or at a wallet provider: the chain does not show them.",
+        "A permission that is signed and not yet submitted to the manager.",
+        "Token allowances (approve) and EIP-7702 delegations: measured elsewhere (agent.blast_radius.v1, wallet.7702.delegated.v1)."
+      ],
+      "does_not_assert": [
+        "That a wallet with a permission is at risk, or that the address that may draw belongs to another party: in nearly every pair counted today it is a second smart wallet bound to the same registration.",
+        "Who holds an owner key or a spender address.",
+        "That the amount a permission allows is money at risk. A permission of 100,000 USDC a day on a wallet that holds one dollar reaches one dollar.",
+        "That a wallet with one owner and no permission can be moved by one party only: an owner can be a contract or a passkey that several people use, and a key can be copied."
+      ],
+      "assumptions": [
+        "This manager contract is the spend-permission manager these wallets use. Another manager would appear as an owner that is not this manager (counted) and its permissions would not be read."
+      ],
+      "known_gaps": [
+        "One wallet family and one manager contract on one chain.",
+        "An owner is counted, not identified: a passkey, a key or a contract all count as one owner.",
+        "A wallet's reading can be up to seven days old; the figures give the time of the run, not of each reading."
+      ],
+      "intended_use": "For an operator: see which of its wallets another address may draw from. For a counterparty: know that an agent's money may sit in one wallet and be spent from another under a standing permission. For blast radius: what a key reaches beyond its own balance.",
+      "not_intended_for": "A finding of wrongdoing; a statement that an agent is safe or unsafe; identifying people; evaluating natural persons.",
+      "cost_to_fake": "To show no permission: use a plain key or a wallet family this reading does not cover. To show one: approve a permission, one transaction. The figure counts what the chain holds and cannot tell a permission that is used from one that is not; the draws are published beside it.",
+      "source": "AFG-Pulse session-permission read (smart-wallet owners by eth_call, spend-permission manager events, Base)",
+      "since": "2026-12-11",
+      "revisions": [],
+      "body_sha256": "3fa2062ad7b2e110da40f30807f32d25da9c7fd134e026b4a69765a388a19e48",
+      "url": "https://agenticfinancegraph.com/def/session.permissions.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this specification or its data, please cite it as below."
 title: "Accounting specification for machine money"
-version: "0.16.0"
+version: "0.17.0"
 date-released: "2026-12-11"
 authors:
   - name: "Agentic Finance Graph"

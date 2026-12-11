@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.0 — 11 December 2026
+
+473 definitions (6 new), re-exported verbatim at 22:29 UTC. No body hash differs from 0.16.0. 57 checks and the test vectors are unchanged. SPEC.md: one paragraph on the owners and spend permissions of smart wallets.
+
+- **Who else can move money out of an agent's smart wallet** (11 Dec, register `cp-2026-12-11-session-permissions-measured`): `session.permissions.v1` and four series definitions, `session.owners.multi.v1`, `session.owners.manager.v1`, `session.permissions.inforce.v1` and `session.permissions.agents.v1`. Every wallet bound to an agent at L7 or above is asked on the chain whether it answers as a Coinbase Smart Wallet and how many owners it has; the events of Coinbase's spend-permission manager on Base give every permission in force. Not read: plain keys, other smart-wallet families, session signers kept in another module or at a wallet provider.
+- **The Gate's named policies refuse a planted copy as payee** (11 Dec, register `cp-2026-12-11-gate-named-policies-refuse-planted-copies`): `gate.refuse.planted.v1`. The five named policies name `planted_lookalike` and `planted_code`: log under `log-only`, block under the other four. Each body has a new SHA-256; the earlier bodies stay public under theirs, and receipts issued before verify as before.
+- **Dated notes** on `controller.kind.v1` (wallet types were read again from the chain on 11 Dec; register `cp-2026-12-11-wallet-types-read-again-from-the-chain`), on `payee.facts.v5` (the named policies act on facts 11 and 12) and on `rep.grounded.v2` (the reading for one agent has its own route). Their texts are unchanged.
+
 ## 0.16.0 — 11 December 2026
 
 467 definitions (15 new), re-exported verbatim at 15:10 UTC. No body hash differs from 0.15.0. 57 checks (2 new); test vectors unchanged. SPEC.md: one paragraph on the planted-copy read beyond agent wallets, the count of checks, and its version.

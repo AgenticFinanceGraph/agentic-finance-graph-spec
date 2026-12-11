@@ -1,6 +1,6 @@
 # The Agentic Finance Graph accounting specification
 
-**Version 0.16.0 (draft), 11 December 2026.** Licence: CC BY 4.0.
+**Version 0.17.0 (draft), 11 December 2026.** Licence: CC BY 4.0.
 
 This document states how Agentic Finance Graph counts money held and spent by AI agents: which transfers count as an agent paying someone, which are excluded and why, how an agent is ranked, and how the counting is checked. It is written so that anyone can implement it from public chain data and compare their numbers with ours. Where this document and a definition in [`definitions/definitions.json`](definitions/definitions.json) disagree, the definition wins; definitions are frozen once published (a breaking change is a new id ending `.v2`, never an edit to `.v1`).
 
@@ -106,6 +106,8 @@ The paper's third kind, the incoming *tiny transfer* (look-alike to wallet, a re
 
 Since 11 December 2026 the same rule is also read for wallets that are not agent wallets (`poison.watch.extra.v2`): the pay-to addresses of listed x402 sellers that received 10 USD or more, at most three addresses each of them sends its money on to, and addresses that met the collector shape. Their plants are kept apart from the figures about agent wallets and join the list behind the address check (`payee.facts.v5`). On the first reading 179 such wallets held 55,116 planted transfers, and 56 of 108 seller pay-to addresses carried at least one (register `cp-2026-12-11-planted-list-reads-beyond-agent-wallets`). A weekly series follows pairs of wallet and payee by the size of the first payment (`poison.copy_after_payment.by_size.v1`): from one dollar on, a copy came within seven days after about one first payment in ten, and the share does not rise further with size.
 
+**Owners and spend permissions of smart wallets** (`session.permissions.v1`, 11 December 2026) is a measurement, never a detection. Every wallet bound to an agent at L7 or above is asked on the chain whether it answers as a Coinbase Smart Wallet and how many owners it has, and the events of Coinbase's spend-permission manager on Base give every permission in force: approved, not revoked, inside its start and its end. A permission lets a named address take up to a stated amount of one token a period without a new signature. At the first published reading a permission was in force on wallets of 15,901 of 31,861 agents at L7 or above (49.9%); in nearly every case the address that may draw is a second smart wallet of the same registration (register `cp-2026-12-11-session-permissions-measured`). Plain keys, other smart-wallet families and session signers kept in another module or at a wallet provider are not read: silence on them means not observed.
+
 **Drain, wallet abandoned** (`drain.abandoned.v1`, 13 October 2026) is published as candidates, never as detections. A dominant-share window opens when, in the 72 hours after an agent's first counted payment to a new payee, that payee takes at least 80% of everything the agent paid, at the drain thresholds above, with two or more payments of varying amounts. The window is a candidate when the payee is not a service (no label, paid by fewer than ten registered agents) and the agent has paid no one else from the end of the window until now, for at least 30 days. A person cashing out and a thief with a stolen key leave the same shape.
 
 A **loss** is a real payment to an address planted in that wallet's history first and never paid before. It is confirmed by a second source: Blockscout, or the transaction receipt from Base's public nodes.
@@ -144,4 +146,4 @@ A signed tree head (size, root hash, time; Ed25519, `afg-statement-log:v1:<size>
 
 ## 10. Citing
 
-Agentic Finance Graph, *Accounting specification for machine money*, v0.16.0, 11 December 2026, https://agenticfinancegraph.com. Live figures: https://agenticfinancegraph.com/api/state. Definitions: https://agenticfinancegraph.com/api/def.
+Agentic Finance Graph, *Accounting specification for machine money*, v0.17.0, 11 December 2026, https://agenticfinancegraph.com. Live figures: https://agenticfinancegraph.com/api/state. Definitions: https://agenticfinancegraph.com/api/def.
