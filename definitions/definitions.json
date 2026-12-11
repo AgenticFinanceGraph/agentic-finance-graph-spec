@@ -1,6 +1,6 @@
 {
   "source": "https://agenticfinancegraph.com/api/def",
-  "exported_at": "2026-12-05T13:08:29.806Z",
+  "exported_at": "2026-12-11T15:11:20.345Z",
   "contract": {
     "frozen": "The text of a published definition never changes.",
     "versioning": "A breaking change is a new id ending .v2, never an edit to .v1.",
@@ -8,7 +8,7 @@
     "revisions": "Anything said about a definition after publication is a dated entry in its revisions list; body_sha256 is the hash of the frozen body (status fields excluded), so a reader can check the body never moved.",
     "does_not_assert": "Every definition states what it does NOT claim, because most misuse of a metric is reading in something it never said."
   },
-  "count": 452,
+  "count": 467,
   "definitions": [
     {
       "id": "acp.clients.v1",
@@ -3055,6 +3055,35 @@
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
     },
     {
+      "id": "detector.drain_pattern.reading.v1",
+      "title": "Reading of the money around a raised payment",
+      "unit": "one reading per raised drain_pattern or test_then_drain incident",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "six hours before the payment for arrivals; two hours either side for the fleet test",
+      "definition": "For each payment the drain rule raises (detector.drain_pattern.v7, detector.test_then_drain.v1), what the money around it shows, from our ledger only. to_owner: the receiving address owns the agent's registration. back_to_payer: the receiving address had paid this agent before. passed_through: the agent received at least 90% of the amount in the six hours before the payment. fleet: the agent's regular payer (at least 10 earlier payments to it) also paid at least three agents that made payments of $250 or more within two hours of this one. not_explained: none of these holds. Several readings can hold at once; the alert names all of them.",
+      "method": "Computed when the incident is opened by the incidents job, from counted payments (money_events) and registration owners (registry_owners); stored with the incident as evidence.read_context and shown in its headline, its finding and its Telegram alert. An incident with any reading other than not_explained is opened as information, the others as notable. Tested before the switch on the 41 payments raised from 1 to 6 December 2026: 39 explained (32 passed through as one of a fleet, 3 one of a fleet, 2 back to an address that had paid the agent, 2 passed through), 2 not explained.",
+      "excludes": [
+        "Money outside our ledger: arrivals that are not counted payments of the agent, and other chains.",
+        "The receiving address's own later history; it is read when a case is investigated, not here."
+      ],
+      "does_not_assert": [
+        "That an explained payment is harmless, or that an unexplained one is a theft. A reading describes the money around the payment, not anyone's intent.",
+        "That the regular payer and the agents it pays share an operator."
+      ],
+      "assumptions": "Counted payments are read within hours of their block, so the arrivals before a payment are in the ledger when the incident is opened.",
+      "known_gaps": "A payment raised before its arrivals were counted reads as not explained until it is read again. Swaps through a router can appear as an arrival from the router, which the reading names as money passing through.",
+      "intended_use": "Telling a reader of an alert, in the alert itself, what the money did around the payment, so a fleet's cash-out, a swap or a payment back to a payer is not read as a theft.",
+      "not_intended_for": "A verdict on any wallet, agent or operator.",
+      "source": "AFG-Pulse incidents job (lib/drainctx.mjs)",
+      "since": "2026-12-07",
+      "revisions": [],
+      "body_sha256": "1c6080b62e060a9e62f360d7fe1083e5bb33414642d68045147ba432a0e18c1c",
+      "url": "https://agenticfinancegraph.com/def/detector.drain_pattern.reading.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
       "id": "detector.drain_pattern.v1",
       "title": "Drain-shaped payment, superseded",
       "unit": "detections",
@@ -3279,6 +3308,10 @@
         {
           "date": "2026-12-02",
           "what": "Blind spot as a number, read on 2 December 2026 at 14:47 UTC: the size test opens on a payment of at least 250 USD. In the 90 days before, 6,584 of 3,161,917 counted payments were that large (0.21%); they carried 59.85% of the dollars and came from 877 of the 28,493 agents that paid. Of the 7,989 agent wallets in the blast-radius reading, 126 held 250 USD or more, stablecoins and gas ETH together. A loss under 250 USD does not open this rule, however much of a wallet it is; for those sizes the self-check carries the collector shape (shape.collector.v1), which has no size floor. The payment figures were confirmed on 399 payments drawn at random and read from the chain. Register: /api/changepoints cp-2026-12-02-self-check-shows-the-collector-shape."
+        },
+        {
+          "date": "2026-12-07",
+          "what": "From 10:37 UTC on 7 December 2026 each payment this rule raises also carries a reading of the money around it (detector.drain_pattern.reading.v1): passed through, back to an address that had paid the agent, to the registration's owner, one of a fleet paid by the same regular payer, or not explained. Its alerts and headlines name what was seen (a payment far above the agent's usual size, to a new address) and the reading, instead of calling the shape a drain. An explained payment is opened as information; an unexplained one stays notable. The rule that raises a payment is unchanged."
         }
       ],
       "body_sha256": "043bafc2eacabee3f056639c34757b716776dd3989b7585aadda104bc2472c21",
@@ -3461,7 +3494,12 @@
       ],
       "source": "AFG-Pulse incident detectors",
       "since": "2026-10-13",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-12-07",
+          "what": "From 10:37 UTC on 7 December 2026 each pair this rule raises carries the same reading of the money around it (detector.drain_pattern.reading.v1), and its alerts name what was seen (a small payment, then a large one, to a new address) with the reading. The rule is unchanged."
+        }
+      ],
       "body_sha256": "06a1ff6a06aa7799e3093606f4ac46d07780caf2296a757739a22cc02d1842a0",
       "url": "https://agenticfinancegraph.com/def/detector.test_then_drain.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
@@ -4490,6 +4528,10 @@
         {
           "date": "2026-12-04",
           "what": "From 17:23 UTC on 4 December 2026 a receipt names payee.facts.v5, where it named payee.facts.v4 (the name comes from the code that computes the facts). Under payee.facts.v5 a payee that is a contract in use is not read as a look-alike of an earlier payee, so a policy that blocks on poisoning_lookalike no longer blocks a vendor's next contract. None of the 462 decisions stored until then would read differently: six carried the look-alike reason, each for a plain key that no agent had paid. Receipts issued before stay as issued."
+        },
+        {
+          "date": "2026-12-06",
+          "what": "From 10:30 UTC on 6 December 2026 a check may carry request_ref, the caller's own reference for the payment, and its answer then carries gate.receipt.v4: this version's body with request_ref added inside the signed text. A check sent without request_ref keeps this version byte for byte, and receipts issued until then stay as issued."
         }
       ],
       "body_sha256": "86eed5bfa988b36b5c8816f8be3be85f9b49a4083f7b028946eb8d73102b0c8f",
@@ -4538,10 +4580,45 @@
         {
           "date": "2026-12-04",
           "what": "From 17:23 UTC on 4 December 2026 a receipt names payee.facts.v5, as the dated note of gate.receipt.v2 says."
+        },
+        {
+          "date": "2026-12-06",
+          "what": "From 10:30 UTC on 6 December 2026 a check sent with request_ref while a policy is pinned carries gate.receipt.v4: this version's body with request_ref added inside the signed text, as the dated note of gate.receipt.v2 says. Without request_ref nothing changes."
         }
       ],
       "body_sha256": "047e64a7a0374836f424f531f3f05f3574f10b742954f62d700cfef0693158bb",
       "url": "https://agenticfinancegraph.com/def/gate.receipt.v3",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "gate.receipt.v4",
+      "title": "Gate receipt that carries the caller's own reference for the payment",
+      "unit": "one receipt per gate check sent with request_ref",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "the moment of the check (decided_at)",
+      "definition": "For each answer of the Gate to a check sent with request_ref, the caller's own reference for the payment (16 to 128 characters: letters, digits, underscore, dot, colon or hyphen): everything a gate.receipt.v2 receipt carries, or, while a policy is pinned to the agent, everything a gate.receipt.v3 receipt carries, and in addition request_ref exactly as sent, inside the signed text. The schema is afg-gate-receipt/4 and the list of definitions starts with gate.receipt.v4. A check sent without request_ref gets gate.receipt.v2 or gate.receipt.v3, byte for byte as before.",
+      "method": "Made by the server at the moment the decision is recorded and signed with Ed25519 over the canonical text (keys sorted at every level, no spaces); stored, returned with the answer, read back at /api/gate/receipt?id=<decision_id>, and logged under the same rules as version 2 (checks made with a Desk session; at most 500 a day). A malformed request_ref is refused with 400 before anything is checked or recorded, never dropped. To check: as for version 2 (the SHA-256 of the canonical text, the signature with the key at /.well-known/afg-pass-keys.json or /.well-known/jwks.json, the SHA-256 of the policy asked; for a logged receipt its place in the log and the Base anchor), under a pin as for version 3, then compare body.request_ref with the reference your client stored for the payment. A receipt whose request_ref differs is not the receipt of that request.",
+      "excludes": [
+        "Checks sent without request_ref: they keep gate.receipt.v2, or gate.receipt.v3 under a pin.",
+        "Receipts issued before 6 December 2026, 10:30 UTC: they stay as issued.",
+        "client_ref: it decides which checks count against each other (gate.context.v2), is stored only as its SHA-256, and is part of no receipt."
+      ],
+      "does_not_assert": [
+        "That a payment was made, or that the client followed the answer.",
+        "That the payee or the agent is safe: the Gate is advisory and the client decides.",
+        "That the request reference names a real request, or that it is unique: it is the caller's own text, signed as given."
+      ],
+      "assumptions": "The caller sends a reference that it keeps beside its own record of the payment (a supervisor's decision id, an escrow request, a payout id), so the two can be matched later. The reference carries no personal data: anyone who has the check's decision id can read the receipt.",
+      "known_gaps": "We do not read or judge the reference, and two checks may carry the same one. A receipt is still not bound to a transaction hash, because the payment does not exist yet when the check runs; the reference is how the caller ties the two.",
+      "intended_use": "Evidence that ties one Gate answer to the caller's own request, for an operator, a supervisor, an escrow or an auditor: which request was checked, under which policy, with which answer, and when.",
+      "not_intended_for": "Proof that a payment was safe, authorised or made.",
+      "source": "AFG-Pulse intake (lib/receipt.mjs; intake.mjs)",
+      "since": "2026-12-06",
+      "revisions": [],
+      "body_sha256": "a32905eccd7e91ac11fc5f1edb480b44bb886e9b7259e473761dcab43d025551",
+      "url": "https://agenticfinancegraph.com/def/gate.receipt.v4",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -4989,11 +5066,42 @@
         "That the agent earned the money."
       ],
       "supersedes": "income.actors.30d.v1",
+      "valid_until": "2026-12-11",
+      "superseded_by": "income.actors.30d.v3",
       "source": "AFG-Pulse income scan",
       "since": "2026-11-26",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-12-11",
+          "what": "Replaced by income.actors.30d.v3. From 14:51 UTC on 11 December 2026 the 30-day income figures leave out the proceeds of a wallet's own exchange: stablecoin it received for an asset it gave in the same transaction (income.excluded.ownswap.v1). This figure in one snapshot at the switch: 9,090 under this version, 8,840 under the new one. The amount left out is published on its own, so this version's figure is always the new one plus own_swap_income_usd_excluded_30d plus own_swap_income_unread_usd_30d. Stored values are not rewritten; compare from 2026-12-12. See /api/changepoints cp-2026-12-11-income-leaves-out-own-swap-proceeds."
+        }
+      ],
       "body_sha256": "18db7d794d3369ca41807c5eb8a45611213716d2830cc97535772786a7ab7608",
       "url": "https://agenticfinancegraph.com/def/income.actors.30d.v2",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "income.actors.30d.v3",
+      "title": "Agents with income, 30 days",
+      "unit": "agents",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "rolling 30 days",
+      "definition": "Ranked agents with a counted income transfer (income.usd.total.v3 rules) dated in the last 30 days.",
+      "method": "Distinct agents over the counted income transfers of the window.",
+      "excludes": [
+        "An agent whose only receipts in the window are loop receipts or the proceeds of its own exchanges."
+      ],
+      "does_not_assert": [
+        "That the agent earned the money."
+      ],
+      "supersedes": "income.actors.30d.v2",
+      "source": "AFG-Pulse income scan",
+      "since": "2026-12-11",
+      "revisions": [],
+      "body_sha256": "594118276b8655fabac264edcb6964b9d10b700f4f820e5e6538389de9e2a530",
+      "url": "https://agenticfinancegraph.com/def/income.actors.30d.v3",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -5056,6 +5164,31 @@
       "revisions": [],
       "body_sha256": "d0e20cf8223a8115fe8629ad3fde21de07b70533de0b11577bab09723607ff0c",
       "url": "https://agenticfinancegraph.com/def/income.actors.v2",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "income.actors.v3",
+      "title": "Agents with income",
+      "unit": "agents",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "all time",
+      "definition": "Ranked agents with at least one counted income transfer (income.usd.total.v3 rules).",
+      "method": "Distinct agents over the counted income transfers. The all-time series (agent_income_usd_total, agent_income_events, agents_earning, agent_income_payers and the composition) stay under version 2 until every older transfer has been read for this rule; on 11 December 2026 2,788,326 older transfers ($2,891,323) were still to read. Their switch gets a register entry of its own.",
+      "excludes": [
+        "An agent whose only receipts are loop receipts or the proceeds of its own exchanges."
+      ],
+      "does_not_assert": [
+        "That the agent earned the money."
+      ],
+      "supersedes": "income.actors.v2",
+      "source": "AFG-Pulse income scan",
+      "since": "2026-12-11",
+      "status": "defined; the series switches after the history read",
+      "revisions": [],
+      "body_sha256": "14158b975b27dc6b7528c6b8ce487ad8d689140e3a1476851cf428efff141c45",
+      "url": "https://agenticfinancegraph.com/def/income.actors.v3",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -5144,6 +5277,45 @@
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
     },
     {
+      "id": "income.composition.v3",
+      "title": "What agent income consists of, by sender",
+      "unit": "USD",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "all time since each registration's mint block, as income.usd.total.v3",
+      "definition": "The counted set of income.usd.total.v3, taken apart in one pass by sender, each transfer in exactly one part, with the parts and their order of income.composition.v2. comp_income_total_usd is the total of the same pass, so the parts add up to it exactly.",
+      "method": "As income.composition.v2 over the version 3 set: the proceeds of the wallet's own exchanges are in no part. Most of them were in the part swap, the rest in unnamed and in labelled routers. The all-time series (agent_income_usd_total, agent_income_events, agents_earning, agent_income_payers and the composition) stay under version 2 until every older transfer has been read for this rule; on 11 December 2026 2,788,326 older transfers ($2,891,323) were still to read. Their switch gets a register entry of its own.",
+      "excludes": [
+        "Everything income.usd.total.v3 excludes."
+      ],
+      "does_not_assert": [
+        "That income is earned. A withdrawal from a vault, a bridge arrival and an operator's top-up are all income here; the parts exist so that a reader can see how much of it is which.",
+        "That what is left in the part swap is the wallet's own swap: it is money a labelled swap contract sent in a transaction in which the wallet gave nothing.",
+        "That an unnamed sender is a customer.",
+        "That agent_to_agent is commerce between independent parties: two agents can share an operator."
+      ],
+      "assumptions": [
+        "A contract's category is what its verified code does (the label map's rule), not who runs it."
+      ],
+      "known_gaps": [
+        "Labels cover a few dozen contracts; the largest unnamed senders are reviewed by hand and labelled only with a citable basis."
+      ],
+      "intended_use": "Reading the income headline: how much of what agents receive comes from other agents, from work escrow, or from their own positions.",
+      "not_intended_for": [
+        "Rating an agent or the people behind it.",
+        "Calling any part revenue without reading the part's rule."
+      ],
+      "supersedes": "income.composition.v2",
+      "source": "AFG-Pulse income scan",
+      "since": "2026-12-11",
+      "status": "defined; the series switches after the history read",
+      "revisions": [],
+      "body_sha256": "2e1d1a19e0625a4e8de37d1fe6337c78eb1937ed0dfebf84ba7eeaf3ed0ee798",
+      "url": "https://agenticfinancegraph.com/def/income.composition.v3",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
       "id": "income.events.v1",
       "title": "Income transfers",
       "unit": "transfers",
@@ -5206,6 +5378,31 @@
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
     },
     {
+      "id": "income.events.v3",
+      "title": "Income transfers",
+      "unit": "transfers",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "all time since each registration's mint block",
+      "definition": "Counted stablecoin transfers into ranked agents (income.usd.total.v3 rules).",
+      "method": "Count over the counted income transfers. The all-time series (agent_income_usd_total, agent_income_events, agents_earning, agent_income_payers and the composition) stay under version 2 until every older transfer has been read for this rule; on 11 December 2026 2,788,326 older transfers ($2,891,323) were still to read. Their switch gets a register entry of its own.",
+      "excludes": [
+        "Everything income.usd.total.v3 excludes."
+      ],
+      "does_not_assert": [
+        "That each transfer is a sale."
+      ],
+      "supersedes": "income.events.v2",
+      "source": "AFG-Pulse income scan",
+      "since": "2026-12-11",
+      "status": "defined; the series switches after the history read",
+      "revisions": [],
+      "body_sha256": "b570fc3bebcb1ba753a9e48e5896e0a2dc8fcd9246a4e25938a26b97f2e6918e",
+      "url": "https://agenticfinancegraph.com/def/income.events.v3",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
       "id": "income.excluded.loopreceipt.v1",
       "title": "Receipts sent back to their payer, left out of counted income",
       "unit": "USD",
@@ -5230,6 +5427,44 @@
       "revisions": [],
       "body_sha256": "149488feb056738809c11ae1c62119bf85fc0b33ac090194a6a7d13a5414bc78",
       "url": "https://agenticfinancegraph.com/def/income.excluded.loopreceipt.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "income.excluded.ownswap.v1",
+      "title": "The proceeds of a wallet's own exchange, left out of counted income",
+      "unit": "USD",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "rolling 30 days (own_swap_income_usd_excluded_30d, own_swap_income_events_excluded_30d, own_swap_income_unread_usd_30d); all time once the history is read (own_swap_income_usd_excluded, own_swap_income_events_excluded, own_swap_income_unread_usd)",
+      "definition": "USD value of counted income transfers S to W (W an agent's wallet, S the sender) that are the proceeds of W's own exchange. Read on the transaction's receipt; in an ERC-4337 bundle only the logs of the user operation the transfer belongs to. Two conditions. (1) W gave an asset that is not one of the four priced stablecoins: a Transfer event (ERC-20, or ERC-721 counted as one unit) of another contract with W as sender and a value above zero, to an address that is not the zero address, not W and not that asset's own contract, where that contract is not S either; or W sent the transaction itself with a native value above zero whose dollar value is between 0.4 and 2.5 times the stablecoin W received from S in the same logs (then the asset went to the transaction's target). (2) A chain of transfers leads from where the asset went to S: each next transfer is sent by the address the previous one reached; the zero address is never a link, W is never a link, and an unwrap followed by a wrap of WETH is one link. A transfer that meets both is recorded and stays recorded.",
+      "method": "Every income-scan run, after the hop check and the loop receipts: the counted income transfers whose hop answer was written since the last run are queued, their receipts are read on public Base nodes (the transaction itself too, when the wallet sent it and its native value could decide), and the rule is applied by a function that takes the receipt and nothing else. Receipts recorded as exchange proceeds are kept in a table of their own with the asset given, where it went and the number of links. ETH/USD for the native leg is the point of our own eth_usd series nearest to the transfer (the series starts 6 September 2026; earlier transfers take its first point). First run over the last 31 days on 11 December 2026: 350,757 transfers read, 4,329 recorded, $668,121.63, into the wallets of 838 agents; 348 different assets were given, the largest of them 25% of the amount.",
+      "excludes": [
+        "Transfers already outside counted income (before registration, a routing hop, from the agent's own wallet, a loop receipt).",
+        "burn: the only asset the wallet gave was sent to the zero address, the usual shape of a withdrawal from a vault or a lending position. Measured, not left out: $32,805.13 in the last 30 days.",
+        "redeem: the asset the wallet gave went to its own contract, or the payer is that asset's own contract. Measured, not left out: $325,044.91 in the last 30 days.",
+        "The wallet gave an asset but no chain of transfers leads from it to the payer. Measured, not left out: $2,405.12 in the last 30 days."
+      ],
+      "known_gaps": [
+        "An asset given in another transaction: a limit order filled later, a bridge, a sale settled by a second transaction.",
+        "Native ETH sent from inside a smart account or a delegated account: no log, and the wallet did not send the transaction.",
+        "A withdrawal from the wallet's own vault or lending position stays income (the classes burn and redeem above). Taking those out is a separate rule with its own registration.",
+        "A redemption routed through a helper contract (the wallet hands its shares to a contract that redeems them) is read as exchange proceeds: the wallet gave an asset and was paid from where it went.",
+        "A payer can make its own payment to an agent look like exchange proceeds, with a transaction it sends that also carries a transfer event from the agent's wallet in a contract the payer controls. The rule can only lower what that payer's own payments count for.",
+        "Two unrelated things in one transaction or one user operation that happen to form a chain are read as exchange proceeds.",
+        "An agent's own statement (Books), its page and the checks that list who paid it are not changed by this rule: they list what the wallet received."
+      ],
+      "does_not_assert": [
+        "That anyone did anything wrong: selling an asset is an ordinary act, and the rule only says that its proceeds are not a payment for anything.",
+        "Why a wallet sold, or who decided it.",
+        "That income left in the figure was earned."
+      ],
+      "validation": "Written down on 11 December 2026 at 11:29 UTC, before the rule was run on the ledger, with what had been seen by then, six forecasts and eight tests (afg-security-lab, docs/definitions/income.excluded.ownswap.v1.md, 89b3df3). 21 unit tests of the function on made-up receipts. The identity version 2 = version 3 + left out + unread holds to the cent in one statement. The case that asked for the rule, twenty agent wallets that sold one asset on 3 December 2026 (nineteen of them then sent the stablecoin on to one address), is recorded in full: 21 transfers, $51,812.15 (corrected 11 December 2026, 15:07 UTC: first written as nineteen wallets). 50 of 50 recorded transfers at fixed positions, read again on a node that had not served them, show the asset given and the payment; 348 of the 353 income transfers of the last 30 days that sit in an x402 settlement transaction read as no exchange; the other 5 ($0.66 together) are transactions the receiving wallet itself sent with ETH attached: its own exchange, which the settlement list also holds. The forecast for the amount left out over 30 days ($100,000 to $320,000) was wrong: it is $668,121.63.",
+      "source": "AFG-Pulse income scan",
+      "since": "2026-12-11",
+      "revisions": [],
+      "body_sha256": "d2e08657d4287d4c90a6ac03c2d33b5a3ba5f17dd79a8d0559726a85c6b63787",
+      "url": "https://agenticfinancegraph.com/def/income.excluded.ownswap.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -5283,11 +5518,43 @@
         "Profitability. Income includes operator top-ups; spending includes purchases the operator intended."
       ],
       "supersedes": "income.netflow.30d.v1",
+      "valid_until": "2026-12-11",
+      "superseded_by": "income.netflow.30d.v3",
       "source": "AFG-Pulse income scan",
       "since": "2026-11-26",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-12-11",
+          "what": "Replaced by income.netflow.30d.v3. From 14:51 UTC on 11 December 2026 the 30-day income figures leave out the proceeds of a wallet's own exchange: stablecoin it received for an asset it gave in the same transaction (income.excluded.ownswap.v1). This figure in one snapshot at the switch: -$422,916.82 under this version, -$1,091,038.45 under the new one. The amount left out is published on its own, so this version's figure is always the new one plus own_swap_income_usd_excluded_30d plus own_swap_income_unread_usd_30d. Stored values are not rewritten; compare from 2026-12-12. See /api/changepoints cp-2026-12-11-income-leaves-out-own-swap-proceeds."
+        }
+      ],
       "body_sha256": "95296aedb6613a081d329e157a302edde0f3314edbccd1b7000a7e89ac291af6",
       "url": "https://agenticfinancegraph.com/def/income.netflow.30d.v2",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "income.netflow.30d.v3",
+      "title": "Net flow, 30 days",
+      "unit": "USD",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "rolling 30 days",
+      "definition": "Agent income over the window (income.usd.total.v3 rules) minus counted agent spending over the window (pay.usd.total.v3 rules).",
+      "method": "Two sums over the ledger in one run. The income side leaves out loop receipts and, since 11 December 2026, the proceeds of the wallet's own exchanges.",
+      "excludes": [
+        "Everything either side excludes."
+      ],
+      "does_not_assert": [
+        "Profitability. Income includes operator top-ups; spending includes purchases the operator intended.",
+        "That the two sides treat a swap alike: spending still counts stablecoins paid into a swap (pay.composition.v1, part swap), income no longer counts stablecoins received from one. An agent that buys a token and sells it again shows the purchase and not the sale."
+      ],
+      "supersedes": "income.netflow.30d.v2",
+      "source": "AFG-Pulse income scan",
+      "since": "2026-12-11",
+      "revisions": [],
+      "body_sha256": "c7bcf49dd4db996c12da1e5f7d33e613b27577a95bbe9e04a68d36ff12521600",
+      "url": "https://agenticfinancegraph.com/def/income.netflow.30d.v3",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -5353,6 +5620,31 @@
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
     },
     {
+      "id": "income.payers.v3",
+      "title": "Addresses that paid agents",
+      "unit": "addresses",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "all time",
+      "definition": "Distinct senders of counted income transfers into ranked agents (income.usd.total.v3 rules).",
+      "method": "Distinct sending addresses over the counted income transfers. The all-time series (agent_income_usd_total, agent_income_events, agents_earning, agent_income_payers and the composition) stay under version 2 until every older transfer has been read for this rule; on 11 December 2026 2,788,326 older transfers ($2,891,323) were still to read. Their switch gets a register entry of its own.",
+      "excludes": [
+        "An address whose every transfer to agents is a loop receipt or the proceeds of the agent's own exchange (a pool or a router that only ever paid out swaps)."
+      ],
+      "does_not_assert": [
+        "That a payer is a customer. An operator funding its own agent is a payer here."
+      ],
+      "supersedes": "income.payers.v2",
+      "source": "AFG-Pulse income scan",
+      "since": "2026-12-11",
+      "status": "defined; the series switches after the history read",
+      "revisions": [],
+      "body_sha256": "092082c5acaddbe9f373c60150cdb4389595f341cc3b649e84c479840fda9240",
+      "url": "https://agenticfinancegraph.com/def/income.payers.v3",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
       "id": "income.usd.30d.v1",
       "title": "Agent income, 30 days",
       "unit": "USD",
@@ -5405,11 +5697,42 @@
         "That the money paid for work rather than funding the agent."
       ],
       "supersedes": "income.usd.30d.v1",
+      "valid_until": "2026-12-11",
+      "superseded_by": "income.usd.30d.v3",
       "source": "AFG-Pulse income scan",
       "since": "2026-11-26",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-12-11",
+          "what": "Replaced by income.usd.30d.v3. From 14:51 UTC on 11 December 2026 the 30-day income figures leave out the proceeds of a wallet's own exchange: stablecoin it received for an asset it gave in the same transaction (income.excluded.ownswap.v1). This figure in one snapshot at the switch: $4,511,960.19 under this version, $3,843,838.56 under the new one. The amount left out is published on its own, so this version's figure is always the new one plus own_swap_income_usd_excluded_30d plus own_swap_income_unread_usd_30d. Stored values are not rewritten; compare from 2026-12-12. See /api/changepoints cp-2026-12-11-income-leaves-out-own-swap-proceeds."
+        }
+      ],
       "body_sha256": "3ccf78d81a85bb0c17e0ba2ff59a9dc3560faea89d872bc24f9700a2cd0efd8d",
       "url": "https://agenticfinancegraph.com/def/income.usd.30d.v2",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "income.usd.30d.v3",
+      "title": "Agent income, 30 days",
+      "unit": "USD",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "rolling 30 days",
+      "definition": "Agent income (income.usd.total.v3 rules) dated in the last 30 days.",
+      "method": "Sum over the counted income transfers of the window, in one statement with the figure under version 2, the amount left out (own_swap_income_usd_excluded_30d) and the amount not read yet (own_swap_income_unread_usd_30d): version 2 = this figure + left out + unread. First applied on 11 December 2026 at 14:51 UTC, after all 350,757 counted transfers of the last 31 days had been read.",
+      "excludes": [
+        "Everything income.usd.total.v3 excludes."
+      ],
+      "does_not_assert": [
+        "That the money paid for work rather than funding the agent."
+      ],
+      "supersedes": "income.usd.30d.v2",
+      "source": "AFG-Pulse income scan",
+      "since": "2026-12-11",
+      "revisions": [],
+      "body_sha256": "fc1067f58332e28ef1998ef3bc22b0f52e4675357aa93c32fbf412fe705c5655",
+      "url": "https://agenticfinancegraph.com/def/income.usd.30d.v3",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -5479,6 +5802,38 @@
       "revisions": [],
       "body_sha256": "168c29a6177b615908826fa9c305cc5114c3c8ca8b14ebfc6c3f6d824886b6c6",
       "url": "https://agenticfinancegraph.com/def/income.usd.total.v2",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "income.usd.total.v3",
+      "title": "Agent income",
+      "unit": "USD",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "all time since each registration's mint block",
+      "definition": "The summed USD value of stablecoin transfers INTO a wallet bound to a ranked registration (USDC, USDT, EURC at the day's rate, DAI), from a different address, after the registration existed, that did not leave again in the same transaction, were not sent back to their payer, and are not the proceeds of the wallet's own exchange.",
+      "method": "As income.usd.total.v2, and new in v3: the receipt of every counted transfer is read for income.excluded.ownswap.v1. A transfer that is the proceeds of the wallet's own exchange (the wallet gave another asset in the same transaction and was paid from where it went) is left out, and its amount is published on its own. A transfer counts only once its receipt has been read; what waits is published as unread. So in one snapshot the figure under version 2 is this one plus the amount left out plus the unread amount. The all-time series (agent_income_usd_total, agent_income_events, agents_earning, agent_income_payers and the composition) stay under version 2 until every older transfer has been read for this rule; on 11 December 2026 2,788,326 older transfers ($2,891,323) were still to read. Their switch gets a register entry of its own.",
+      "excludes": [
+        "Transfers dated before the registration's mint block.",
+        "Money that left again in the same transaction (a hop).",
+        "Transfers from another wallet bound to the same agent.",
+        "Loop receipts (income.excluded.loopreceipt.v1).",
+        "The proceeds of the wallet's own exchange: a swap or a sale of an asset for stablecoin (income.excluded.ownswap.v1).",
+        "Transfers whose receipt has not been read for that rule yet."
+      ],
+      "does_not_assert": [
+        "That the transfer paid for the agent's work rather than funding it: an operator topping up a wallet is income here too.",
+        "That every withdrawal from the agent's own position is left out: a withdrawal from a vault or a lending position is still income here (see income.excluded.ownswap.v1, known_gaps), and income.composition shows those parts.",
+        "That every loop is removed (income.excluded.loopreceipt.v1, known_gaps)."
+      ],
+      "supersedes": "income.usd.total.v2",
+      "source": "AFG-Pulse income scan",
+      "since": "2026-12-11",
+      "status": "defined; the series switches after the history read",
+      "revisions": [],
+      "body_sha256": "d4272286ea1973478d99195bb3936f0439eda0fabc668425548684f0301d54c0",
+      "url": "https://agenticfinancegraph.com/def/income.usd.total.v3",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -7238,7 +7593,12 @@
       "source": "AFG-Pulse (afg-intake: /planted and the gate routes; lib/gate.mjs, lib/planted.mjs, lib/poisonrule.mjs; afg-poison reads the code of the senders of tiny transfers), 4 Dec 2026",
       "since": "2026-12-04",
       "status": "live from 4 Dec 2026, 17:23 UTC (/api/planted, /api/gate/facts, payee_facts, gate_check); facts describe an address, they do not judge it",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-12-11",
+          "what": "Since 14:44 UTC on 11 December 2026 the list behind this is wider than agent wallets: it also holds look-alike addresses planted in the histories of seller pay-to addresses, of the addresses they send money on to, and of collecting addresses (poison.watch.extra.v2), found by the same rule and kept in tables of their own. 3,814 addresses joined the list that day. The text of this definition and its figures about agent wallets are unchanged. See /api/changepoints cp-2026-12-11-planted-list-reads-beyond-agent-wallets."
+        }
+      ],
       "body_sha256": "533770ed358e28c2d7d3fdd390910a499c331b7e0ca0c92e5f9f5e8ac25317c8",
       "url": "https://agenticfinancegraph.com/def/payee.facts.v5",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
@@ -7369,6 +7729,38 @@
       "revisions": [],
       "body_sha256": "4c91d6522f1878b776e0191df190d270729ec68a94a54c1aea43f66349c51ebd",
       "url": "https://agenticfinancegraph.com/def/platform.sdr.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "poison.copy_after_payment.by_size.v1",
+      "title": "Copies follow the money: pairs of wallet and payee that get a planted copy, by size of the first payment",
+      "unit": "share of pairs",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "weeks (Monday 00:00 UTC), from 8 June 2026; a week is published seven full days after it ends",
+      "definition": "A pair is a watched agent wallet and an address it paid; the pair belongs to the week of its first counted payment, and to a size class by that payment's amount: under 1 USD (lt1), 1 to under 100 (1_100), 100 to under 1,000 (100_1000), 1,000 and more (ge1000). For each week and class: the number of pairs (copy_follow_pairs_<class>), the wallets behind them (copy_follow_wallets_<class>), the share of pairs for which a look-alike of the payee was planted in the wallet's history within seven days after the first payment (copy_follow_7d_share_<class>) and within one hour (copy_follow_1h_share_<class>). A plant is what the address check counts (poison.events.24h.v3, or the tiny transfer of poison.tiny.24h.v1 with a full match). A class with fewer than 20 pairs in a week has its counts and no share.",
+      "method": "One statement over the counted payments and the stored plants, once a day inside the poisoning watch; a week's points are written once and stamped at the week's start. Replayed on 11 December 2026 over 25 closed weeks and 1,089,508 pairs. Over all of them a copy followed within seven days for 0.04% of the pairs under 1 USD, 10.0% from 1 to 100, 11.0% from 100 to 1,000 and 11.3% of 1,000 and more.",
+      "excludes": [
+        "Pairs first paid before 8 June 2026.",
+        "Wallets read beyond agents (poison.watch.extra.v2)."
+      ],
+      "does_not_assert": [
+        "That a copy was sent because of the size: whoever plants may watch transfers above a floor.",
+        "That the share keeps rising with the size: above 1 USD the classes are close to each other.",
+        "That a pair without a copy is safe."
+      ],
+      "known_gaps": [
+        "A plant that matches several payees of the wallet is stored against the one paid first.",
+        "Tiny incoming transfers are read since 12 October 2026 and their history has holes, so the one-hour shares before then miss that kind.",
+        "A few weeks hold most of the pairs under 1 USD: in the largest (the week of 26 October 2026) 545,355 pairs under 1 USD came from 8,746 wallets, about 62 new addresses a wallet (the busiest wallet 289), and almost no copy followed. Read the wallets beside the pairs."
+      ],
+      "validation": "Written down before the replay with three forecasts (afg-security-lab docs/definitions/poison.copy_after_payment.by_size.v1.md). Two were wrong and are recorded as wrong: the share does not rise from class to class in most weeks (counting classes with 20 pairs or more, it did in 3 of 25), and the class under 1 USD is near zero over all weeks because of four weeks (12 October to 8 November 2026) in which thousands of wallets each paid tens of new addresses under a dollar and almost no copy followed. What holds: a first payment of 1 USD or more is followed by a copy within seven days about one time in ten; under 1 USD the share is far lower (0.04% over all weeks, between 0.8% and 9.3% in the 21 weeks outside those four). 49 of 50 pairs with a copy, at fixed positions, were confirmed on a second node (payment, later plant, matching characters); the remaining one is a fake-symbol plant matching the last four characters only, which the public rule counts.",
+      "source": "AFG-Pulse poisoning watch",
+      "since": "2026-12-11",
+      "revisions": [],
+      "body_sha256": "531df4c75a1c0ec7c2db4b843015a2b21f3cd2eb5eb1fc9751b5e08b427050ac",
+      "url": "https://agenticfinancegraph.com/def/poison.copy_after_payment.by_size.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -7593,9 +7985,63 @@
       "since": "2026-12-03",
       "supersedes": "poison.events.24h.v2",
       "validation": "Written down on 3 December 2026 at 14:37 UTC, before the readings it needed were complete, with four forecasts and five tests (afg-security-lab, docs/definitions/poison.events.24h.v3.md). Then the sender of all 83,638 planting transactions since 5 June 2026 and the code of the 18,914 named addresses were read. On the 126,453 stored rows version 2 counts 123,436 transfers on 3,353 wallets and version 3 counts 123,432 on 3,352. The four that fall out are three wallets' own swaps, on 12, 23 and 24 November; no day changes by more than two transfers. The rule as SQL and as code gives the same set on every stored row. Of 100 counted transfers drawn by the hash of their place in the chain and read again on other nodes, none was sent by the wallet it names and no named address holds contract code; 17 of the 100 are keys delegated to a contract. The test that found the four came from an outside reader (issue 17 of our specification repository).",
-      "revisions": [],
+      "revisions": [
+        {
+          "date": "2026-12-11",
+          "what": "Since 14:44 UTC on 11 December 2026 the list behind this is wider than agent wallets: it also holds look-alike addresses planted in the histories of seller pay-to addresses, of the addresses they send money on to, and of collecting addresses (poison.watch.extra.v2), found by the same rule and kept in tables of their own. 3,814 addresses joined the list that day. The text of this definition and its figures about agent wallets are unchanged. See /api/changepoints cp-2026-12-11-planted-list-reads-beyond-agent-wallets."
+        }
+      ],
       "body_sha256": "803f99fa71cbfbfe2f8356b959058593f42d7764c39a49a98f93b8d9f6d13008",
       "url": "https://agenticfinancegraph.com/def/poison.events.24h.v3",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "poison.extra.events.24h.v1",
+      "title": "Planted transfers in the histories of wallets read beyond agents, last 24 hours",
+      "unit": "transfers",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "rolling 24 hours",
+      "definition": "Transfers that plant a look-alike address (the rule of poison.events.24h.v3, or the tiny transfer of poison.tiny.24h.v1 with a match on the first 3 or 4 and the last 4 characters) in the history of a wallet of poison.watch.extra.v2, in the last 24 hours. Metric key poison_extra_events_24h; the wallets read are poison_extra_wallets.",
+      "method": "Counted in the hourly poisoning watch from the tables of poison.watch.extra.v2.",
+      "excludes": [
+        "Everything poison.events.24h.v3 excludes: a named address that holds contract code, the wallet's own transaction.",
+        "Plants on agent wallets (poison.events.24h.v3)."
+      ],
+      "does_not_assert": [
+        "That anybody lost anything.",
+        "Who planted a transfer."
+      ],
+      "source": "AFG-Pulse poisoning watch",
+      "since": "2026-12-11",
+      "revisions": [],
+      "body_sha256": "aa722bbd0f2c4ad952979165a70dbc2e8a38204c499e48ed6156abbf03a62e6f",
+      "url": "https://agenticfinancegraph.com/def/poison.extra.events.24h.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "poison.extra.targeted.7d.v1",
+      "title": "Wallets read beyond agents with a planted look-alike, last 7 days",
+      "unit": "wallets",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "rolling 7 days",
+      "definition": "Distinct wallets of poison.watch.extra.v2 with at least one planted transfer (poison.extra.events.24h.v1 rule) in the last 7 days: poison_extra_wallets_targeted_7d. And the seller pay-to addresses among them: poison_sellers_targeted_7d.",
+      "method": "Counted in the hourly poisoning watch from the tables of poison.watch.extra.v2.",
+      "excludes": [
+        "Agent wallets (poison.targeted.7d.v3)."
+      ],
+      "does_not_assert": [
+        "That a targeted wallet paid a copy.",
+        "Which sellers they are: the figure is a count."
+      ],
+      "source": "AFG-Pulse poisoning watch",
+      "since": "2026-12-11",
+      "revisions": [],
+      "body_sha256": "fb8930b6d2b71bd20fe13825118b7b94b0849ae3fa64f63f6f6826a7dfb5b0bb",
+      "url": "https://agenticfinancegraph.com/def/poison.extra.targeted.7d.v1",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
@@ -8033,6 +8479,38 @@
       ],
       "body_sha256": "31ccc8fd62ff653e5988d64b0e71799fe1918ab7a39e48f35758aacdd1fcf831",
       "url": "https://agenticfinancegraph.com/def/poison.tiny.24h.v1",
+      "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"
+    },
+    {
+      "id": "poison.watch.extra.v2",
+      "title": "The planted-copy read beyond agent wallets: seller pay-to addresses, where they send money, collecting addresses",
+      "unit": "wallets read",
+      "chain_set": "eip155:8453 (Base)",
+      "window": "outgoing transfers from 5 June 2026; incoming tiny transfers from 11 November 2026",
+      "definition": "Three kinds of wallet are read for planted look-alike addresses beside the wallets of registered agents, by the same rule. (1) A pay-to address of a listed x402 seller that received 10 USD or more in USDC over the days we hold, at most 30, and that the agent watch does not read already. (2) Of the addresses such a pay-to sent 10 USD or more of a stablecoin to in one transfer, the three that received the most dollars, when they are accounts (a plain key or a key with borrowed code) and have sent at most 5,000 transactions. (3) An address that met the collector shape (shape.collector.v1). A wallet joins and does not leave. Its payees are the addresses it sent a real token to, as this read finds them. A plant is what poison.events.24h.v3 counts, with the wallet in the place of the agent wallet, or the tiny incoming transfer of poison.tiny.24h.v1 from an address that copies a payee on the first 3 or 4 and the last 4 characters.",
+      "method": "Inside the hourly poisoning watch: one read of every transfer sent in the name of these wallets (any token), one read of the real-token transfers into them on a free node, the code of every named address and the sender of every planting transaction as for agent wallets. Kept in tables of their own, so no figure about agent wallets moves. The address check (/api/planted, payee facts, the Gate) answers yes for a copy found here as for one found on an agent wallet; its answer never says which wallet a copy was planted on or which address it copies. On 11 December 2026: 179 wallets read (108 seller pay-to addresses, 70 addresses they send money on to, 1 collecting address); 20 destinations are contracts and 10 are busier than the limit, and are not read.",
+      "excludes": [
+        "Sellers under 10 USD in the days held, and pay-to addresses no public directory lists.",
+        "A seller's fourth and later destination, a destination that is a contract (a multisignature treasury), and one that has sent more than 5,000 transactions.",
+        "Wallets the agent watch already reads: they are counted there."
+      ],
+      "does_not_assert": [
+        "That a wallet with planted copies lost anything.",
+        "Who planted a copy, or who owns a wallet.",
+        "That a wallet without a planted copy in this read is safe: copies of an address it paid only before 5 June 2026 are found once it pays that address again, and tiny incoming transfers are read from 11 November 2026."
+      ],
+      "known_gaps": [
+        "Whoever plants decides which address is named: the in-use test of payee.facts.v5 applies to this read as to the agent read.",
+        "The licence files of planted addresses hold the agent read only."
+      ],
+      "validation": "Written down on 11 December 2026 before the first reading, in two steps (afg-security-lab docs/definitions/poison.watch.extra.v1.md and v2.md): the first version let every address a payout service pays join as a destination (572 of them), which the first run showed and version 2 bounds to three a seller; that forecast was wrong and is recorded as wrong. Tests: 9 unit tests of the reading functions; 50 of 50 stored plants at fixed positions found again in the transaction's receipt on a second node; a second route, the transfers that one planting account's own transactions show on wallets this read covers, gives 2,205 planted transfers inside the window, of which the read holds 2,203 (the other 2 name an address that matches no address the wallet paid, so the rule does not count them); 300 of 300 addresses on the agent list and 300 of 300 ordinary payees get the same answer from the new code as from the old.",
+      "source": "AFG-Pulse poisoning watch",
+      "since": "2026-12-11",
+      "revisions": [],
+      "body_sha256": "c42a6e6feae0ee2d5ed5e81cef4bc9bb860be101d70da009f4395e9421a6c45d",
+      "url": "https://agenticfinancegraph.com/def/poison.watch.extra.v2",
       "ladder": "https://agenticfinancegraph.com/ai-agent-liveness-methodology-l0-l9-ladder",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Agentic Finance Graph — https://agenticfinancegraph.com"

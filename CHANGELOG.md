@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.16.0 — 11 December 2026
+
+467 definitions (15 new), re-exported verbatim at 15:10 UTC. No body hash differs from 0.15.0. 57 checks (2 new); test vectors unchanged. SPEC.md: one paragraph on the planted-copy read beyond agent wallets, the count of checks, and its version.
+
+- **Income leaves out the proceeds of a wallet's own exchange** (11 Dec, register `cp-2026-12-11-income-leaves-out-own-swap-proceeds`): `income.excluded.ownswap.v1` and nine `income.*.v3` definitions. Stablecoin a wallet received for an asset it gave in the same transaction is not income. The 30-day figures switched at 14:51 UTC. In one snapshot at 14:55 UTC: $4,511,960 under version 2 is $3,843,839 under version 3 plus $668,122 left out (4,329 transfers into the wallets of 838 agents). The amount left out and the amount not read yet are series of their own. The all-time figures and the composition stay under version 2 until the older history is read. The rule was written down before it was run; its forecast of the amount ($100,000 to $320,000) was wrong.
+- **The planted-copy read beyond agent wallets** (11 Dec, register `cp-2026-12-11-planted-list-reads-beyond-agent-wallets`): `poison.watch.extra.v2`, `poison.extra.events.24h.v1`, `poison.extra.targeted.7d.v1`. The pay-to addresses of listed x402 sellers that received 10 USD or more, at most three addresses each sends its money on to, and collecting addresses are read by the public rule: 179 wallets, 55,116 planted transfers, 3,814 more addresses on the list behind the address check. The answer never says on whose wallet a copy was planted.
+- **Copies follow the money, week by week** (11 Dec): `poison.copy_after_payment.by_size.v1`, sixteen weekly series since June by the size of a wallet's first payment to an address. From one dollar on a copy follows within seven days about one time in ten, and the share does not rise further with size. Two of three forecasts written down beforehand were wrong; the definition says so.
+- **The Gate receipt carries the caller's reference** (6 Dec): `gate.receipt.v4`. A check sent with `request_ref` gets a receipt whose signed text includes it; a check without it keeps the earlier versions byte for byte.
+- **A reading beside a raised payment** (7 Dec): `detector.drain_pattern.reading.v1`, what the money around a payment the drain rule raises shows in our ledger (to the registration's owner, back to an earlier payer, passed through, a fleet's regular payer). The rule that raises a payment is unchanged.
+- **Dated notes** on `payee.facts.v5` and `poison.events.24h.v3` (the wider read; their text and their figures about agent wallets are unchanged), `detector.drain_pattern.v7`, `detector.test_then_drain.v1`, `gate.receipt.v2` and `gate.receipt.v3`.
+- **Three definitions of 0.15.0 are superseded since**, each naming its successor (`superseded_by`) and its last day (`valid_until`): `income.usd.30d.v2`, `income.actors.30d.v2` and `income.netflow.30d.v2`. They stay published.
+- **checks/checks.json** says, for each of the 57 checks, what it tests, its dimension, severity and weight. New: `outside_counter_frozen` (a counter read from an outside source that has not moved for seven days) and `series_not_archived` (a listed series missing from the archive list). The file no longer carries the query text, table names and thresholds of our own database, which releases up to 0.15.0 included.
+
 ## 0.15.0 — 5 December 2026
 
 452 definitions (14 new), re-exported verbatim at 13:08 UTC; checks and test vectors unchanged. No body hash differs from 0.14.0. SPEC.md is unchanged apart from its version.

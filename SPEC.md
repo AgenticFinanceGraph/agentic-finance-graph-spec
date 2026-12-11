@@ -1,6 +1,6 @@
 # The Agentic Finance Graph accounting specification
 
-**Version 0.15.0 (draft), 5 December 2026.** Licence: CC BY 4.0.
+**Version 0.16.0 (draft), 11 December 2026.** Licence: CC BY 4.0.
 
 This document states how Agentic Finance Graph counts money held and spent by AI agents: which transfers count as an agent paying someone, which are excluded and why, how an agent is ranked, and how the counting is checked. It is written so that anyone can implement it from public chain data and compare their numbers with ours. Where this document and a definition in [`definitions/definitions.json`](definitions/definitions.json) disagree, the definition wins; definitions are frozen once published (a breaking change is a new id ending `.v2`, never an edit to `.v1`).
 
@@ -104,13 +104,15 @@ Copies follow payments from one dollar on (`poison.followed.bysize.v1`). On 3 De
 
 The paper's third kind, the incoming *tiny transfer* (look-alike to wallet, a real token, under 10 USD), is read hourly from Base's public node since 12 October 2026 and published on its own (`poison.tiny.24h.v1`); in its first hours we saw none. From 5 November to 3 December 2026 the read covered about six minutes of each hour, because Base had begun to make a block every 0.2 seconds; since then it covers the whole hour (register `cp-2026-12-03-tiny-transfers-whole-hour`).
 
+Since 11 December 2026 the same rule is also read for wallets that are not agent wallets (`poison.watch.extra.v2`): the pay-to addresses of listed x402 sellers that received 10 USD or more, at most three addresses each of them sends its money on to, and addresses that met the collector shape. Their plants are kept apart from the figures about agent wallets and join the list behind the address check (`payee.facts.v5`). On the first reading 179 such wallets held 55,116 planted transfers, and 56 of 108 seller pay-to addresses carried at least one (register `cp-2026-12-11-planted-list-reads-beyond-agent-wallets`). A weekly series follows pairs of wallet and payee by the size of the first payment (`poison.copy_after_payment.by_size.v1`): from one dollar on, a copy came within seven days after about one first payment in ten, and the share does not rise further with size.
+
 **Drain, wallet abandoned** (`drain.abandoned.v1`, 13 October 2026) is published as candidates, never as detections. A dominant-share window opens when, in the 72 hours after an agent's first counted payment to a new payee, that payee takes at least 80% of everything the agent paid, at the drain thresholds above, with two or more payments of varying amounts. The window is a candidate when the payee is not a service (no label, paid by fewer than ten registered agents) and the agent has paid no one else from the end of the window until now, for at least 30 days. A person cashing out and a thief with a stolen key leave the same shape.
 
 A **loss** is a real payment to an address planted in that wallet's history first and never paid before. It is confirmed by a second source: Blockscout, or the transaction receipt from Base's public nodes.
 
 ## 6. Checking our own tables
 
-Fifty assertion checks ([`checks/checks.json`](checks/checks.json)) run against the tables every three hours: required fields, duplicate logs, amount ranges, self-transfers in the counted set, payments dated before their registration, classification backlogs, stalled collectors, and more. A check passes when its query returns no rows. Failing rows are published. Each check has a weight (3 for the tables the rank is built from, 2 for the published snapshot, 1 for partner and catalogue tables) that feeds a health score.
+Fifty-seven assertion checks ([`checks/checks.json`](checks/checks.json)) run against the tables every three hours: required fields, duplicate logs, amount ranges, self-transfers in the counted set, payments dated before their registration, classification backlogs, stalled collectors, and more. A check passes when its query returns no rows. Failing rows are published. Each check has a weight (3 for the tables the rank is built from, 2 for the published snapshot, 1 for partner and catalogue tables) that feeds a health score.
 
 One check reads our own series rather than our tables (`unexplained_step`, added 12 October 2026). Changepoint detection (PELT, Killick, Fearnhead and Eckley 2012) finds sudden steps in each archived daily series. A step must be a material move, concentrated in one day, that persisted. Every step is matched against our dated register of coverage, method, label and detector-rule changes (`/api/changepoints`) or a checked note; one that nothing explains is a warning. On its first run it found that the register entry for the 27 September 2026 sweep named too few series, and a correcting entry was added. Entries in the register are never edited.
 
@@ -142,4 +144,4 @@ A signed tree head (size, root hash, time; Ed25519, `afg-statement-log:v1:<size>
 
 ## 10. Citing
 
-Agentic Finance Graph, *Accounting specification for machine money*, v0.15.0, 5 December 2026, https://agenticfinancegraph.com. Live figures: https://agenticfinancegraph.com/api/state. Definitions: https://agenticfinancegraph.com/api/def.
+Agentic Finance Graph, *Accounting specification for machine money*, v0.16.0, 11 December 2026, https://agenticfinancegraph.com. Live figures: https://agenticfinancegraph.com/api/state. Definitions: https://agenticfinancegraph.com/api/def.

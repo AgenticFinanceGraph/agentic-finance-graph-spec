@@ -8,7 +8,7 @@ It says, precisely enough to implement:
 - which counted money went into **positions the agent still holds** and which **left its control**;
 - how an agent is **ranked** from L0 (a registration exists) to L9 (it pays repeat counterparties);
 - what a **drain-shaped payment** is;
-- the **55 checks** we run on our own data every three hours before a figure is published;
+- the **57 checks** we run on our own data every three hours before a figure is published;
 - how a figure is **measured twice** before it is published.
 
 ## Contents
@@ -42,4 +42,4 @@ A count only becomes a standard when others can reproduce it and argue with it. 
 
 ## Licence
 
-CC BY 4.0. Cite as: Agentic Finance Graph, *Accounting specification for machine money*, v0.15.0 (5 December 2026).
+CC BY 4.0. Cite as: Agentic Finance Graph, *Accounting specification for machine money*, v0.16.0 (11 December 2026).
